@@ -1,6 +1,6 @@
 {
-  "version": "4.2.451",
-  "buildId": "4.2.451+everything0926-v1",
+  "version": "4.2.452",
+  "buildId": "4.2.452+everything0926-v1",
   "releaseChannel": "production",
   "entry": "./js/bootstrap/app-entry.js",
   "corePrecacheScript": "./js/pwa/generated-core-precache.js",
