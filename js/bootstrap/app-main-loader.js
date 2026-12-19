@@ -358,6 +358,11 @@ export async function ensureAppMainLoaded() {
       const themeRegUrl = new URL(`../themes/theme-registry.js?v=${v}`, import.meta.url)
         .href;
       logBootPhase("theme-registry-start");
+      // Fetch the main module graph early without evaluating it before registry hydration.
+      const preload = document.createElement("link");
+      preload.rel = "modulepreload";
+      preload.href = new URL(`../app-main.js?v=${v}`, import.meta.url).href;
+      document.head.appendChild(preload);
       const themeMod = await import(themeRegUrl);
       if (typeof themeMod.ensureThemeRegistryLoaded !== "function") {
         logBootPhase("theme-registry-fail", "missing ensureThemeRegistryLoaded");
