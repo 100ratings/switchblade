@@ -684,198 +684,53 @@ function waitForInstalledWorker(reg, timeoutMs) {
  * Status messages on the button reflect the current step so the user always knows
  * what's happening. The button never "looks busy" without doing something useful.
  */
-async function checkForUpdate() {
-  const btn = document.getElementById("update-app-btn");
-  if (!btn) return;
-
-  if (isCheckingForUpdate) return;
-  isCheckingForUpdate = true;
-
-  if (updateCheckTimeout) {
-    clearTimeout(updateCheckTimeout);
-    updateCheckTimeout = null;
-  }
-  clearUpdateCheckFailSafe();
-  const myGen = ++checkForUpdateGeneration;
-
-  const setBtn = (text, bg) => {
-    if (myGen !== checkForUpdateGeneration) return;
-    btn.innerText = text;
-    btn.style.background = bg;
-  };
-
-  // Hard fail-safe: if anything below stalls for 90s, reset the button so the
-  // user can try again instead of staring at a dead "DOWNLOADING…" forever.
-  updateCheckFailSafeTimer = setTimeout(() => {
-    updateCheckFailSafeTimer = null;
-    if (myGen !== checkForUpdateGeneration) return;
-    isCheckingForUpdate = false;
-    setUpdateDownloadHintVisible(false);
-    setBtn("UPDATE TIMED OUT — TAP TO RETRY", "#e74c3c");
-    btn.onclick = checkForUpdate;
-  }, 90000);
-
-  try {
-    // ─── STEP 1: confirm we're online and read the server's version ───────
-    setBtn("CONNECTING TO SERVER…", "#3498db");
-
-    if (!navigator.onLine) {
-      isCheckingForUpdate = false;
-      clearUpdateCheckFailSafe();
-      setBtn("OFFLINE — CONNECT AND RETRY", "#e74c3c");
-      btn.onclick = checkForUpdate;
-      setTimeout(resetUpdateButtonAfterDelay, 4000);
-      return;
-    }
-
-    let serverVersion = null;
-    try {
-      const r = await fetch("./manifest.json?t=" + Date.now(), {
-        cache: "no-store",
-        credentials: "same-origin",
-      });
-      if (r.ok) {
-        const j = await r.json();
-        serverVersion = j && j.version ? String(j.version) : null;
-      }
-    } catch {
-      /* network error — handled below */
-    }
-
-    if (myGen !== checkForUpdateGeneration) return;
-
-    if (!serverVersion) {
-      isCheckingForUpdate = false;
-      clearUpdateCheckFailSafe();
-      setBtn("SERVER UNREACHABLE — RETRY", "#e74c3c");
-      btn.onclick = checkForUpdate;
-      setTimeout(resetUpdateButtonAfterDelay, 4000);
-      return;
-    }
-
-    const currentVersion = getRuntimeAppVersion();
-
-    console.log(
-      "[Switchblade] update check — server:",
-      serverVersion,
-      "phone:",
-      currentVersion,
-    );
-
-    // ─── STEP 2: already up to date? ──────────────────────────────────────
-    if (serverVersion === currentVersion) {
-      isCheckingForUpdate = false;
-      clearUpdateCheckFailSafe();
-      setBtn(`UP TO DATE (v${currentVersion})`, "#27ae60");
-      setTimeout(resetUpdateButtonAfterDelay, 2500);
-      return;
-    }
-
-    // ─── STEP 3: download the new version ─────────────────────────────────
-    setBtn(`DOWNLOADING v${serverVersion}…`, "#3498db");
-    setUpdateDownloadHintVisible(true);
-
-    if (!("serviceWorker" in navigator)) {
-      // No SW path — just hard-reload to fetch fresh resources.
-      setBtn("RESTARTING…", "#27ae60");
-      setTimeout(() => window.location.reload(), 600);
-      return;
-    }
-
-    let reg = null;
-    try {
-      reg = await Promise.race([
-        navigator.serviceWorker.ready,
-        new Promise((_, rej) =>
-          setTimeout(() => rej(new Error("sw not ready")), 15000),
-        ),
-      ]);
-    } catch {
-      // No active registration — register fresh and reload.
-      try {
-        await navigator.serviceWorker.register(getVersionedSwUrl(), {
-          updateViaCache: "none",
-        });
-      } catch (e) {
-        console.warn("[Switchblade] register failed:", e);
-      }
-      if (myGen !== checkForUpdateGeneration) return;
-      setBtn("RESTARTING…", "#27ae60");
-      setTimeout(() => window.location.reload(), 800);
-      return;
-    }
-
-    if (myGen !== checkForUpdateGeneration) return;
-
-    // Trigger the browser's update check. This re-fetches sw.js with the
-    // updateViaCache:"none" registration and installs a new SW if its bytes
-    // differ from the running one.
-    try {
-      await Promise.race([
-        reg.update(),
-        new Promise((_, rej) =>
-          setTimeout(() => rej(new Error("update timeout")), 60000),
-        ),
-      ]);
-    } catch (e) {
-      console.warn("[Switchblade] reg.update() problem:", e);
-    }
-
-    if (myGen !== checkForUpdateGeneration) return;
-
-    // Wait for a worker to reach "installed" state. This can already be the
-    // case if a background update happened earlier this session.
-    const installed = reg.waiting || (await waitForInstalledWorker(reg, 60000));
-
-    if (myGen !== checkForUpdateGeneration) return;
-
-    // ─── STEP 4: activate + reload ────────────────────────────────────────
-    setBtn("RESTARTING…", "#27ae60");
-    setUpdateDownloadHintVisible(false);
-
-    // Clear the auto-reload one-shot guard so the controllerchange listener
-    // will reload us when the new SW takes control.
-    try {
-      sessionStorage.removeItem("sb-sw-autoreload-done");
-      sessionStorage.setItem("sb_post_update_repopulate", "1");
-    } catch {
-      /* ignore */
-    }
-
-    // Force entitled packs (incl. core-elements / tilt-nav) to re-download after version bump.
-    try {
-      localStorage.removeItem("fp_pack_cache_state");
-    } catch {
-      /* ignore */
-    }
-
-    if (installed) {
-      pendingReloadNudgeAfterSkipWaiting = true;
-      try {
-        installed.postMessage("SKIP_WAITING");
-      } catch (e) {
-        console.warn("[Switchblade] postMessage failed:", e);
-      }
-    }
-
-    // Belt-and-braces: even if controllerchange never fires (some Android
-    // builds skip it after register/unregister), force-reload after a short
-    // window. Versioned files mean a clean reload picks up everything new.
-    isCheckingForUpdate = false;
-    clearUpdateCheckFailSafe();
-    setTimeout(() => {
-      if (myGen !== checkForUpdateGeneration) return;
-      window.location.reload();
-    }, 3500);
-  } catch (err) {
-    console.error("[Switchblade] checkForUpdate threw:", err);
-    if (myGen !== checkForUpdateGeneration) return;
-    isCheckingForUpdate = false;
-    clearUpdateCheckFailSafe();
-    setUpdateDownloadHintVisible(false);
-    setBtn("UPDATE FAILED — TAP TO RETRY", "#e74c3c");
-    btn.onclick = checkForUpdate;
-  }
+let remoteRelease = null;
+let releaseReloading = false;
+function compareRelease(a,b) {
+  const x=a.split(".").map(Number), y=b.split(".").map(Number);
+  for(let i=0;i<3;i++) if(x[i]!==y[i]) return x[i]-y[i];
+  return 0;
 }
-
-window.checkForUpdate = checkForUpdate;
+function applyRelease() {
+  if(releaseReloading || !remoteRelease) return;
+  releaseReloading=true;
+  const url=new URL("./index.html",location.href);
+  url.searchParams.set("v",remoteRelease);
+  url.searchParams.set("t",String(Date.now()));
+  location.replace(url.href);
+}
+async function checkForUpdate(autoApply=false) {
+  if(isCheckingForUpdate || releaseReloading) return;
+  isCheckingForUpdate=true;
+  const btn=document.getElementById("update-app-btn");
+  const status=(label,color)=>{if(btn){btn.textContent=label;btn.style.background=color;}};
+  status("CHECKING…","#3498db");
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),5000);
+  try {
+    const response=await fetch("./version.json?check="+Date.now(),{cache:"no-store",signal:controller.signal});
+    if(!response.ok) throw Error("HTTP "+response.status);
+    const data=await response.json();
+    const current=getRuntimeAppVersion();
+    if(!/^\d+\.\d+\.\d+$/.test(data.version)||!/^\d+\.\d+\.\d+$/.test(current)) throw Error("Invalid version");
+    remoteRelease=compareRelease(data.version,current)>0?data.version:null;
+    if(remoteRelease){
+      status("UPDATE AVAILABLE (v"+remoteRelease+")","#27ae60");
+      if(autoApply===true && new URL(location.href).searchParams.get("v")!==remoteRelease) applyRelease();
+    }else status("UP TO DATE (v"+current+")","#27ae60");
+  }catch{
+    remoteRelease=null;
+    status("CHECK FAILED — TAP TO RETRY","#e74c3c");
+  }finally{clearTimeout(timer);isCheckingForUpdate=false;}
+}
+window.checkForUpdate=checkForUpdate;
+function bindReleaseControls(){
+ const btn=document.getElementById("update-app-btn");
+ if(!btn)return;
+ const fresh=btn.cloneNode(true);
+ btn.replaceWith(fresh);
+ fresh.addEventListener("click",()=>remoteRelease?applyRelease():checkForUpdate(false));
+ void checkForUpdate(true);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bindReleaseControls,{once:true});
+else bindReleaseControls();
