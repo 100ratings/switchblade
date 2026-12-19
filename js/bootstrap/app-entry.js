@@ -36,8 +36,10 @@ if (typeof window !== "undefined") {
   }
 }
 const __v = encodeURIComponent(String(__rawV));
-await import(`../pwa/force-fullscreen.js?v=${__v}`);
-await import(`../pwa/register-sw.js?v=${__v}`);
-await import(`../pwa/faux-lockscreen.js?v=${__v}`);
-await import(`../auth/auth-gate.js?v=${__v}`);
-await import(`../pwa/pack-downloader.js?v=${__v}`);
+await Promise.all([
+  import(`../pwa/force-fullscreen.js?v=${__v}`),
+  import(`../pwa/register-sw.js?v=${__v}`),
+  import(`../pwa/faux-lockscreen.js?v=${__v}`),
+  import(`../auth/auth-gate.js?v=${__v}`),
+]);
+void import(`../pwa/pack-downloader.js?v=${__v}`).catch(console.warn);
