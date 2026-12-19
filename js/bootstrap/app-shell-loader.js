@@ -62,6 +62,6 @@ if (typeof window !== "undefined") {
 }
 
 // build-manifest entry is deploy metadata; this loader always imports sibling app-entry.js.
-void (await loadBuildManifest(runtimeVersion));
+void loadBuildManifest(runtimeVersion);
 const v = encodeURIComponent(runtimeVersion);
 await import(`./app-entry.js?v=${v}`);
