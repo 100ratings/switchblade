@@ -5572,7 +5572,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       const items = cfg.enumerate();
       items.forEach((label, idx) => {
         const tile = document.createElement("div");
-        tile.className = `box ${pickerMode} tilt-picker-cell`;
+        tile.className = `bloco ${pickerMode} tilt-picker-cell`;
         const item = createGridItemObject(cfg.normalizeValue(label));
         At(tile, item, idx);
         grid.appendChild(tile);
@@ -8473,7 +8473,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       for (let l = 0; l < d; l++) {
         let c = document.createElement("div");
         if (
-          ((c.className = `box ${appState.currentMode}`),
+          ((c.className = `bloco ${appState.currentMode}`),
             appState.operationalMode === "ultramem" &&
             c.classList.add("ultramem-mode"),
             appState.currentMode === "chess")
