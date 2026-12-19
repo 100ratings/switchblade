@@ -1,0 +1,9 @@
+{
+  "version": "4.2.447",
+  "buildId": "4.2.447+everything0926-v1",
+  "releaseChannel": "production",
+  "entry": "./js/bootstrap/app-entry.js",
+  "corePrecacheScript": "./js/pwa/generated-core-precache.js",
+  "generatedAt": "2026-06-25T00:00:00.000Z",
+  "sb_deploy_marker": "2026-06-08-everything0626-key-v1"
+}

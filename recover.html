@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>Switchblade — Recover</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #010101;
+      color: #e8e8e8;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+      padding: 24px;
+    }
+    p { margin: 0 0 12px; font-size: 16px; }
+    small { opacity: 0.7; }
+  </style>
+</head>
+<body>
+  <div>
+    <p id="msg">Resetting install…</p>
+    <small>You will return to the app in a moment.</small>
+  </div>
+  <script>
+    (function () {
+      try {
+        localStorage.setItem("fp_operational_mode", "full");
+        localStorage.setItem("fp_current_mode", "cards");
+        localStorage.setItem("fp_current_module", "cards");
+        sessionStorage.setItem("sb_boot_recover_once", "1");
+        sessionStorage.removeItem("sb-sw-autoreload-done");
+      } catch {
+        /* ignore */
+      }
+      function go() {
+        var next = new URL("index.html", window.location.href);
+        window.location.replace(next.toString());
+      }
+      var done = false;
+      function finish() {
+        if (done) return;
+        done = true;
+        go();
+      }
+      try {
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker
+            .getRegistrations()
+            .then(function (regs) {
+              return Promise.all(
+                (regs || []).map(function (r) {
+                  return r.unregister().catch(function () {});
+                }),
+              );
+            })
+            .finally(finish);
+        } else {
+          finish();
+        }
+        if (typeof caches !== "undefined" && caches.keys) {
+          caches.keys().then(function (keys) {
+            return Promise.all(
+              keys.map(function (k) {
+                return caches.delete(k).catch(function () {});
+              }),
+            );
+          });
+        }
+      } catch {
+        finish();
+      }
+      setTimeout(finish, 2000);
+    })();
+  </script>
+</body>
+</html>

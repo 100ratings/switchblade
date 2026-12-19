@@ -1,0 +1,66 @@
+{
+    "id": "/switchblade/",
+    "version": "4.2.447",
+    "name": "Switchblade",
+    "short_name": "Switchblade",
+    "categories": [
+        "utilities",
+        "entertainment"
+    ],
+    "shortcuts": [
+        {
+            "name": "Open Numbers",
+            "url": "index.html?mode=numbers",
+            "icons": [
+                {
+                    "src": "icon-192.png",
+                    "sizes": "192x192"
+                }
+            ]
+        },
+        {
+            "name": "Open Cards",
+            "url": "index.html?mode=cards",
+            "icons": [
+                {
+                    "src": "icon-192.png",
+                    "sizes": "192x192"
+                }
+            ]
+        }
+    ],
+    "start_url": "index.html?v=4.2.447",
+    "scope": "./",
+    "display": "fullscreen",
+    "display_override": [
+        "fullscreen",
+        "standalone"
+    ],
+    "orientation": "portrait-primary",
+    "background_color": "#010101",
+    "theme_color": "#010101",
+    "description": "Professional Digital Mentalism Utility",
+    "icons": [
+        {
+            "src": "icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "screenshots": [
+        {
+            "src": "screenshot-1.png",
+            "sizes": "1080x1920",
+            "type": "image/png",
+            "form_factor": "narrow"
+        }
+    ],
+    "sb_deploy_marker": "2026-06-08-everything0626-key-v1"
+}
