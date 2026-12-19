@@ -1,0 +1,31 @@
+name: Package Portuguese Vosk model
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/voxel-pt.yml']
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify upstream archive and package for vosk-browser
+        run: |
+          set -eu
+          file=assets/vosk/vosk-model-small-pt-0.3.tar.gz
+          test ! -e "$file" || exit 0
+          mkdir -p assets/vosk
+          work=$(mktemp -d)
+          curl --retry 3 -fsSL https://alphacephei.com/vosk/models/vosk-model-small-pt-0.3.zip -o "$work/pt.zip"
+          echo "6e1ce909032e1afa7a88e68a3d628ecafff302bdf195befab308826c395e93b7  $work/pt.zip" | sha256sum -c -
+          unzip -q "$work/pt.zip" -d "$work"
+          mv "$work/vosk-model-small-pt-0.3" "$work/model"
+          cp /usr/share/common-licenses/Apache-2.0 "$work/model/LICENSE"
+          echo 'Vosk Portuguese model 0.3, Alpha Cephei, Apache 2.0. Repackaged from https://alphacephei.com/vosk/models/vosk-model-small-pt-0.3.zip for vosk-browser, model data unchanged.' > "$work/model/SOURCE"
+          tar -C "$work" --format=ustar --owner=0 --group=0 --mtime=@0 -czf "$file" model
+          tar -tzf "$file"
+          git add "$file"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add Portuguese offline speech model for Voxel'
+          git push origin HEAD:main
