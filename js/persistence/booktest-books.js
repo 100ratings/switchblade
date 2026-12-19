@@ -15,7 +15,7 @@ export function defaultBooktestState() {
     books: [
       {
         id: "b0",
-        name: "Book 1",
+        name: "Livro 1",
         entries: [
           { page: "12", word: "garden", autoForce: false },
           { page: "47", word: "silver", autoForce: false },
@@ -35,7 +35,7 @@ export function parseBooktestState(raw) {
       .slice(0, MAX_BOOKS)
       .map((b, i) => ({
         id: String(b.id || `b${i}`),
-        name: String(b.name || `Book ${i + 1}`).slice(0, 80),
+        name: String(b.name || `Livro ${i + 1}`).slice(0, 80),
         entries: Array.isArray(b.entries)
           ? b.entries
               .map((e) => ({

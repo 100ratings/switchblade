@@ -7,11 +7,11 @@ const STORAGE_KEY = "fmp_gap_variant";
 const LEGACY_VARIANT_COUNT = 6;
 
 export const FMP_GAP_VARIANTS = [
-  { id: "albums", label: "Albums" },
-  { id: "edit", label: "Edit toolbar" },
-  { id: "storage", label: "Storage" },
-  { id: "count", label: "Item count" },
-  { id: "search", label: "Search" },
+  { id: "albums", label: "Álbuns" },
+  { id: "edit", label: "Barra de edição" },
+  { id: "storage", label: "Armazenamento" },
+  { id: "count", label: "Total de itens" },
+  { id: "search", label: "Buscar" },
 ];
 
 let _wired = false;
@@ -81,9 +81,9 @@ function refreshSelectionText() {
   const el = countEl();
   if (!el) return;
   if (_selectedCount > 0) {
-    el.textContent = `${_selectedCount} Selected`;
+    el.textContent = `${_selectedCount} selecionado${_selectedCount === 1 ? "" : "s"}`;
   } else {
-    el.textContent = `${_totalItems} Item${_totalItems === 1 ? "" : "s"}`;
+    el.textContent = `${_totalItems} ${_totalItems === 1 ? "item" : "itens"}`;
   }
 }
 

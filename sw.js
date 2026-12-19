@@ -1,6 +1,6 @@
 // @sync deploy-marker 2026-06-08-everything0626-key-v1
-const VERSION = '4.2.450';
-const BUILD_ID = '4.2.450+everything0926-v1';
+const VERSION = '4.2.451';
+const BUILD_ID = '4.2.451+everything0926-v1';
 /** Network fetches in SW must not hang on airplane mode / captive Wi‑Fi. */
 const SW_FETCH_TIMEOUT_MS = 4000;
 /** Large offline pack assets (Vosk speech models, etc.) — must exceed slow mobile download time. */
@@ -724,6 +724,7 @@ const PACK_ASSETS = {
     ],
     "voxel": [
     /* AUTO-GENERATED voxel-shared-pack START */
+        './js/pt-br.js',
         './vendor/vosk-browser/dist/vosk.js',
         './js/voxel/generated-voxel-locales.js',
         './js/voxel/generated-voxel-wordlists.js',
@@ -1246,7 +1247,7 @@ function shellCacheCandidateUrls(req) {
 
 function offlineShellFallbackResponse() {
     return new Response(
-        '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Switchblade</title></head><body style="font-family:sans-serif;background:#010101;color:#fff;padding:24px"><h1>Switchblade</h1><p>Offline shell not cached yet. Connect once online, open Switchblade, wait for Offline Ready, then try airplane mode again.</p></body></html>',
+        '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Switchblade</title></head><body style="font-family:sans-serif;background:#010101;color:#fff;padding:24px"><h1>Switchblade</h1><p>Os arquivos ainda não estão salvos. Abra o Switchblade com internet e aguarde a confirmação de uso offline antes de ativar o modo avião</p></body></html>',
         {
             status: 503,
             headers: { 'Content-Type': 'text/html; charset=utf-8' },
@@ -1678,7 +1679,7 @@ function networkFirst(req, timeoutMs) {
         }).catch(() => {
             if (timer) clearTimeout(timer);
             offlineCacheFallback(req).then((cached) => {
-                settle(cached || new Response('Resource not available offline', { status: 404 }));
+                settle(cached || new Response("Recurso indisponível offline", { status: 404 }));
             });
         });
     });
@@ -1807,7 +1808,7 @@ self.addEventListener('fetch', (event) => {
                 offlineCacheFallback(req).then(
                     (cached) =>
                         cached ||
-                        new Response('Resource not available offline', { status: 404 }),
+                        new Response("Recurso indisponível offline", { status: 404 }),
                 ),
             );
             return;
@@ -1815,7 +1816,7 @@ self.addEventListener('fetch', (event) => {
         event.respondWith(
             networkFirst(req, SW_FETCH_TIMEOUT_MS).then((response) => {
                 if (response) return response;
-                return new Response('Resource not available offline', { status: 404 });
+                return new Response("Recurso indisponível offline", { status: 404 });
             }),
         );
         return;
@@ -1826,7 +1827,7 @@ self.addEventListener('fetch', (event) => {
             if (req.mode === 'navigate') {
                 return caches.match(new URL('./index.html', self.registration.scope).toString());
             }
-            return caches.match(req).then((r) => r || new Response('Resource not available offline', { status: 404 }));
+            return caches.match(req).then((r) => r || new Response("Recurso indisponível offline", { status: 404 }));
         })
     );
 });

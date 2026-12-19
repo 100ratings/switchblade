@@ -81,7 +81,7 @@ async function putRecord(record) {
 export async function saveFmpCustomSet(set) {
   const record = {
     id: SET_ID,
-    name: String(set.name || "Custom set"),
+    name: String(set.name || "Conjunto personalizado"),
     stems: set.stems.slice(),
     files: set.files,
     useCustom: true,
@@ -160,7 +160,7 @@ export async function loadFmpCustomRuntime() {
     }
   }
   return {
-    name: rec.name || "Custom set",
+    name: rec.name || "Conjunto personalizado",
     stems: rec.stems.slice(),
     sourceUrl(stem) {
       return sourceUrls[stem] || "";

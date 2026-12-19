@@ -1,3 +1,4 @@
+import { itemPt } from "../pt-br.js";
 /**
  * @file faux-lockscreen.js
  * @purpose Quintaculator-style fake lockscreen when the app is unlocked.
@@ -34,32 +35,32 @@ function updateLSClock() {
   if (lsTime) lsTime.textContent = `${paddedHH}:${mm}`;
 
   const days = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
+    "domingo",
+    "segunda-feira",
+    "terça-feira",
+    "quarta-feira",
+    "quinta-feira",
+    "sexta-feira",
+    "sábado",
   ];
   const months = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
+    "janeiro",
+    "fevereiro",
+    "março",
+    "abril",
+    "maio",
+    "junho",
+    "julho",
+    "agosto",
+    "setembro",
+    "outubro",
+    "novembro",
+    "dezembro",
   ];
   const dayName = days[now.getDay()];
   const monthName = months[now.getMonth()];
   const dateNum = now.getDate();
-  if (lsDate) lsDate.textContent = `${dayName}, ${monthName} ${dateNum}`;
+  if (lsDate) lsDate.textContent = `${dayName}, ${dateNum} de ${monthName}`;
 
   syncLockscreenQuintaDots();
   syncLockscreenPeekCover();
@@ -128,9 +129,10 @@ function syncLockscreenPeekCover() {
       : {};
   const entry = ctx.peekHistory?.[0] ?? null;
   const raw = lockscreenPeekRawLabel(entry);
-  const label = formatCatalogCoverLabel(raw);
+  const theme = entry?.mode || ctx.currentMode;
+  const label = formatCatalogCoverLabel(theme === "cards" || theme === "numbers" ? raw : itemPt(theme, raw));
   if (!label) {
-    el.textContent = "Sunset";
+    el.textContent = "Pôr do sol";
     el.classList.add("ls-peek-cover-word--placeholder");
     return;
   }
@@ -171,11 +173,11 @@ function syncLockscreenQuintaDots() {
     dots[state.index].classList.add("active");
     const metricLabel =
       state.metric === "number"
-        ? "number " + state.length
-        : "length " + state.length;
+        ? "número " + state.length
+        : "tamanho " + state.length;
     row.setAttribute(
       "aria-label",
-      "Quinta " + (state.index + 1) + " of 4, " + metricLabel,
+      "Quinta " + (state.index + 1) + " de 4, " + metricLabel,
     );
   }
 }

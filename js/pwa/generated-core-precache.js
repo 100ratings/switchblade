@@ -27,6 +27,8 @@ self.__SB_CORE_PRECACHE = [
   "./js/dev-mode.js",
   "./js/fmp/fmp-lazy.js",
   "./js/help/mode-instructions.js",
+  "./js/help/settings-option-help.js",
+  "./js/pt-br.js",
   "./js/licensing/entitlement-access.js",
   "./js/licensing/feature-keys.js",
   "./js/modes/mode-controller.js",

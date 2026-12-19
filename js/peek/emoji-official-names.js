@@ -1,3 +1,4 @@
+import { itemPt } from "../pt-br.js";
 /**
  * @file emoji-official-names.js
    * @sync deploy-marker 2026-06-24-backup-import-boot-fix-v1
@@ -233,6 +234,8 @@ export const EMOJI_OFFICIAL_NAMES = {
 /** @param {string} s Same string as peek / grid value */
 export function getEmojiOfficialName(s) {
   if (s == null || s === "") return "";
+  const name = itemPt("emojis", s);
+  if (name !== s) return name;
   let n = EMOJI_OFFICIAL_NAMES[s];
   if (n) return n;
   let t = String(s).normalize("NFC");

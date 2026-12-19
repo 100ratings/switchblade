@@ -1,3 +1,36 @@
+import { itemPt, hasCustomList } from "../pt-br.js";
+import { spokenPhraseForNumber } from "./voxel-numbers-phrases-pt.js";
+
+// Keep each original tile ID, localizing only its spoken forms.
+const ptLists = new Map();
+function brazilianList(id, source) {
+  const custom = hasCustomList(id);
+  if (custom) {
+    try {
+      const list = JSON.parse(localStorage.getItem(`fp_${id}_list`));
+      if (Array.isArray(list) && list.length) source = {entries: list.filter(item => typeof item === "string" && item.trim()).map(item => ({item,phrase:item.toLowerCase()}))};
+    } catch { /* use the bundled vocabulary */ }
+  } else if (ptLists.has(id)) return ptLists.get(id);
+  const entries = source.entries.map(({item, phrase: original}) => {
+    let label = itemPt(id, item);
+    if (id === "numbers") label = spokenPhraseForNumber(Number(item));
+    if (id === "colors") label = original;
+    const phrase = label.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim() || original;
+    const variants = new Set([phrase]);
+    if (id === "cards") {
+      variants.add(phrase.replace(" de ", " "));
+      if (phrase.startsWith("dama ")) variants.add(phrase.replace("dama", "rainha"));
+    }
+    if (id === "numbers" && item === "14") variants.add("catorze");
+    if (id === "animals" && item === "Lion") variants.add("leão africano");
+    for (const form of [...variants]) variants.add(form.normalize("NFD").replace(/\p{M}/gu, ""));
+    const grammar = [...variants];
+    return {item, phrase, aliases: grammar.slice(1), grammar};
+  });
+  const result = {themeId:id, entries};
+  if (!custom) ptLists.set(id, result);
+  return result;
+}
 /**
  * @file voxel-wordlist-source.js * @purpose Compiled JSON wordlists (config/voxel-wordlists → generated-voxel-wordlists.js).
  */
@@ -51,7 +84,7 @@ export function getCompiledWordlist(themeId, locale) {
   const wlLoc = resolveWordlistLocale(locale);
   const bucket = wordlistBucketForLocale(wlLoc);
   const compiled = bucket?.[id];
-  if (compiled?.entries?.length) return compiled;
+  if (compiled?.entries?.length) return wlLoc === "pt" ? brazilianList(id, compiled) : compiled;
   if (wlLoc !== "en-gb") {
     const fallback = wordlistBucketForLocale("en-gb")?.[id];
     if (fallback?.entries?.length) return fallback;

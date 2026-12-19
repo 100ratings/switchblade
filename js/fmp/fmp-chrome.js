@@ -111,7 +111,7 @@ export function setFmpChromeVisible(on) {
 
 export function setFmpAlbumTitle(title) {
   const el = document.querySelector(TITLE_SEL);
-  if (el) el.textContent = title || "Photos";
+  if (el) el.textContent = title || "Fotos";
 }
 
 export function setFmpBottomActionsVisible(on) {

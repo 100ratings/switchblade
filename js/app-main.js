@@ -1,3 +1,4 @@
+import { themePt, itemPt } from "./pt-br.js";
 /**
  * @file app-main.js
   * @sync deploy-marker 2026-06-08-everything0626-key-v1
@@ -169,19 +170,19 @@ const BACKUP_IMPORT_SKIP_KEYS = new Set([
 function sanitizeBackupForImport(parsed) {
   const adjustments = [];
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-    throw new Error("Backup must be a JSON object with fp_* settings.");
+    throw new Error("O backup deve ser um objeto JSON com ajustes fp_*");
   }
   /** @type {Record<string, string>} */
   const out = {};
   for (const key of Object.keys(parsed)) {
     if (!key.startsWith("fp_")) continue;
     if (BACKUP_IMPORT_SKIP_KEYS.has(key)) {
-      adjustments.push(`skipped ${key}`);
+      adjustments.push(`ignorado ${key}`);
       continue;
     }
     const val = parsed[key];
     if (typeof val !== "string") {
-      adjustments.push(`skipped non-string ${key}`);
+      adjustments.push(`valor de texto inválido ignorado ${key}`);
       continue;
     }
     out[key] = val;
@@ -191,7 +192,7 @@ function sanitizeBackupForImport(parsed) {
     const clamped = n === -1 || n === 1 ? n : 0;
     if (String(clamped) !== out[STORAGE_KEYS.GRID_MODIFIER]) {
       out[STORAGE_KEYS.GRID_MODIFIER] = String(clamped);
-      adjustments.push("clamped grid modifier");
+      adjustments.push("tamanho da grade ajustado");
     }
   }
   return { data: out, adjusted: adjustments.length > 0, adjustments };
@@ -366,7 +367,7 @@ const MODULE_SELECTOR_CATS_BASE = {
 
 /** Full Range: user-editable text themes + My photos — list order is stack order. */
 const SPORT_THEME_SELECTOR_LABELS = {
-  football_nations: "FOOTBALL WORLDCUP",
+  football_nations: "COPA DO MUNDO",
   premier: "PREMIER",
   rugby_league: "RUGBY LEAGUE",
   rugby_union: "RUGBY UNION",
@@ -377,7 +378,7 @@ const SPORT_THEME_SELECTOR_LABELS = {
 };
 
 const SPORT_THEME_DROPDOWN_LABELS = {
-  football_nations: "Football Worldcup",
+  football_nations: "Copa do Mundo",
   premier: "Premier",
   rugby_league: "Rugby League",
   rugby_union: "Rugby Union",
@@ -585,21 +586,21 @@ function getUrbanShamanWatsonNote(itemLabel) {
           tactical: "Aircraft Carrier",
           jngl: "A",
           fmp: "balloon",
-          user_photos: "(Add photos: Select theme → My photos → Edit)",
+          user_photos: "(Para adicionar fotos, abra Escolher tema → Minhas fotos → Editar)",
           camera: "Tile 1",
         },
         OPERATIONAL_MODES: [
-          { val: "full", label: "Full Range", emoji: "\u267E" },
-          { val: "peek_only", label: "Peek Only", emoji: "\u{1F50E}" },
+          { val: "full", label: "Modo completo", emoji: "\u267E" },
+          { val: "peek_only", label: "Só espiada", emoji: "\u{1F50E}" },
           {
             val: "force_only",
-            label: "Force Only",
+            label: "Só forçagem",
             emoji: "\u26A0\uFE0F",
           },
-          { val: "quinta", label: "Quinta Mode", emoji: "5\uFE0F\u20E3" },
+          { val: "quinta", label: "Modo Quinta", emoji: "5\uFE0F\u20E3" },
           {
             val: "multi_shuffle_force",
-            label: "Multi Shuffle",
+            label: "Embaralhamento múltiplo",
             emoji: "\u{1F4A2}",
           },
           {
@@ -609,12 +610,12 @@ function getUrbanShamanWatsonNote(itemLabel) {
           },
           {
             val: "pateo_auto",
-            label: "PATEO Automatic",
+            label: "PATEO automático",
             emoji: "\u{1F9BE}",
           },
           { val: "ultramem", label: "ULTRAMEM", emoji: "\u{1F48E}" },
           { val: "wavelength", label: "WAVELENGTH", emoji: "\u{1F30A}" },
-          { val: "booktest", label: "Booktest", emoji: "\u{1F4D6}" },
+          { val: "booktest", label: "Teste do livro", emoji: "\u{1F4D6}" },
           { val: "jngl", label: "JNGL", emoji: "\u{1F33F}" },
           { val: "tilt", label: "TILT", emoji: "\u{1F4F1}" },
           { val: "voxel", label: "Voxel", emoji: "\u{1F3A4}" },
@@ -626,14 +627,14 @@ function getUrbanShamanWatsonNote(itemLabel) {
           wakeLock: null,
           MODES_ORDER: [...AppConstants.DEFAULT_ORDER],
           USER_NAMES: {
-            user1: "The Choice",
-            user2: "Personality",
-            user3: "Cuisine",
-            user_photos: "My photos",
-            camera: "Camera",
+            user1: "A escolha",
+            user2: "Personalidade",
+            user3: "Culinária",
+            user_photos: "Minhas fotos",
+            camera: "Câmera",
           },
           DATA: JSON.parse(JSON.stringify(ModuleRegistry)),
-          btnConfig: { type: "text", value: "SHUFFLE" },
+          btnConfig: { type: "text", value: "EMBARALHAR" },
           gridSizeModifier: 0,
           shuffleTriggerCount: 4,
           operationalMode: "full",
@@ -1460,7 +1461,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         appState._selectedTheme = appState.currentMode;
         let header = document.createElement("div");
         header.className = "module-category-header";
-        header.textContent = "BOOKTEST";
+        header.textContent = "TESTE DO LIVRO";
         t.appendChild(header);
         ["booktest_pages", "booktest_words"].forEach((o) => {
           let s = document.createElement("div");
@@ -1477,7 +1478,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
               : "\u{1F4DD}";
           let i = document.createElement("div");
           i.className = "module-tile-label";
-          i.textContent = o === "booktest_pages" ? "PAGES" : "WORDS";
+          i.textContent = o === "booktest_pages" ? "PÁGINAS" : "PALAVRAS";
           s.appendChild(n);
           s.appendChild(i);
           s.onclick = () => {
@@ -1578,7 +1579,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         // Header
         let header = document.createElement("div");
         header.className = "module-category-header";
-        header.textContent = catName;
+        header.textContent = themePt(catName);
         t.appendChild(header);
 
         // Tiles
@@ -1602,32 +1603,32 @@ function getUrbanShamanWatsonNote(itemLabel) {
               : o === "fmp"
                 ? "FMP"
               : o === "wedding_lux"
-                ? "WEDDING LUX"
+                ? "CASAMENTO DE LUXO"
               : o === "wedding_rustique"
-                ? "WEDDING RUSTIQUE"
+                ? "CASAMENTO RÚSTICO"
               : o === "wedding_indian"
-                ? "WEDDING INDIAN"
+                ? "CASAMENTO INDIANO"
               : o === "wedding_goth"
-                ? "WEDDING GOTH"
+                ? "CASAMENTO GÓTICO"
               : o === "tactical"
-                ? "TACTICAL"
+                ? "TÁTICO"
                 : o === "tactical_terrain"
-                  ? "TERRAIN"
+                  ? "TERRENO"
               : SPORT_THEME_SELECTOR_LABELS[o]
                 ? SPORT_THEME_SELECTOR_LABELS[o]
               : MOVIE_THEME_SELECTOR_LABELS[o]
                 ? MOVIE_THEME_SELECTOR_LABELS[o]
               : o === "lgbt_history"
-                ? "LGBT HISTORY"
+                ? "HISTÓRIA LGBT"
               : o === "nl"
-                ? "NL"
+                ? "HOLANDA"
               : o === "user_photos"
-                ? appState.USER_NAMES.user_photos || "My photos"
+                ? appState.USER_NAMES.user_photos || "Minhas fotos"
               : o === "camera"
-                ? appState.USER_NAMES.camera || "Camera"
+                ? appState.USER_NAMES.camera || "Câmera"
               : o.startsWith("user") && appState.USER_NAMES[o]
                 ? appState.USER_NAMES[o]
-                : o;
+                : themePt(o);
           s.appendChild(n);
           s.appendChild(i);
           /* user_photos must be before startsWith("user") — id starts with "user" too. */
@@ -1636,9 +1637,9 @@ function getUrbanShamanWatsonNote(itemLabel) {
             let editBtn = document.createElement("button");
             editBtn.type = "button";
             editBtn.className = "user-memdeck-edit-btn";
-            editBtn.setAttribute("aria-label", "Edit my photos");
+            editBtn.setAttribute("aria-label", "Editar minhas fotos");
             editBtn.innerHTML =
-              '<span class="user-memdeck-edit-icon" aria-hidden="true">\u270E</span> EDIT';
+              '<span class="user-memdeck-edit-icon" aria-hidden="true">\u270E</span> EDITAR';
             editBtn.addEventListener("click", (ev) => {
               ev.stopPropagation();
               ev.preventDefault();
@@ -1651,9 +1652,9 @@ function getUrbanShamanWatsonNote(itemLabel) {
             let editBtn = document.createElement("button");
             editBtn.type = "button";
             editBtn.className = "user-memdeck-edit-btn";
-            editBtn.setAttribute("aria-label", "Load FMP set");
+            editBtn.setAttribute("aria-label", "Carregar conjunto FMP");
             editBtn.innerHTML =
-              '<span class="user-memdeck-edit-icon" aria-hidden="true">\u270E</span> EDIT';
+              '<span class="user-memdeck-edit-icon" aria-hidden="true">\u270E</span> EDITAR';
             editBtn.addEventListener("click", (ev) => {
               ev.stopPropagation();
               ev.preventDefault();
@@ -1665,9 +1666,9 @@ function getUrbanShamanWatsonNote(itemLabel) {
             let editBtn = document.createElement("button");
             editBtn.type = "button";
             editBtn.className = "user-memdeck-edit-btn";
-            editBtn.setAttribute("aria-label", "Edit user list");
+            editBtn.setAttribute("aria-label", "Editar lista pessoal");
             editBtn.innerHTML =
-              '<span class="user-memdeck-edit-icon" aria-hidden="true">\u270E</span> EDIT';
+              '<span class="user-memdeck-edit-icon" aria-hidden="true">\u270E</span> EDITAR';
             editBtn.addEventListener("click", (ev) => {
               ev.stopPropagation();
               ev.preventDefault();
@@ -1812,7 +1813,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         // Render Header
         let header = document.createElement("div");
         header.className = "module-category-header";
-        header.textContent = catName;
+        header.textContent = themePt(catName);
         t.appendChild(header);
 
         // Render Tiles
@@ -1847,9 +1848,9 @@ function getUrbanShamanWatsonNote(itemLabel) {
             let editBtn = document.createElement("button");
             editBtn.type = "button";
             editBtn.className = "user-memdeck-edit-btn";
-            editBtn.setAttribute("aria-label", "Edit user stack");
+            editBtn.setAttribute("aria-label", "Editar baralho personalizado");
             editBtn.innerHTML =
-              '<span class="user-memdeck-edit-icon" aria-hidden="true">\u270E</span> EDIT';
+              '<span class="user-memdeck-edit-icon" aria-hidden="true">\u270E</span> EDITAR';
             editBtn.addEventListener("click", (ev) => {
               ev.stopPropagation();
               ev.preventDefault();
@@ -1862,9 +1863,9 @@ function getUrbanShamanWatsonNote(itemLabel) {
             let editBtn = document.createElement("button");
             editBtn.type = "button";
             editBtn.className = "user-memdeck-edit-btn";
-            editBtn.setAttribute("aria-label", "Edit booktest books");
+            editBtn.setAttribute("aria-label", "Editar livros");
             editBtn.innerHTML =
-              '<span class="user-memdeck-edit-icon" aria-hidden="true">\u270E</span> EDIT';
+              '<span class="user-memdeck-edit-icon" aria-hidden="true">\u270E</span> EDITAR';
             editBtn.addEventListener("click", (ev) => {
               ev.stopPropagation();
               ev.preventDefault();
@@ -1877,9 +1878,9 @@ function getUrbanShamanWatsonNote(itemLabel) {
             let editBtn = document.createElement("button");
             editBtn.type = "button";
             editBtn.className = "user-memdeck-edit-btn";
-            editBtn.setAttribute("aria-label", "Load FMP set");
+            editBtn.setAttribute("aria-label", "Carregar conjunto FMP");
             editBtn.innerHTML =
-              '<span class="user-memdeck-edit-icon" aria-hidden="true">\u270E</span> EDIT';
+              '<span class="user-memdeck-edit-icon" aria-hidden="true">\u270E</span> EDITAR';
             editBtn.addEventListener("click", (ev) => {
               ev.stopPropagation();
               ev.preventDefault();
@@ -1910,7 +1911,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
 
       let guestHeader = document.createElement("div");
       guestHeader.className = "module-category-header";
-      guestHeader.textContent = "GUEST MODES";
+      guestHeader.textContent = "MODOS CONVIDADOS";
       t.appendChild(guestHeader);
 
       let dawsTile = document.createElement("div");
@@ -2443,17 +2444,17 @@ function getUrbanShamanWatsonNote(itemLabel) {
       if (controlsPanel) controlsPanel.hidden = !unlocked;
       if (statusLine) {
         statusLine.textContent = isDevModeActive()
-          ? "Developer mode is ON — pre-release content is visible for testing."
-          : "Developer mode is OFF — pre-release content is hidden (purchase unlocks still apply).";
+          ? "Modo de desenvolvedor ativo, recursos em teste visíveis"
+          : "Modo de desenvolvedor desativado, recursos em teste ocultos";
       }
       if (toggleBtn) {
         toggleBtn.textContent = isDevModeActive()
-          ? "TURN DEVELOPER MODE OFF"
-          : "TURN DEVELOPER MODE ON";
+          ? "DESATIVAR MODO DE DESENVOLVEDOR"
+          : "ATIVAR MODO DE DESENVOLVEDOR";
       }
       if (gatedList) {
         const labels = {
-          football_nations: "Football World Cup (football_nations)",
+          football_nations: "Copa do Mundo (football_nations)",
           premier: "Premier (premier)",
           rugby_league: "Rugby League (rugby_league)",
           rugby_union: "Rugby Union (rugby_union)",
@@ -2461,7 +2462,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
           nba: "NBA (nba)",
           nhl: "NHL (nhl)",
           mlb: "MLB (mlb)",
-          voxel: "Voxel voice mode (voxel)",
+          voxel: "Modo de voz Voxel (voxel)",
         };
         gatedList.innerHTML = "";
         DEV_GATED_THEMES.forEach((id) => {
@@ -2539,7 +2540,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       return !0;
     }
     function showModeUnavailableNotice() {
-      const text = "Not available in this mode.";
+      const text = "Indisponível neste modo";
       const shown = sbShowMediaToast(text, null, {
         prominent: !0,
         autoHideMs: 3200,
@@ -2640,7 +2641,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
             ? false
             : runtimeVersion === moduleVersion;
         const swOk = !swVersion || !runtimeVersion || swVersion === runtimeVersion;
-        coherenceEl.textContent = moduleOk && swOk ? "OK" : "MISMATCH";
+        coherenceEl.textContent = moduleOk && swOk ? "OK" : "DIVERGÊNCIA";
       }
       if (traceEntryEl) {
         traceEntryEl.textContent =
@@ -2701,10 +2702,10 @@ function getUrbanShamanWatsonNote(itemLabel) {
       if (tierEl) tierEl.textContent = tier;
       if (devModeEl) {
         devModeEl.textContent = !isDevModeUnlocked()
-          ? "Locked"
+          ? "Bloqueado"
           : isDevModeActive()
-            ? "Active"
-            : "Unlocked (off)";
+            ? "Ativo"
+            : "Desbloqueado (inativo)";
       }
       let entList = [];
       if (typeof window.getSwitchbladeLicenseEntitlements === "function") {
@@ -2717,14 +2718,14 @@ function getUrbanShamanWatsonNote(itemLabel) {
       }
       if (entsEl) {
         entsEl.textContent =
-          entList.length > 0 ? entList.join(", ") : "(none listed)";
+          entList.length > 0 ? entList.join(", ") : "(nenhum)";
       }
       if (packsEl) {
         if (tier === "legacy") {
-          packsEl.textContent = "All packs (legacy unlock)";
+          packsEl.textContent = "Todos os pacotes (acesso antigo)";
         } else if (tier === "feature") {
           packsEl.textContent =
-            entList.length > 0 ? entList.join(", ") : "(master key only)";
+            entList.length > 0 ? entList.join(", ") : "(apenas chave principal)";
         } else if (tier === "none" || tier === "unknown") {
           packsEl.textContent = "—";
         } else {
@@ -2744,10 +2745,10 @@ function getUrbanShamanWatsonNote(itemLabel) {
               est.quota != null ? (est.quota / 1073741824).toFixed(1) : "?";
             storageEl.textContent = `${u} MB / ${q} GB`;
           } else {
-            storageEl.textContent = "Not available";
+            storageEl.textContent = "Não disponível";
           }
         } catch {
-          storageEl.textContent = "Unavailable";
+          storageEl.textContent = "Indisponível";
         }
       }
       const swDiag =
@@ -2757,7 +2758,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
           ? window.__SB_SW_DIAG
           : {};
       if (swAttemptedEl) {
-        swAttemptedEl.textContent = swDiag.attempted ? "Yes" : "No";
+        swAttemptedEl.textContent = swDiag.attempted ? "Sim" : "Não";
       }
       if (swErrorEl) {
         swErrorEl.textContent =
@@ -2777,7 +2778,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
             : "—";
       }
       if (swControllerEl) {
-        swControllerEl.textContent = swDiag.hasController ? "Yes" : "No";
+        swControllerEl.textContent = swDiag.hasController ? "Sim" : "Não";
       }
       if (swFetchEl) {
         swFetchEl.textContent =
@@ -2857,7 +2858,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         const v = encodeURIComponent(
           resolveOfflineCacheVersion() || APP_VERSION_LABEL || "dev",
         );
-        const mod = await import(`../pwa/offline-boot-manifest.js?v=${v}`);
+        const mod = await import(`./pwa/offline-boot-manifest.js?v=${v}`);
         if (mod && Array.isArray(mod.OFFLINE_BOOT_PRECACHE_URLS)) {
           return mod.OFFLINE_BOOT_PRECACHE_URLS.filter(
             (u) => !isOfflineBootBinaryAsset(u),
@@ -3014,7 +3015,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         }
       } catch (err) {
         const reason =
-          err && err.message ? String(err.message) : String(err || "boot drill failed");
+          err && err.message ? String(err.message) : String(err || "falha no teste de inicialização");
         return { ok: false, reason };
       }
     }
@@ -3103,9 +3104,9 @@ function getUrbanShamanWatsonNote(itemLabel) {
       setUI(
         "●",
         "#f39c12",
-        "OFFLINE READY STATUS: CHECKING…",
-        "Checking installation status…",
-        "Checking installation status. Please wait…",
+        "USO OFFLINE EM VERIFICAÇÃO…",
+        "Verificando a instalação…",
+        "Verificando a instalação, aguarde…",
       );
       setProgress(false, 0, "");
       let bootPackOk = isCoreElementsPackCachedForSw();
@@ -3118,11 +3119,11 @@ function getUrbanShamanWatsonNote(itemLabel) {
           setUI(
             "●",
             "#f39c12",
-            "OFFLINE READY STATUS: DOWNLOADING…",
-            "Caching core offline files for this device…",
-            "This step installs the app engine for offline use (usually under a minute). Theme images continue in the background after READY.",
+            "USO OFFLINE, BAIXANDO…",
+            "Salvando arquivos essenciais neste dispositivo…",
+            "A instalação offline costuma levar menos de um minuto, as imagens dos temas continuam baixando em segundo plano",
           );
-          setProgress(true, 0, "Starting core offline install…");
+          setProgress(true, 0, "Iniciando instalação offline…");
 
           packProgressHandler = (event) => {
             const d = event && event.detail ? event.detail : {};
@@ -3133,7 +3134,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
               setProgress(
                 true,
                 0,
-                `Pack ${packNum} of ${packTotal}: ${packId}…`,
+                `Pacote ${packNum} of ${packTotal}: ${packId}…`,
               );
               return;
             }
@@ -3152,14 +3153,14 @@ function getUrbanShamanWatsonNote(itemLabel) {
             const stalledMs = now - (packProgressHandler._lastAt || now);
             const stallNote =
               stalledMs >= 30000 && total > 0 && done < total
-                ? " — still working (slow connection)"
+                ? " em andamento (conexão lenta)"
                 : "";
             setProgress(
               true,
               pct,
               total > 0
-                ? `${packId}: ${done} / ${total} files (${pct}%)${currentUrl ? ` — ${currentUrl.split("/").pop()}` : ""}${stallNote}`
-                : `Downloading ${packId}…`,
+                ? `${packId}: ${done} / ${total} arquivos (${pct}%)${currentUrl ? ` — ${currentUrl.split("/").pop()}` : ""}${stallNote}`
+                : `Baixando ${packId}…`,
             );
           };
           window.addEventListener(
@@ -3194,38 +3195,38 @@ function getUrbanShamanWatsonNote(itemLabel) {
           setUI(
             "●",
             "#f39c12",
-            "OFFLINE READY STATUS: VERIFYING…",
-            "Verifying the full offline boot path on this device…",
-            "Running a quick boot check — this confirms cached files can load without the network.",
+            "USO OFFLINE, VERIFICANDO…",
+            "Verificando a inicialização offline neste aparelho…",
+            "Testando se os arquivos salvos permitem abrir o app offline…",
           );
           const drill = await runOfflineBootDrill();
           if (!drill.ok) {
             ready = false;
-            drillReason = drill.reason || "boot drill failed";
+            drillReason = drill.reason || "falha no teste de inicialização";
           }
         }
         if (ready) {
           const assetsNote = status.assetsPackOk
-            ? "Theme background images are cached on this device."
-            : "Theme background images cache separately when online — grids work offline, but some theme art may be blank until you connect once.";
+            ? "As imagens dos temas já estão neste dispositivo"
+            : "As imagens são salvas separadamente quando há conexão, alguns temas podem aparecer sem imagens até o download terminar";
           setUI(
             "✓",
             "#27ae60",
-            "OFFLINE READY STATUS: READY",
+            "PRONTO PARA USO OFFLINE",
             status.runtimeOfflineReady
-              ? "Ready: You are running Switchblade offline right now on this device."
-              : "Ready: Core files are cached and service worker control is active.",
+              ? "O Switchblade já está funcionando offline neste aparelho"
+              : "Arquivos essenciais salvos e service worker ativo",
             status.runtimeOfflineReady
-              ? `${assetsNote} Aeroplane-mode cold start is working.`
-              : `Switchblade is ready for offline use. ${assetsNote}`,
+              ? `${assetsNote} A inicialização no modo avião está funcionando`
+              : `O Switchblade está pronto para uso offline. ${assetsNote}`,
           );
         } else if (status.runtimeOfflineReady) {
           setUI(
             "✓",
             "#27ae60",
-            "OFFLINE READY STATUS: READY",
-            "Ready: You are running Switchblade offline right now on this device.",
-            "App engine is working in aeroplane mode. Theme images may still need one online session to cache.",
+            "PRONTO PARA USO OFFLINE",
+            "O Switchblade já está funcionando offline neste aparelho",
+            "O app funciona no modo avião, mas algumas imagens ainda podem precisar de uma conexão para serem salvas",
           );
         } else {
           const missingPreview = status.missing
@@ -3233,22 +3234,22 @@ function getUrbanShamanWatsonNote(itemLabel) {
             .map((p) => p.replace(/^\.\//, ""))
             .join(", ");
           const reason = drillReason
-            ? `Boot verification failed (${drillReason}). Stay online and reopen this screen.`
+            ? `Falha no teste de inicialização (${drillReason}). Mantenha a conexão e reabra esta tela`
             : !status.swControlled
-            ? "Service worker control not active yet. Open once online, then reload."
+            ? "O service worker ainda não está ativo, abra o app com internet e recarregue"
             : !status.cacheSupported
-              ? "Cache storage is unavailable on this device/browser."
+              ? "Este dispositivo ou navegador não permite salvar o cache"
               : status.missing.length > 0
-                ? `Missing ${status.missing.length} cached file(s)${missingPreview ? `: ${missingPreview}${status.missing.length > 6 ? "…" : ""}` : ""}. Stay online and wait for the install to finish.`
+                ? `Faltam ${status.missing.length} arquivo(s) no cache${missingPreview ? `: ${missingPreview}${status.missing.length > 6 ? "…" : ""}` : ""}. Stay online and wait for the install to finish.`
                 : !bootPackOk && !status.packsOk
-                  ? "Core offline install did not finish. Stay online and try again."
-                  : "Offline check failed. Stay online and try again.";
+                  ? "Instalação offline incompleta, mantenha a conexão e tente novamente"
+                  : "Falha na verificação offline, conecte-se e tente novamente";
           setUI(
             "✕",
             "#e74c3c",
-            "OFFLINE READY STATUS: NOT READY",
+            "USO OFFLINE INDISPONÍVEL",
             reason,
-            "Connect to the internet, run Check for update, wait for Offline Ready here, then test aeroplane mode.",
+            "Conecte-se, toque em Verificar atualizações e aguarde a confirmação de uso offline antes de testar o modo avião",
           );
         }
       } catch {
@@ -3257,9 +3258,9 @@ function getUrbanShamanWatsonNote(itemLabel) {
         setUI(
           "✕",
           "#e74c3c",
-          "OFFLINE READY STATUS: UNKNOWN",
-          "Could not verify offline readiness on this device right now.",
-          "Offline readiness could not be verified right now. Connect briefly, run Check for update, then recheck this status.",
+          "USO OFFLINE NÃO VERIFICADO",
+          "Não foi possível verificar o uso offline neste aparelho agora",
+          "Conecte-se, toque em Verificar atualizações e verifique novamente a disponibilidade offline",
         );
       } finally {
         clearPackProgressHandler();
@@ -3557,11 +3558,11 @@ function getUrbanShamanWatsonNote(itemLabel) {
     appState.MODES_ORDER = [...AppConstants.DEFAULT_ORDER];
     appState.HIDDEN_THEMES = new Set();
     appState.USER_NAMES = {
-      user1: "The Choice",
-      user2: "Personality",
-      user3: "Cuisine",
-      user_photos: "My photos",
-      camera: "Camera",
+      user1: "A escolha",
+      user2: "Personalidade",
+      user3: "Culinária",
+      user_photos: "Minhas fotos",
+      camera: "Câmera",
     };
     appState.DATA = JSON.parse(JSON.stringify(z));
     Object.assign(appState.DATA, {
@@ -3580,7 +3581,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         items: ["—"],
       },
     });
-    appState.btnConfig = { type: "text", value: "SHUFFLE" };
+    appState.btnConfig = { type: "text", value: "EMBARALHAR" };
     appState.shuffleTriggerCount = 4;
     appState.operationalMode = "full";
     appState.forceHasBeenUsed = !1;
@@ -3816,14 +3817,14 @@ function getUrbanShamanWatsonNote(itemLabel) {
         );
         if (!hasAtLeastOneSwipable) {
           appState.HIDDEN_THEMES.delete(id);
-          alert("At least one swipable theme must remain visible.");
+          alert("Deixe pelo menos um tema visível para navegar com o dedo");
           vibrate(80);
           return;
         }
       }
       if (!ensureCurrentThemeCanBeSwiped()) {
         appState.HIDDEN_THEMES.delete(id);
-        alert("At least one swipable theme must remain visible.");
+        alert("Deixe pelo menos um tema visível para navegar com o dedo");
         vibrate(80);
         return;
       }
@@ -3859,11 +3860,14 @@ function getUrbanShamanWatsonNote(itemLabel) {
       if (o)
         try {
           appState.USER_NAMES = JSON.parse(o);
+          for (const [id, original] of Object.entries({user1:"The Choice", user2:"Personality", user3:"Cuisine", user_photos:"My photos", camera:"Camera"})) {
+            if (appState.USER_NAMES[id] === original) appState.USER_NAMES[id] = themePt(id);
+          }
         } catch { }
       if (!appState.USER_NAMES.user_photos)
-        appState.USER_NAMES.user_photos = "My photos";
+        appState.USER_NAMES.user_photos = "Minhas fotos";
       if (appState.USER_NAMES.camera == null)
-        appState.USER_NAMES.camera = "Camera";
+        appState.USER_NAMES.camera = "Câmera";
       let s = Storage.getItem("fp_shuffle_count");
       if (s)
         try {
@@ -4109,7 +4113,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
     function qt() {
       if (
         !confirm(
-          "Factory Reset: This will delete all custom lists and settings. Are you sure?",
+          "Restaurar os padrões apagará todas as listas personalizadas e os ajustes. Deseja continuar?",
         )
       )
         return;
@@ -4162,13 +4166,13 @@ function getUrbanShamanWatsonNote(itemLabel) {
       let o = t.target.files[0];
       if (!o) return;
       if (o.size > BACKUP_IMPORT_MAX_BYTES) {
-        alert("Error: Backup file is too large.");
+        alert("O arquivo de backup é grande demais");
         t.target.value = "";
         return;
       }
       let s = new FileReader();
       s.onerror = function () {
-        alert("Error: Could not read backup file.");
+        alert("Não foi possível ler o backup");
         t.target.value = "";
       };
       s.onload = function (n) {
@@ -4176,13 +4180,13 @@ function getUrbanShamanWatsonNote(itemLabel) {
           let parsed = JSON.parse(n.target.result);
           let { data, adjusted, adjustments } = sanitizeBackupForImport(parsed);
           if (!Object.keys(data).length) {
-            alert("Error: Backup contains no valid settings.");
+            alert("O backup não tem ajustes válidos");
             t.target.value = "";
             return;
           }
           if (
             !confirm(
-              "Importing this backup will overwrite your current settings and lists. Continue?",
+              "Importar este backup substituirá seus ajustes atuais. Deseja continuar?",
             )
           ) {
             t.target.value = "";
@@ -4202,10 +4206,10 @@ function getUrbanShamanWatsonNote(itemLabel) {
             /* ignore */
           }
           let msg =
-            "Settings imported successfully. The app will now reload.";
+            "Ajustes importados, o app será recarregado";
           if (adjusted) {
             msg +=
-              "\n\nSome entries were adjusted for compatibility (" +
+              "Algumas entradas foram ajustadas por compatibilidade (" +
               adjustments.join(", ") +
               ").";
           }
@@ -4215,7 +4219,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
           alert(
             i && i.message
               ? String(i.message)
-              : "Error: Invalid backup file.",
+              : "Arquivo de backup inválido",
           );
           console.error(i);
         }
@@ -4279,13 +4283,13 @@ function getUrbanShamanWatsonNote(itemLabel) {
         label = "MNEMOJIC";
       } else if (appState.currentMode === "user_photos") {
         key = "user_photos";
-        label = "User Photos";
+        label = "Minhas fotos";
       } else if (appState.currentMode === "camera") {
         key = "camera";
-        label = "Camera";
+        label = "Câmera";
       } else if (window.MEMDECK && window.MEMDECK.isMemdeckMode(i)) {
         key = "memdeck";
-        label = "Memdeck";
+        label = "Baralho memorizado";
       }
 
       n && (n.textContent = label);
@@ -4296,8 +4300,8 @@ function getUrbanShamanWatsonNote(itemLabel) {
         bodyEl = document.getElementById("settings-help-body");
       if (!titleEl || !bodyEl) return;
       const fallback = {
-        title: "Setting Help",
-        body: "Help text for this setting is not available yet.",
+        title: "Ajuda do ajuste",
+        body: "Ainda não há ajuda para este ajuste",
       };
       let help = fallback;
       try {
@@ -4318,9 +4322,9 @@ function getUrbanShamanWatsonNote(itemLabel) {
       } catch {
         help = fallback;
       }
-      titleEl.textContent = help.title || "Setting Help";
+      titleEl.textContent = help.title || "Ajuda do ajuste";
       bodyEl.textContent =
-        help.body || "Help text for this setting is not available yet.";
+        help.body || "Ainda não há ajuda para este ajuste";
       const activeModal = [
         "tilt-settings-modal",
         "voxel-settings-modal",
@@ -4508,10 +4512,10 @@ function getUrbanShamanWatsonNote(itemLabel) {
         return appState.USER_NAMES[themeId] || formatModeOrThemeIdLabel(themeId);
       }
       if (themeId === "jngl") return "JNGL";
-      if (themeId === "tactical_terrain") return "Terrain";
-      if (themeId === "booktest_pages") return "Booktest — Pages";
-      if (themeId === "booktest_words") return "Booktest — Words";
-      return formatModeOrThemeIdLabel(themeId);
+      if (themeId === "tactical_terrain") return "Terreno";
+      if (themeId === "booktest_pages") return "Teste do livro (páginas)";
+      if (themeId === "booktest_words") return "Teste do livro (palavras)";
+      return themePt(themeId);
     }
     function getPeekHistoryOperationalModeLabel() {
       if (appState.isDawsGuestMode) return "Noctarium";
@@ -5059,7 +5063,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       }
       if (valueEl) valueEl.textContent = String(appState.tiltSensitivity);
       const isTicker = appState.tiltNavKind === TILT_NAV_KIND_TICKER;
-      if (sensLabel) sensLabel.innerHTML = "TILT<br>SENS";
+      if (sensLabel) sensLabel.innerHTML = "TILT<br>SENSIB.";
       if (navKindSel) {
         navKindSel.disabled = false;
         navKindSel.value = isTicker ? TILT_NAV_KIND_TICKER : TILT_NAV_KIND_TILT;
@@ -5140,8 +5144,8 @@ function getUrbanShamanWatsonNote(itemLabel) {
         onOrientationLockWarning: (reason) => {
           const text =
             reason === "denied"
-              ? "Tilt lock off — allow Motion & Orientation for this site in iOS Settings, then tap a tile again."
-              : "Tilt lock unavailable — motion sensors not detected. Allow Motion & Orientation access, then tap a tile again.";
+              ? "Trava desligada, permita o acesso a Movimento e Orientação e toque novamente no bloco"
+              : "Sensores de movimento não detectados, permita o acesso a Movimento e Orientação e toque novamente em um bloco";
           const shown = sbShowMediaToast(text, null, {
             prominent: true,
             autoHideMs: 4200,
@@ -5215,7 +5219,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       const dlBtn = document.getElementById("voxel-settings-download-btn");
       if (!localeSel) return;
 
-      let locale = "en-gb";
+      let locale = "pt";
       let stackRevision = "—";
       try {
         const v = encodeURIComponent(
@@ -5228,8 +5232,8 @@ function getUrbanShamanWatsonNote(itemLabel) {
             const el = document.createElement("option");
             el.value = opt.id;
             const size = opt.sizeHint ? ` (${opt.sizeHint})` : "";
-            const large = opt.largeDownload ? " — large download" : "";
-            el.textContent = `${opt.nativeLabel || opt.label}${size}${large}`;
+            const large = opt.largeDownload ? " (download grande)" : "";
+            el.textContent = `${opt.label || opt.nativeLabel}${size}${large}`;
             localeSel.appendChild(el);
           }
         }
@@ -5257,15 +5261,15 @@ function getUrbanShamanWatsonNote(itemLabel) {
         if (hint) {
           const wlNote =
             cfg.wordlistLocale && cfg.wordlistLocale !== locale
-              ? ` Uses UK English wordlists (shared with en-us).`
+              ? ` Usa listas em inglês britânico compartilhadas com o inglês americano`
               : "";
           const largeNote = cfg.largeDownload
-            ? " Swedish model is a large download (~289 MB)."
+            ? " O modelo sueco tem cerca de 289 MB"
             : "";
           if (themes.length) {
-            hint.textContent = `${cfg.label}: ${themes.length} themes translated (${themes.slice(0, 6).join(", ")}${themes.length > 6 ? ", …" : ""}).${wlNote}${largeNote}`;
+            hint.textContent = `${themes.length} temas em ${cfg.label} (${themes.slice(0, 6).map(themePt).join(", ")}${themes.length > 6 ? ", …" : ""}).${wlNote}${largeNote}`;
           } else {
-            hint.textContent = `No compiled wordlists for ${cfg.label} yet.${largeNote}`;
+            hint.textContent = `Ainda não há listas para ${cfg.label} nesta versão${largeNote}`;
           }
         }
         const packMod = await import(`./voxel/voxel-pack.js?v=${v}`);
@@ -5274,16 +5278,16 @@ function getUrbanShamanWatsonNote(itemLabel) {
         if (packStatus) {
           const cfg = localeMod.getVoxelSpeechLocaleConfig(locale);
           packStatus.textContent = [
-            `stack: ${stackRevision}`,
-            `runtime: ${sharedReady ? "cached" : "not downloaded"}`,
-            `model (${cfg.label}): ${modelReady ? "cached" : "not downloaded"}`,
+            `versão: ${stackRevision}`,
+            `sistema: ${sharedReady ? "salvo" : "não baixado"}`,
+            `modelo de voz: ${modelReady ? "salvo" : "não baixado"}`,
           ].join(" · ");
         }
         if (dlBtn) {
           dlBtn.textContent =
             sharedReady && modelReady
-              ? "SPEECH PACK READY (RE-DOWNLOAD)"
-              : `DOWNLOAD SPEECH PACK (${localeMod.getVoxelSpeechLocaleConfig(locale).label.toUpperCase()})`;
+              ? "PACOTE PRONTO (BAIXAR DE NOVO)"
+              : `BAIXAR PACOTE DE VOZ`;
         }
         const entitledStacks = listEntitledMemdeckStacksForVoxel();
         const stackSection = document.getElementById("voxel-stack-mode-section");
@@ -5328,7 +5332,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         }
       } catch (err) {
         if (packStatus) {
-          packStatus.textContent = `Voxel settings unavailable: ${err?.message || err}`;
+          packStatus.textContent = `Ajustes do Voxel indisponíveis: ${err?.message || err}`;
         }
       }
       refreshVoxelDiagnostics();
@@ -5443,7 +5447,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         if (forceShow) area.hidden = false;
       } catch (err) {
         area.hidden = false;
-        area.value = `Word list failed: ${err?.message || err}. Upload full js/voxel/ (voxel-wordlist.js, voxel-deps.js).`;
+        area.value = `Falha ao abrir a lista: ${err?.message || err}. Envie a pasta js/voxel/ completa`;
       }
     }
 
@@ -5461,26 +5465,26 @@ function getUrbanShamanWatsonNote(itemLabel) {
         const xf = appState.voxelStackLastTransform;
         stackParts.push(
           xf
-            ? `stack: on · ${stackLabel} · ${xf.spoken}→${xf.display}`
-            : `stack: on · ${stackLabel}`,
+            ? `baralho ativo · ${stackLabel} · ${xf.spoken}→${xf.display}`
+            : `baralho ativo · ${stackLabel}`,
         );
       } else {
-        stackParts.push("stack: off");
+        stackParts.push("baralho desativado");
       }
       el.textContent = [
         ...stackParts,
-        `locale: ${locale}`,
-        `phase: ${d.phase || appState.voxelPhase || "idle"}`,
-        `micActive: ${d.micActive === true ? "yes" : d.micActive === false ? "no" : "—"}`,
-        `armed: ${d.armedIndex ?? appState.voxelArmedIndex ?? -1}`,
-        `lex: ${d.lexiconSize ?? "—"}`,
+        `idioma: ${locale}`,
+        `fase: ${({idle:"em espera",loading:"carregando",listening:"ouvindo",locked:"travado",error:"erro"})[d.phase || appState.voxelPhase || "idle"] || d.phase || appState.voxelPhase}`,
+        `microfone ativo: ${d.micActive === true ? "sim" : d.micActive === false ? "não" : "—"}`,
+        `ativado: ${d.armedIndex ?? appState.voxelArmedIndex ?? -1}`,
+        `léxico: ${d.lexiconSize ?? "—"}`,
         `mic→vosk: ${d.micContextRate ?? "?"}→${d.feedRate ?? 16000}Hz`,
-        `vosk: ${d.partialEvents ?? 0}p/${d.resultEvents ?? 0}f chunks:${d.audioChunks ?? 0} pending:${d.pendingSamples ?? 0} feedErr:${d.feedErrors ?? 0}${d.lastFeedError ? ` (${d.lastFeedError})` : ""}`,
-        `heard: ${d.lastTranscript || "—"}`,
-        `match: ${d.lastMatch || "—"} → ${d.lastItem || "—"}`,
-        `score: ${d.lastMatchScore != null ? Number(d.lastMatchScore).toFixed(2) : "—"}`,
-        `grammar: ${d.grammarActive ? `yes (${d.grammarPhraseCount ?? "?"})` : "no"}${d.relaxedRecognition ? " · relaxed" : ""}`,
-        `orient: ${d.orientationPerm ?? (d.orientationLock === "no-sensor" ? "no-sensor" : d.orientationLock ? "armed" : "off")}${d.sensorSource ? ` · ${d.sensorSource}` : ""}${d.baselineReady != null ? ` · base:${d.baselineReady ? "ok" : "…"}` : ""}${d.lockSensitivity != null ? ` · lockSens:${d.lockSensitivity}` : ""}${d.lockAxisDeg != null ? ` · axis:${d.lockAxisDeg}°` : ""}${d.orientEvents != null ? ` · oEv:${d.orientEvents}` : ""}${d.motionEvents != null ? ` · mEv:${d.motionEvents}` : ""}${d.lastDHoriz != null ? ` · dH:${Number(d.lastDHoriz).toFixed(0)} dV:${Number(d.lastDVert).toFixed(0)}` : ""}${d.lastDAlpha != null ? ` dA:${Number(d.lastDAlpha).toFixed(0)}` : ""}${d.gravityAngleDelta != null ? ` gΔ:${Number(d.gravityAngleDelta).toFixed(0)}` : ""}`,
+        `vosk: ${d.partialEvents ?? 0}p/${d.resultEvents ?? 0}f blocos:${d.audioChunks ?? 0} pendentes:${d.pendingSamples ?? 0} erro de envio:${d.feedErrors ?? 0}${d.lastFeedError ? ` (${d.lastFeedError})` : ""}`,
+        `ouvido: ${d.lastTranscript || "—"}`,
+        `resultado: ${d.lastMatch || "—"} → ${itemPt(appState.currentMode,d.lastItem) || "—"}`,
+        `pontuação: ${d.lastMatchScore != null ? Number(d.lastMatchScore).toFixed(2) : "—"}`,
+        `gramática: ${d.grammarActive ? `sim (${d.grammarPhraseCount ?? "?"})` : "não"}${d.relaxedRecognition ? " · flexível" : ""}`,
+        `orientação: ${d.orientationPerm ?? (d.orientationLock === "no-sensor" ? "sem sensor" : d.orientationLock ? "ativa" : "inativa")}${d.sensorSource ? ` · ${d.sensorSource}` : ""}${d.baselineReady != null ? ` · base:${d.baselineReady ? "ok" : "…"}` : ""}${d.lockSensitivity != null ? ` · sensib.:${d.lockSensitivity}` : ""}${d.lockAxisDeg != null ? ` · eixo:${d.lockAxisDeg}°` : ""}${d.orientEvents != null ? ` · oEv:${d.orientEvents}` : ""}${d.motionEvents != null ? ` · mEv:${d.motionEvents}` : ""}${d.lastDHoriz != null ? ` · dH:${Number(d.lastDHoriz).toFixed(0)} dV:${Number(d.lastDVert).toFixed(0)}` : ""}${d.lastDAlpha != null ? ` dA:${Number(d.lastDAlpha).toFixed(0)}` : ""}${d.gravityAngleDelta != null ? ` gΔ:${Number(d.gravityAngleDelta).toFixed(0)}` : ""}`,
       ].join(" · ");
       const wlArea = document.getElementById("voxel-settings-wordlist");
       if (wlArea && !wlArea.hidden) void refreshVoxelWordlistPanel(false);
@@ -5550,7 +5554,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       cards: {
         gridModClass: "tilt-picker-grid--cards",
         expectedCount: 52,
-        ariaLabel: "Full deck card picker",
+        ariaLabel: "Seletor de cartas do baralho completo",
         enumerate: enumeratePlayingCards,
         normalizeValue: (v) => formatCardString(v),
       },
@@ -5568,7 +5572,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       const items = cfg.enumerate();
       items.forEach((label, idx) => {
         const tile = document.createElement("div");
-        tile.className = `box ${pickerMode} tilt-picker-cell`;
+        tile.className = `bloco ${pickerMode} tilt-picker-cell`;
         const item = createGridItemObject(cfg.normalizeValue(label));
         At(tile, item, idx);
         grid.appendChild(tile);
@@ -5784,7 +5788,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       updatePeekHistorySessionStatus();
       if (((t.innerHTML = ""), appState.peekHistory.length === 0)) {
         t.innerHTML =
-          '<div class="peek-history-empty">No history</div>';
+          '<div class="peek-history-empty">Sem histórico</div>';
         return;
       }
       (appState.peekHistory.forEach((o) => {
@@ -5828,7 +5832,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
             (o.jnglWord || o.scrubbleWord) &&
             o.n
           ) {
-            n = `<div class="peek-history-jngl-word"><span class="peek-history-jngl-word-label">Word</span><strong class="peek-history-jngl-word-text">${shamanNoteEscape(String(o.n))}</strong></div>`;
+            n = `<div class="peek-history-jngl-word"><span class="peek-history-jngl-word-label">Palavra</span><strong class="peek-history-jngl-word-text">${shamanNoteEscape(String(o.n))}</strong></div>`;
           } else if (o.mode === "fmp" && (o.fmpSrc || o.n)) {
             let fmpImg = o.fmpSrc
               ? String(o.fmpSrc)
@@ -5902,12 +5906,12 @@ function getUrbanShamanWatsonNote(itemLabel) {
                                              <div style="width: 4.5vh; height: 4.5vh; background: ${bgColor}; border: 1px solid #333; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 4px;">
                                                 <img src="${AppConstants.TRANSPARENT_PXL}" style="width: 100%; height: auto; max-width: 100%; max-height: 100%; aspect-ratio: 1/1; object-fit: contain; background-image: url('${src}'); background-size: ${cols * 100}% ${rows * 100}%; background-position: ${u}% ${d}%; background-repeat: no-repeat;">
                                              </div>
-                                             <span${capAttr}>${shamanNoteEscape(o.n)}</span>
+                                             <span${capAttr}>${shamanNoteEscape(itemPt(o.mode,o.n))}</span>
                                             </div>${usMeta}</div>`;
             } else n = o.n;
           } else
             o.appState && o.n
-              ? (n = `${o.appState} ${o.n}`)
+              ? (n = `${o.appState} ${itemPt(o.mode || appState.currentMode,o.n)}`)
               : o.n != null
                 ? (n = shamanNoteEscape(String(o.n)))
                 : o.text && (n = o.text);
@@ -5918,7 +5922,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
           appState.DATA.emojis.items.includes(emojiCandidate)
         ) {
           let officialRaw = getEmojiOfficialName(emojiCandidate);
-          let officialUi = formatEmojiOfficialNameForUi(officialRaw);
+          let officialUi = itemPt("emojis",emojiCandidate) || formatEmojiOfficialNameForUi(officialRaw);
           n = `<div class="peek-history-emoji-layout"><span class="peek-history-emoji-glyph">${shamanNoteEscape(emojiCandidate)}</span><div class="peek-history-emoji-details"><div class="peek-history-emoji-official-name">${shamanNoteEscape(officialUi || "Emoji")}</div><div class="peek-history-emoji-quinta-slot"></div></div></div>`;
         }
         (typeof n == "string" &&
@@ -6070,7 +6074,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
             <div class="sprite-zoom-poster-title">${shamanNoteEscape(title)}</div>
             ${metaRow ? `<div class="sprite-zoom-poster-meta">${metaRow}</div>` : ""}
             ${ratingRow}
-            <div class="sprite-zoom-poster-label">SYNOPSIS</div>
+            <div class="sprite-zoom-poster-label">SINOPSE</div>
             <div class="sprite-zoom-poster-body" role="textbox" aria-readonly="true" tabindex="0">${overview}</div>
           `;
     }
@@ -6109,9 +6113,9 @@ function getUrbanShamanWatsonNote(itemLabel) {
         overlayImg.src = img.currentSrc || img.src || AppConstants.TRANSPARENT_PXL;
         overlayImg.style.objectFit = "contain";
         metadata.innerHTML = `
-            <div class="sprite-zoom-species-title">${shamanNoteEscape(itemLabel)}</div>
-            <div class="sprite-zoom-species-label">CAPTION</div>
-            <div class="sprite-zoom-species-body" role="textbox" aria-readonly="true" tabindex="0">Your custom photo. Edit title in Settings → My photos.</div>
+            <div class="sprite-zoom-species-title">${shamanNoteEscape(itemPt(mode,itemLabel))}</div>
+            <div class="sprite-zoom-species-label">LEGENDA</div>
+            <div class="sprite-zoom-species-body" role="textbox" aria-readonly="true" tabindex="0">Edite a legenda da sua foto em Ajustes → Escolher tema → Minhas fotos</div>
           `;
         overlay.style.display = "flex";
         void overlay.offsetWidth;
@@ -6166,9 +6170,9 @@ function getUrbanShamanWatsonNote(itemLabel) {
         let ann = captionAnnotations[itemLabel];
         let body = ann != null ? String(ann) : "";
         let captionLabel =
-          mode === "lgbt_history" ? "ABOUT" : mode === "nl" ? "ENGLISH" : "DETAILS";
+          mode === "lgbt_history" ? "SOBRE" : mode === "nl" ? "PORTUGUÊS" : "DETALHES";
         metadata.innerHTML = `
-            <div class="sprite-zoom-species-title">${shamanNoteEscape(itemLabel)}</div>
+            <div class="sprite-zoom-species-title">${shamanNoteEscape(itemPt(mode,itemLabel))}</div>
             <div class="sprite-zoom-species-label">${captionLabel}</div>
             <div class="sprite-zoom-species-body" role="textbox" aria-readonly="true" tabindex="0">${shamanNoteEscape(body)}</div>
           `;
@@ -6176,9 +6180,9 @@ function getUrbanShamanWatsonNote(itemLabel) {
         overlay.classList.add("sprite-zoom-variant--urban");
         let randomID = Math.floor(100 + Math.random() * 900);
         let now = new Date();
-        let months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-        let dateStr = `${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
-        let timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        let months = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
+        let dateStr = `${now.getDate()} DE ${months[now.getMonth()]} DE ${now.getFullYear()}`;
+        let timeStr = now.toLocaleTimeString("pt-BR", { hour: '2-digit', minute: '2-digit' });
 
         let watsonNote = getUrbanShamanWatsonNote(itemLabel);
         let noteInner = watsonNote
@@ -6188,7 +6192,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         metadata.innerHTML = `
             <div style="font-weight: 600; margin-bottom: 2px;">DSC0${randomID}.JPG</div>
             <div style="font-size: 12px; opacity: 0.8;">${dateStr}  &bull;  ${timeStr}  &bull;  4032 &times; 3024  &bull;  12.2 MP</div>
-            <div class="urban-shaman-note-label">NOTE</div>
+            <div class="urban-shaman-note-label">NOTA</div>
             <div class="urban-shaman-note-field" role="textbox" aria-readonly="true" tabindex="0">${noteInner}</div>
           `;
       }
@@ -6332,12 +6336,12 @@ function getUrbanShamanWatsonNote(itemLabel) {
     }
     async function xAcquireGridCameraStream() {
       if (!_cameraLiveUserArmed || !window.__sbBootRenderDone) {
-        const blocked = new Error("Camera preview blocked until user enters Camera live view");
+        const blocked = new Error("A prévia será liberada ao abrir a câmera");
         blocked.name = "CameraStreamBlocked";
         throw blocked;
       }
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        throw new Error("Camera API unavailable (use https or localhost).");
+        throw new Error("Câmera indisponível, use HTTPS ou localhost");
       }
       const facing = _gridCameraFacing;
       const attempts = [
@@ -6386,7 +6390,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
           last = e;
         }
       }
-      throw last || new Error("getUserMedia failed");
+      throw last || new Error("Falha ao acessar a câmera");
     }
     function xStartCameraForGrid() {
       if (!xGridCameraShouldRunLive()) {
@@ -6439,14 +6443,14 @@ function getUrbanShamanWatsonNote(itemLabel) {
         sbHideMediaToast();
       } catch (e) {
         if (e && e.name === "CameraStreamBlocked") return;
-        console.warn("Camera preview:", e);
+        console.warn("Prévia da câmera", e);
         const name = e && e.name ? String(e.name) : "";
         const friendly =
           name === "NotAllowedError" || name === "PermissionDeniedError"
-            ? "Camera access was denied. Allow the camera for this site in browser settings, then tap Retry."
+            ? "Acesso à câmera negado, permita o uso da câmera neste site e tente novamente"
             : name === "NotReadableError" || name === "TrackStartError"
-              ? "Camera is busy or unavailable. Close other apps using the camera, then tap Retry."
-              : "Camera could not start. Use https (or localhost), check permissions, then Retry.";
+              ? "Câmera ocupada ou indisponível, feche os outros apps que usam a câmera e tente novamente"
+              : "Falha ao iniciar a câmera, use HTTPS ou localhost e verifique as permissões";
         sbShowMediaToast(friendly, () => xStartCameraForGrid());
       }
     }
@@ -6531,7 +6535,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         btn.innerText = appState.btnConfig.value.toUpperCase();
         return;
       }
-      btn.innerText = "SHUFFLE";
+      btn.innerText = "EMBARALHAR";
     }
     function syncUIState() {
       let t = document.getElementById("randomise-btn");
@@ -6549,13 +6553,13 @@ function getUrbanShamanWatsonNote(itemLabel) {
       if (appState.isMaxMode && appState.maxPhase === 3) {
         t.style.display = "none";
       } else if (appState.isMaxMode && appState.maxPhase >= 4) {
-        t.innerHTML = '<div>return to beginning of experiment</div>';
+        t.innerHTML = '<div>voltar ao início do experimento</div>';
         t.style.display = "block";
       } else if (appState.isMaxMode && appState.maxForceUsed) {
-        t.innerHTML = '<div>progress to next phase</div>';
+        t.innerHTML = '<div>avançar para a próxima fase</div>';
         t.style.display = "block";
       } else if (appState.isMaxMode || appState.currentMode === "science") {
-        t.innerHTML = '<div>randomise set</div><div class="science-seed">random seed: 1375937368</div>';
+        t.innerHTML = '<div>embaralhar conjunto</div><div class="science-seed">semente aleatória: 1375937368</div>';
         t.style.display = "block";
         t.classList.remove("urban_shaman-shuffle", "jngl-shuffle", "tactical-shuffle", "football_nations-shuffle", "premier-shuffle", "basketball-shuffle", "nfl-shuffle", "sport-composite-shuffle", "wedding_lux-shuffle", "wedding_rustique-shuffle", "wedding_indian-shuffle", "wedding_goth-shuffle");
       } else if (appState.currentMode === "dead_or_alive") {
@@ -6566,7 +6570,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         t.style.display = "block";
         t.classList.remove("urban_shaman-shuffle", "jngl-shuffle", "tactical-shuffle", "football_nations-shuffle", "premier-shuffle", "basketball-shuffle", "nfl-shuffle", "sport-composite-shuffle", "wedding_lux-shuffle", "wedding_rustique-shuffle", "wedding_indian-shuffle", "wedding_goth-shuffle");
       } else if (appState.currentMode === "urban_shaman" || appState.currentMode === "user_photos") {
-        t.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:0"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg><span>Shuffle Album</span>';
+        t.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:0"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg><span>Embaralhar álbum</span>';
         t.style.display = "flex";
         t.classList.add("urban_shaman-shuffle");
         t.classList.remove("jngl-shuffle", "tactical-shuffle", "football_nations-shuffle", "premier-shuffle", "basketball-shuffle", "nfl-shuffle", "sport-composite-shuffle", "wedding_lux-shuffle", "wedding_rustique-shuffle", "wedding_indian-shuffle", "wedding_goth-shuffle");
@@ -6601,7 +6605,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         t.classList.remove("urban_shaman-shuffle", "jngl-shuffle", "wedding_lux-shuffle", "wedding_rustique-shuffle", "wedding_indian-shuffle", "wedding_goth-shuffle", "football_nations-shuffle", "premier-shuffle", "basketball-shuffle", "nfl-shuffle", "sport-composite-shuffle");
         t.classList.add("tactical-shuffle");
       } else if (isSportCompositeTheme(appState.currentMode)) {
-        t.innerText = "SHUFFLE";
+        t.innerText = "EMBARALHAR";
         t.removeAttribute("aria-label");
         t.style.display = "flex";
         t.classList.remove("urban_shaman-shuffle", "jngl-shuffle", "tactical-shuffle", "wedding_lux-shuffle", "wedding_rustique-shuffle", "wedding_indian-shuffle", "wedding_goth-shuffle", "sport-composite-shuffle");
@@ -6613,7 +6617,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         t.classList.remove("urban_shaman-shuffle", "tactical-shuffle", "football_nations-shuffle", "premier-shuffle", "basketball-shuffle", "nfl-shuffle", "sport-composite-shuffle", "wedding_lux-shuffle", "wedding_rustique-shuffle", "wedding_indian-shuffle", "wedding_goth-shuffle", "movies-shuffle");
         t.classList.add("jngl-shuffle");
       } else if (isMoviePosterTheme(appState.currentMode)) {
-        t.innerText = "SHUFFLE";
+        t.innerText = "EMBARALHAR";
         t.removeAttribute("aria-label");
         t.style.display = "flex";
         t.style.textTransform = "uppercase";
@@ -6629,7 +6633,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>')
             : appState.btnConfig.type === "custom"
               ? (t.innerText = appState.btnConfig.value.toUpperCase())
-              : (t.innerText = "SHUFFLE"));
+              : (t.innerText = "EMBARALHAR"));
       }
       if (t) {
         t.classList.remove(
@@ -6691,9 +6695,9 @@ function getUrbanShamanWatsonNote(itemLabel) {
       ) {
         let o =
           document.getElementById("custom-btn-text-input").value.trim() ||
-          "SHUFFLE";
+          "EMBARALHAR";
         appState.btnConfig.value = o;
-      } else appState.btnConfig.value = "SHUFFLE";
+      } else appState.btnConfig.value = "EMBARALHAR";
       (Storage.setItem("fp_btn_config", JSON.stringify(appState.btnConfig)),
         syncUIState(),
         Tt());
@@ -7024,40 +7028,40 @@ function getUrbanShamanWatsonNote(itemLabel) {
           rb.style.textTransform = "uppercase";
           rb.style.display = "flex";
         } else if (appState.currentMode === "tactical" || appState.currentMode === "tactical_terrain") {
-          rb.innerText = "SHUFFLE";
+          rb.innerText = "EMBARALHAR";
           rb.removeAttribute("aria-label");
           rb.style.textTransform = "uppercase";
           rb.style.display = "flex";
         } else if (isSportCompositeTheme(appState.currentMode)) {
-          rb.innerText = "SHUFFLE";
+          rb.innerText = "EMBARALHAR";
           rb.removeAttribute("aria-label");
           rb.style.textTransform = "uppercase";
           rb.style.display = "flex";
         } else if (appState.currentMode === "wedding_lux") {
-          rb.innerText = "SHUFFLE";
+          rb.innerText = "EMBARALHAR";
           rb.removeAttribute("aria-label");
           rb.style.textTransform = "uppercase";
           rb.style.display = "flex";
         } else if (appState.currentMode === "wedding_rustique") {
-          rb.innerText = "SHUFFLE";
+          rb.innerText = "EMBARALHAR";
           rb.removeAttribute("aria-label");
           rb.style.textTransform = "uppercase";
           rb.style.display = "flex";
         } else if (appState.currentMode === "wedding_indian") {
-          rb.innerText = "SHUFFLE";
+          rb.innerText = "EMBARALHAR";
           rb.removeAttribute("aria-label");
           rb.style.textTransform = "uppercase";
           rb.style.display = "flex";
         } else if (appState.currentMode === "wedding_goth") {
-          rb.innerText = "SHUFFLE";
+          rb.innerText = "EMBARALHAR";
           rb.removeAttribute("aria-label");
           rb.style.textTransform = "uppercase";
           rb.style.display = "flex";
         } else if (appState.currentMode === "urban_shaman" || appState.currentMode === "user_photos") {
-          rb.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:0"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg><span>Shuffle Album</span>';
+          rb.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:0"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg><span>Embaralhar álbum</span>';
           rb.style.display = "flex";
         } else {
-          rb.innerText = "SHUFFLE";
+          rb.innerText = "EMBARALHAR";
           rb.removeAttribute("aria-label");
           rb.style.textTransform = "";
         }
@@ -7727,17 +7731,17 @@ function getUrbanShamanWatsonNote(itemLabel) {
         audioDiv.className = "max-audio-ui";
         audioDiv.innerHTML = `
                 <div class="max-timer" id="max-timer">5.0</div>
-                <button class="max-record-btn" id="max-record-btn">RECORD</button>
+                <button class="max-record-btn" id="max-record-btn">GRAVAR</button>
                 <div class="max-audio-controls">
-                  <button class="max-play-btn" id="max-play-btn" disabled>PLAY</button>
-                  <button class="max-reverse-btn" id="max-reverse-btn" disabled>REVERSE</button>
+                  <button class="max-play-btn" id="max-play-btn" disabled>OUVIR</button>
+                  <button class="max-reverse-btn" id="max-reverse-btn" disabled>INVERTER</button>
                 </div>
               `;
         t.appendChild(audioDiv);
         syncUIState();
         let rbPhase3 = document.getElementById("randomise-btn");
         if (rbPhase3) {
-          rbPhase3.innerHTML = '<div>RETURN TO START</div>';
+          rbPhase3.innerHTML = '<div>VOLTAR AO INÍCIO</div>';
           rbPhase3.style.display = "block";
           rbPhase3.style.textTransform = "uppercase";
         }
@@ -7952,7 +7956,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
                 appState.maxPhase = 4;
                 let rb = document.getElementById("randomise-btn");
                 if (rb) {
-                  rb.innerHTML = '<div>return to beginning of experiment</div>';
+                  rb.innerHTML = '<div>voltar ao início do experimento</div>';
                   rb.style.display = "block";
                   rb.style.textTransform = "lowercase";
                 }
@@ -7975,14 +7979,14 @@ function getUrbanShamanWatsonNote(itemLabel) {
                 appState.maxAudioBuffer = null;
                 playBtn.disabled = true;
                 reverseBtn.disabled = true;
-                timerEl.textContent = "ERROR";
+                timerEl.textContent = "ERRO";
                 recordBtn.classList.remove("recording");
                 setMaxAudioFailure(
                   "capture_too_small",
                   `capture-bytes:${totalBytes}`,
                 );
                 sbShowMediaToast(
-                  "Recording was too short or empty for playback. Please tap RECORD again and speak clearly for the full countdown.",
+                  "A gravação está vazia ou curta demais, toque em GRAVAR novamente",
                   () => maxPhase3RecordOnce(),
                 );
                 successCode();
@@ -8001,7 +8005,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
                   appState.maxAudioBuffer = null;
                   playBtn.disabled = false; // HTMLAudio fallback still works
                   reverseBtn.disabled = true;
-                  timerEl.textContent = "READY";
+                  timerEl.textContent = "PRONTO";
                   recordBtn.classList.remove("recording");
                   setMaxAudioFailure(
                     "decode_too_short",
@@ -8013,7 +8017,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
                     decodedDurationSec: dur.toFixed(3),
                   });
                   sbShowMediaToast(
-                    "Playback is available, but reverse is unavailable for this recording. Tap PLAY or record again.",
+                    "O áudio pode ser reproduzido, mas não pode ser invertido neste dispositivo",
                     () => maxPhase3RecordOnce(),
                   );
                   successCode();
@@ -8028,7 +8032,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
                 }
                 playBtn.disabled = false;
                 reverseBtn.disabled = false;
-                timerEl.textContent = "READY";
+                timerEl.textContent = "PRONTO";
                 recordBtn.classList.remove("recording");
                 updateMaxAudioDiag({
                   status: "ready_full",
@@ -8042,7 +8046,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
                 appState.maxAudioBuffer = null;
                 playBtn.disabled = false; // allow fallback via HTMLAudio
                 reverseBtn.disabled = true;
-                timerEl.textContent = "READY";
+                timerEl.textContent = "PRONTO";
                 setMaxAudioFailure(
                   "decode_failed",
                   err && err.message ? err.message : String(err),
@@ -8052,7 +8056,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
                   route: "html-audio",
                 });
                 sbShowMediaToast(
-                  "Recording saved, but reverse is unavailable on this device for this capture. Tap PLAY or record again.",
+                  "Gravação salva, a reprodução invertida não está disponível neste aparelho",
                   () => maxPhase3RecordOnce(),
                 );
                 recordBtn.classList.remove("recording");
@@ -8096,7 +8100,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
               err && err.message ? err.message : String(err),
             );
             sbShowMediaToast(
-              "Microphone access was blocked or unavailable. Allow the mic for this site in browser settings, then tap Retry.",
+              "Microfone indisponível ou bloqueado, permita o acesso e tente novamente",
               () => maxPhase3RecordOnce(),
             );
             timerEl.textContent = "5.0";
@@ -8136,7 +8140,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
               err && err.message ? err.message : String(err),
             );
             sbShowMediaToast(
-              "Playback failed on this device. Tap RECORD again, then try PLAY once more.",
+              "Falha na reprodução, toque em GRAVAR e tente novamente",
               () => maxPhase3RecordOnce(),
             );
           }
@@ -8177,7 +8181,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
               err && err.message ? err.message : String(err),
             );
             sbShowMediaToast(
-              "Reverse playback failed on this device. Tap RECORD again, then try REVERSE.",
+              "Falha ao reproduzir ao contrário, toque em GRAVAR e tente novamente",
               () => maxPhase3RecordOnce(),
             );
           }
@@ -8469,7 +8473,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       for (let l = 0; l < d; l++) {
         let c = document.createElement("div");
         if (
-          ((c.className = `box ${appState.currentMode}`),
+          ((c.className = `bloco ${appState.currentMode}`),
             appState.operationalMode === "ultramem" &&
             c.classList.add("ultramem-mode"),
             appState.currentMode === "chess")
@@ -8716,7 +8720,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         row = Math.floor(idx / cols),
         bgX = cols > 1 ? (col / (cols - 1)) * 100 : 0,
         bgY = rows > 1 ? (row / (rows - 1)) * 100 : 0,
-        safe = String(name)
+        safe = String(data === appState.DATA.football_nations ? itemPt("flags", name) : name)
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/"/g, "&quot;"),
@@ -8769,7 +8773,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       } else if (appState.currentMode === "cards")
         ((s = `<span>${o.text}</span>`), (i = o.isRed), (n = o.text));
       else if (appState.currentMode === "flags")
-        ((s = `<span class="flag-emoji">${o.text.appState}</span><span class="flag-name">${o.text.n}</span>`),
+        ((s = `<span class="flag-emoji">${o.text.appState}</span><span class="flag-name">${itemPt("flags",o.text.n)}</span>`),
           (n = o.text.n));
       else if (appState.currentMode === "starsigns")
         ((s = starsignDisplayHtml(o.text)), (n = o.text.n));
@@ -8778,7 +8782,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
           (n = o.text.n));
       else if (appState.currentMode === "chess") {
         let u = o.text.c === "w" ? "white" : "black";
-        ((s = `<span class="chess-icon ${u}">${o.text.appState}</span><span class="chess-name ${u}">${o.text.n.replace("White ", "").replace("Black ", "")}</span>`),
+        ((s = `<span class="chess-icon ${u}">${o.text.appState}</span><span class="chess-name ${u}">${itemPt("chess",o.text.n).split(" ")[0]}</span>`),
           (n = o.text.n));
       } else if (appState.currentMode === "esp")
         ((s = `${o.text.svg}`), (n = o.text.n));
@@ -8818,7 +8822,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         let src = u._objectUrls && u._objectUrls[h];
         s = src
           ? `<img class="sprite-img" src="${src}" alt="" style="object-fit:cover;width:100%;height:100%;" />`
-          : `<div class="sprite-img user-photo-placeholder" style="min-height:3rem;background:#e8e8e8;border-radius:2px" role="img" aria-label="No image"></div>`;
+          : `<div class="sprite-img user-photo-placeholder" style="min-height:3rem;background:#e8e8e8;border-radius:2px" role="img" aria-label="Sem imagem"></div>`;
         n = d;
       } else if (
         isMoviePosterTheme(appState.currentMode) &&
@@ -8834,7 +8838,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         let src = u.posterPaths[d];
         s = src
           ? `<img class="sprite-img movies-poster-img" src="${src}" alt="" />`
-          : `<div class="sprite-img user-photo-placeholder" style="min-height:3rem;background:#1a1a1a;border-radius:8px" role="img" aria-label="No poster"></div>`;
+          : `<div class="sprite-img user-photo-placeholder" style="min-height:3rem;background:#1a1a1a;border-radius:8px" role="img" aria-label="Sem cartaz"></div>`;
         n = d;
       } else if (
         appState.DATA[appState.currentMode] &&
@@ -8862,7 +8866,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
             ? nlTileFrontHtml(spriteImg, d)
             : spriteImg;
         n = d;
-      } else ((s = o.text), (n = o.text));
+      } else ((s = ["numbers","emojis"].includes(appState.currentMode) ? o.text : itemPt(appState.currentMode,o.text)), (n = o.text));
       return { html: s, val: n, isRed: i, isEl: isEl };
     }
     function sBB(el, o) {
@@ -10965,7 +10969,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
           (t.dataset.value = o.toLowerCase()));
       } else if (appState.currentMode === "flags") {
         let s = _t(o);
-        ((t.innerHTML = `<span class="flag-emoji">${s.appState}</span><span class="flag-name">${s.n}</span>`),
+        ((t.innerHTML = `<span class="flag-emoji">${s.appState}</span><span class="flag-name">${itemPt("flags",s.n)}</span>`),
           (t.dataset.value = s.n));
       } else if (appState.currentMode === "starsigns") {
         let s = Pt(o);
@@ -10977,7 +10981,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       } else if (appState.currentMode === "chess") {
         let s = Et(o),
           n = s.c === "w" ? "white" : "black";
-        ((t.innerHTML = `<span class="chess-icon ${n}">${s.appState}</span><span class="chess-name ${n}">${s.n.replace("White ", "").replace("Black ", "")}</span>`),
+        ((t.innerHTML = `<span class="chess-icon ${n}">${s.appState}</span><span class="chess-name ${n}">${itemPt("chess",s.n).split(" ")[0]}</span>`),
           (t.dataset.value = s.n));
       } else if (appState.currentMode === "esp") {
         let s = Ut(o);
@@ -11030,7 +11034,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         } else {
           t.innerHTML = src
             ? `<div class="box-inner"><div class="box-front"><img class="sprite-img movies-poster-img" src="${src}" alt="" /></div><div class="box-back">\u2715</div></div>`
-            : `<div class="box-inner"><div class="box-front"><div class="sprite-img user-photo-placeholder" style="min-height:3rem;background:#1a1a1a;border-radius:8px" role="img" aria-label="No poster"></div></div><div class="box-back">\u2715</div></div>`;
+            : `<div class="box-inner"><div class="box-front"><div class="sprite-img user-photo-placeholder" style="min-height:3rem;background:#1a1a1a;border-radius:8px" role="img" aria-label="Sem cartaz"></div></div><div class="box-back">\u2715</div></div>`;
         }
         (applyMoviesPosterRotation(t, null),
           (t.dataset.value = label),
@@ -11138,7 +11142,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
           applyMoviesPosterRotation(t, null);
         }
         ((t.dataset.value = o), t.classList.add("sprite-cell"));
-      } else ((t.innerText = o), (t.dataset.value = o));
+      } else ((t.innerText = ["numbers","emojis"].includes(appState.currentMode) ? o : itemPt(appState.currentMode,o)), (t.dataset.value = o));
     }
     function Mt(t) {
       let o = t.dataset.value,
@@ -13159,7 +13163,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         appState.isMnemojicGuestMode ||
         appState.isMaxMode
       ) {
-        alert("Resequence Themes is unavailable while this mode restricts theme access.");
+        alert("Não é possível reordenar os temas enquanto este modo restringe a seleção");
         vibrate(70);
         return;
       }
@@ -13191,8 +13195,8 @@ function getUrbanShamanWatsonNote(itemLabel) {
       }
       document.getElementById("custom-modal").style.display = "flex";
       document.getElementById("user-module-name").value = appState.USER_NAMES[t];
-      document.getElementById("user-list-input").value = appState.DATA[t].items.join("\n");
-      document.getElementById("custom-modal-title").innerText = "EDIT " + t.toUpperCase();
+      document.getElementById("user-list-input").value = appState.DATA[t].items.map(value => itemPt(t,value)).join("\n");
+      document.getElementById("custom-modal-title").innerText = "EDITAR " + (appState.USER_NAMES[t] || themePt(t)).toUpperCase();
     }
     function Rt() {
       document.getElementById("custom-modal").style.display = "none";
@@ -13207,7 +13211,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
     function Mo() {
       let t =
         document.getElementById("user-module-name").value.trim() ||
-        "User " + appState.editingUserMode.slice(-1);
+        "Usuário " + appState.editingUserMode.slice(-1);
       ((appState.USER_NAMES[appState.editingUserMode] = t),
         Storage.setItem(
           "fp_user_names",
@@ -13221,7 +13225,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         )
         .map((n) => n.trim())
         .filter((n) => n.length > 0);
-      (s.length < 1 && (s = ["Option 1", "Option 2", "Option 3"]),
+      (s.length < 1 && (s = ["Opção 1", "Opção 2", "Opção 3"]),
         appState.DATA[appState.editingUserMode] &&
         (appState.DATA[appState.editingUserMode].items = s),
         (appState.MODULE_STATES[appState.editingUserMode].defaultForce = s[0]),
@@ -13249,8 +13253,8 @@ function getUrbanShamanWatsonNote(itemLabel) {
           ? appState.USER_NAMES[o] || o
           : o === "jngl"
             ? "JNGL"
-            : o;
-        let hideButtonLabel = isUserHiddenTheme(o) ? "UNHIDE" : "HIDE";
+            : themePt(o);
+        let hideButtonLabel = isUserHiddenTheme(o) ? "MOSTRAR" : "OCULTAR";
         n.innerHTML = `<div style="display:flex; align-items:center;" class="drag-trigger"><span class="reorder-handle">\u2630</span><span>${i}</span></div><div class="reorder-controls"><button type="button" onclick="moveMode(${s}, -1)">\u2191</button><button type="button" onclick="moveMode(${s}, 1)">\u2193</button><button type="button" class="reorder-hide-btn ${isUserHiddenTheme(o) ? "reorder-hide-btn-active" : ""}" onclick="toggleModeHidden('${o}')">${hideButtonLabel}</button></div>`;
 
         const syncOrder = () => {
@@ -13414,15 +13418,15 @@ function getUrbanShamanWatsonNote(itemLabel) {
           let del = document.createElement("button");
           del.type = "button";
           del.className = "booktest-tab-delete";
-          del.setAttribute("aria-label", "Delete book");
-          del.title = "Delete book";
+          del.setAttribute("aria-label", "Excluir livro");
+          del.title = "Excluir livro";
           del.textContent = "\u2715";
           del.onclick = (ev) => {
             ev.stopPropagation();
             ev.preventDefault();
             if (
               !confirm(
-                "Are you sure you want to delete this book?",
+                "Deseja mesmo excluir este livro?",
               )
             )
               return;
@@ -13452,7 +13456,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         let p = document.createElement("input");
         p.type = "text";
         p.className = "booktest-entry-page";
-        p.placeholder = "Page #";
+        p.placeholder = "Página";
         p.value = entry.page;
         p.oninput = () => {
           active.entries[idx].page = p.value;
@@ -13460,7 +13464,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         let w = document.createElement("input");
         w.type = "text";
         w.className = "booktest-entry-word";
-        w.placeholder = "Word";
+        w.placeholder = "Palavra";
         w.value = entry.word;
         w.oninput = () => {
           active.entries[idx].word = w.value;
@@ -13468,7 +13472,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         let labF = document.createElement("label");
         labF.className = "booktest-entry-force";
         labF.title =
-          "Auto force this page and word together after four uninterrupted shuffles";
+          "Forçar esta página e palavra juntas após quatro embaralhamentos seguidos";
         let cbF = document.createElement("input");
         cbF.type = "checkbox";
         cbF.checked = entry.autoForce;
@@ -13482,11 +13486,11 @@ function getUrbanShamanWatsonNote(itemLabel) {
           renderBooktestEditorForm();
         };
         labF.appendChild(cbF);
-        labF.appendChild(document.createTextNode(" Auto"));
+        labF.appendChild(document.createTextNode(" Automático"));
         let rm = document.createElement("button");
         rm.type = "button";
         rm.className = "booktest-entry-remove";
-        rm.setAttribute("aria-label", "Remove row");
+        rm.setAttribute("aria-label", "Remover linha");
         rm.textContent = "\u2715";
         rm.onclick = () => {
           active.entries.splice(idx, 1);
@@ -13540,7 +13544,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       let id = "b" + Date.now();
       booktestEditDraft.books.push({
         id,
-        name: "Book " + (booktestEditDraft.books.length + 1),
+        name: "Livro " + (booktestEditDraft.books.length + 1),
         entries: [{ page: "", word: "", autoForce: false }],
       });
       booktestEditDraft.activeBookId = id;
@@ -13574,17 +13578,17 @@ function getUrbanShamanWatsonNote(itemLabel) {
         );
         if (entries.length === 0) {
           alert(
-            "No valid lines found. Use page, then comma, then text; only the first word after the comma is used (e.g. 12, garden or 100, echo chamber). Lines starting with # are ignored.",
+            "Nenhuma linha válida. Informe a página, uma vírgula e a palavra (ex. 12, jardim). Só a primeira palavra após a vírgula será usada. Linhas iniciadas por # serão ignoradas",
           );
           return;
         }
         if (
           !confirm(
-            "Replace all rows in the current book with " +
+            "Substituir todas as linhas do livro atual por " +
               entries.length +
-              " entr" +
-              (entries.length === 1 ? "y" : "ies") +
-              " from this file?",
+              " entrada" +
+              (entries.length === 1 ? "" : "s") +
+              " deste arquivo?",
           )
         )
           return;
@@ -13596,18 +13600,18 @@ function getUrbanShamanWatsonNote(itemLabel) {
         renderBooktestEditorForm();
         if (skippedInvalid || skippedDup) {
           alert(
-            "Import complete." +
+            "Importação concluída" +
               (skippedInvalid
-                ? " Skipped " + skippedInvalid + " invalid line(s)."
+                ? " Ignoradas " + skippedInvalid + " linha(s) inválida(s)"
                 : "") +
               (skippedDup
-                ? " Skipped " + skippedDup + " duplicate page(s) (first kept)."
+                ? " Ignoradas " + skippedDup + " página(s) repetida(s), mantendo a primeira"
                 : ""),
           );
         }
       };
       reader.onerror = () => {
-        alert("Could not read the file.");
+        alert("Não foi possível ler o arquivo");
       };
       reader.readAsText(f);
     }
@@ -13628,7 +13632,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
           if (!page && !word) {
             if (af) {
               alert(
-                'Remove Auto force from empty rows, or fill page and word (book "' +
+                "Desative a forçagem automática nas linhas vazias ou preencha a página e a palavra" +
                   (book.name || book.id) +
                   '").',
               );
@@ -13638,7 +13642,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
           }
           if (!page || !word) {
             alert(
-              'Each row needs both page and word (book "' +
+              "Cada linha precisa de uma página e uma palavra (livro \"" +
                 (book.name || book.id) +
                 '").',
             );
@@ -13647,9 +13651,9 @@ function getUrbanShamanWatsonNote(itemLabel) {
           if (af) autoForceRows++;
           if (seen[page]) {
             alert(
-              'Duplicate page "' +
+              "Página repetida \"" +
                 page +
-                '" in "' +
+                " \" em \"" +
                 (book.name || book.id) +
                 '".',
             );
@@ -13659,7 +13663,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         }
         if (autoForceRows > 1) {
           alert(
-            'Only one row per book can have Auto force (book "' +
+            "Só uma linha por livro pode ter forçagem automática (livro \"" +
               (book.name || book.id) +
               '").',
           );
@@ -13677,9 +13681,9 @@ function getUrbanShamanWatsonNote(itemLabel) {
           .filter((e) => e.page && e.word);
         if (book.entries.length === 0) {
           alert(
-            'Book "' +
+            "O livro \"" +
               (book.name || book.id) +
-              '" needs at least one page–word pair.',
+              "\" precisa de pelo menos uma página com sua palavra",
           );
           return;
         }
@@ -13741,19 +13745,19 @@ function getUrbanShamanWatsonNote(itemLabel) {
       if (!container) return;
       let inputs = container.querySelectorAll("input.user-memdeck-card-input");
       if (inputs.length !== 52) {
-        alert("Editor error: close and open Edit again.");
+        alert("Erro no editor, feche e abra a edição novamente");
         return;
       }
       let order = Array.from(inputs).map((el) =>
         MEMDECK.standardizeCard(el.value.trim()),
       );
       if (order.some((c) => !c)) {
-        alert("Fill all 52 positions with a card.");
+        alert("Preencha as 52 posições com cartas");
         return;
       }
       if (!MEMDECK.setUserStack(order)) {
         alert(
-          "Could not save: use 52 different real playing cards. Suits: ♥ ♦ ♠ ♣ or H/D/S/C (e.g. A♥ or AH).",
+          "Use 52 cartas diferentes, com os naipes ♥ ♦ ♠ ♣ ou H/D/S/C (por exemplo, A♥ ou AH)",
         );
         return;
       }
@@ -13843,7 +13847,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         row.innerHTML =
           `<div class="user-photos-editor-thumb-wrap"><img class="user-photos-editor-thumb" src="${url}" alt="" /></div>` +
           `<input type="text" class="user-photos-editor-title-input" maxlength="100" data-idx="${idx}" value="${safeTitle}" />` +
-          `<button type="button" class="user-photos-editor-remove" data-idx="${idx}" aria-label="Remove">✕</button>`;
+          `<button type="button" class="user-photos-editor-remove" data-idx="${idx}" aria-label="Remover">✕</button>`;
         list.appendChild(row);
       });
       list.querySelectorAll(".user-photos-editor-remove").forEach((btn) => {
@@ -13883,14 +13887,14 @@ function getUrbanShamanWatsonNote(itemLabel) {
           let del = document.createElement("button");
           del.type = "button";
           del.className = "user-photos-album-tab-delete";
-          del.setAttribute("aria-label", "Delete album");
-          del.title = "Delete album";
+          del.setAttribute("aria-label", "Excluir álbum");
+          del.title = "Excluir álbum";
           del.textContent = "\u2715";
           del.onclick = (ev) => {
             ev.stopPropagation();
             ev.preventDefault();
             if (
-              !confirm("Are you sure you want to delete this album?")
+              !confirm("Deseja mesmo excluir este álbum?")
             )
               return;
             userPhotosEditorDeleteAlbumById(set.id);
@@ -13904,7 +13908,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         addBtn.type = "button";
         addBtn.className = "user-photos-album-tab-add";
         addBtn.textContent = "+";
-        addBtn.setAttribute("aria-label", "Add album");
+        addBtn.setAttribute("aria-label", "Adicionar álbum");
         addBtn.onclick = () => userPhotosEditorAddAlbum();
         tabs.appendChild(addBtn);
       }
@@ -13929,7 +13933,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       let id = "s" + Date.now();
       _userPhotosEditDraft.sets.push({
         id,
-        name: "Album " + (_userPhotosEditDraft.sets.length + 1),
+        name: "Álbum " + (_userPhotosEditDraft.sets.length + 1),
         entries: [],
       });
       _userPhotosEditDraft.editingSetId = id;
@@ -13974,7 +13978,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
           (tnm.value =
             appState.USER_NAMES.user_photos != null
               ? appState.USER_NAMES.user_photos
-              : "My photos");
+              : "Minhas fotos");
         ae("user-photos-editor-modal");
       })();
     }
@@ -13991,7 +13995,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       if (!_userPhotosEditDraft) return;
       let thn = document.getElementById("user-photos-theme-name");
       let thv =
-        thn && thn.value.trim() ? thn.value.trim() : "My photos";
+        thn && thn.value.trim() ? thn.value.trim() : "Minhas fotos";
       ((appState.USER_NAMES.user_photos = thv),
         Storage.setItem("fp_user_names", JSON.stringify(appState.USER_NAMES)));
       _userPhotosSyncCaptionsFromDom();
@@ -14002,7 +14006,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       if (inUse && inUse.value) _userPhotosEditDraft.activeSetId = inUse.value;
       for (let si = 0; si < _userPhotosEditDraft.sets.length; si++) {
         let set = _userPhotosEditDraft.sets[si];
-        set.name = String(set.name || "").trim() || "Album " + (si + 1);
+        set.name = String(set.name || "").trim() || "Álbum " + (si + 1);
         let titles = (set.entries || []).map((e) => e.title);
         let unique = makeUniqueUserPhotoTitles(titles);
         set.entries.forEach((e, i) => (e.title = unique[i]));
@@ -14043,7 +14047,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         if (active.entries.length >= MAX_PHOTOS) break;
         let enc = await encodeImageFileToJpeg(files[i]);
         if (!enc) continue;
-        let name = (files[i].name || "photo").replace(/\.[^.]+$/, "") || "Photo";
+        let name = (files[i].name || "photo").replace(/\.[^.]+$/, "") || "Foto";
         let id = `up_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 8)}`;
         active.entries.push({
           id,
@@ -14105,13 +14109,13 @@ function getUrbanShamanWatsonNote(itemLabel) {
       }
       let v = document.getElementById("camera-grid-video");
       if (!v || v.readyState < 2) {
-        alert("Camera is not ready yet.");
+        alert("A câmera ainda não está pronta");
         return;
       }
       let vw = v.videoWidth,
         vh = v.videoHeight;
       if (vw < 2 || vh < 2) {
-        alert("No video frame.");
+        alert("Nenhum quadro de vídeo");
         return;
       }
       let canvas = document.createElement("canvas");
@@ -14119,7 +14123,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       canvas.height = vh;
       let ctx = canvas.getContext("2d");
       if (!ctx) {
-        alert("Could not read frame.");
+        alert("Não foi possível ler a imagem");
         return;
       }
       ctx.drawImage(v, 0, 0, vw, vh);
@@ -14144,7 +14148,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       } catch (e) {
         console.error(e);
         xHideCameraFreezeFrame();
-        alert("Could not process photo. Try again.");
+        alert("Não foi possível processar a foto, tente novamente");
         if (appState.currentMode === "camera") {
           appState._cameraViewMode = "live";
           renderGrid();
@@ -14254,33 +14258,33 @@ function getUrbanShamanWatsonNote(itemLabel) {
             ? (i.text =
                 (appState.USER_NAMES[n] || n) + " \u270F\uFE0F")
             : n === "booktest_pages"
-              ? (i.text = "Booktest — Pages")
+              ? (i.text = "Teste do livro (páginas)")
             : n === "booktest_words"
-              ? (i.text = "Booktest — Words")
+              ? (i.text = "Teste do livro (palavras)")
               : n === "jngl"
                 ? (i.text = "JNGL")
               : n === "wedding_lux"
-                ? (i.text = "Wedding Lux")
+                ? (i.text = "Casamento de luxo")
               : n === "wedding_rustique"
-                ? (i.text = "Wedding Rustique")
+                ? (i.text = "Casamento rústico")
               : n === "wedding_indian"
-                ? (i.text = "Wedding Indian")
+                ? (i.text = "Casamento indiano")
               : n === "wedding_goth"
-                ? (i.text = "Wedding Goth")
+                ? (i.text = "Casamento gótico")
               : n === "tactical"
-                ? (i.text = "Tactical")
+                ? (i.text = "Tático")
                 : n === "tactical_terrain"
-                  ? (i.text = "Terrain")
+                  ? (i.text = "Terreno")
                 : SPORT_THEME_DROPDOWN_LABELS[n]
                   ? (i.text = SPORT_THEME_DROPDOWN_LABELS[n])
-                : (i.text = n.charAt(0).toUpperCase() + n.slice(1)),
+                : (i.text = themePt(n)),
           n === appState.currentMode && (i.selected = !0),
           o.appendChild(i));
       });
       if (appState.isMikeGuestMode && !o.querySelector('option[value="tactical_terrain"]')) {
         let i = document.createElement("option");
         i.value = "tactical_terrain";
-        i.text = "Terrain";
+        i.text = "Terreno";
         if (appState.currentMode === "tactical_terrain") i.selected = !0;
         o.appendChild(i);
       }
@@ -14674,18 +14678,18 @@ function getUrbanShamanWatsonNote(itemLabel) {
       );
     }
     const STARSIGN_ZODIAC_DATES = {
-      Aries: "March 21 \u2013 April 19",
-      Taurus: "April 20 \u2013 May 20",
-      Gemini: "May 21 \u2013 June 20",
-      Cancer: "June 21 \u2013 July 22",
-      Leo: "July 23 \u2013 August 22",
-      Virgo: "August 23 \u2013 September 22",
-      Libra: "September 23 \u2013 October 22",
-      Scorpio: "October 23 \u2013 November 22",
-      Sagittarius: "November 23 \u2013 December 21",
-      Capricorn: "December 22 \u2013 January 19",
-      Aquarius: "January 20 \u2013 February 19",
-      Pisces: "February 20 \u2013 March 20",
+      Aries: "21 de março a 19 de abril",
+      Taurus: "20 de abril a 20 de maio",
+      Gemini: "21 de maio a 20 de junho",
+      Cancer: "21 de junho a 22 de julho",
+      Leo: "23 de julho a 22 de agosto",
+      Virgo: "23 de agosto a 22 de setembro",
+      Libra: "23 de setembro a 22 de outubro",
+      Scorpio: "23 de outubro a 22 de novembro",
+      Sagittarius: "23 de novembro a 21 de dezembro",
+      Capricorn: "22 de dezembro a 19 de janeiro",
+      Aquarius: "20 de janeiro a 19 de fevereiro",
+      Pisces: "20 de fevereiro a 20 de março",
     };
     function isStarsignPateoDisplayMode() {
       return (
@@ -14709,9 +14713,9 @@ function getUrbanShamanWatsonNote(itemLabel) {
     function starsignDisplayHtml(s) {
       let dates = resolveStarsignDates(s);
       if (isStarsignPateoDisplayMode() && dates) {
-        return `<span class="sign-emoji">${s.appState}</span><span class="sign-label-stack"><span class="sign-name sign-name--pateo">${s.n}</span><span class="sign-dates">${dates}</span></span>`;
+        return `<span class="sign-emoji">${s.appState}</span><span class="sign-label-stack"><span class="sign-name sign-name--pateo">${itemPt("starsigns",s.n)}</span><span class="sign-dates">${dates}</span></span>`;
       }
-      return `<span class="sign-emoji">${s.appState}</span><span class="sign-name">${s.n}</span>`;
+      return `<span class="sign-emoji">${s.appState}</span><span class="sign-name">${itemPt("starsigns",s.n)}</span>`;
     }
     /**
      * Looks up a Star Sign emoji/object by string name using `appState.DATA.starsigns`.
@@ -15369,14 +15373,14 @@ function getUrbanShamanWatsonNote(itemLabel) {
               : n === "jngl"
                 ? "JNGL"
                 : n === "tactical"
-                  ? "Tactical"
+                  ? "Tático"
                   : n === "tactical_terrain"
-                    ? "Terrain"
+                    ? "Terreno"
                 : n === "booktest_pages"
-                  ? "Booktest — Pages"
+                  ? "Teste do livro (páginas)"
                 : n === "booktest_words"
-                  ? "Booktest — Words"
-                : n.charAt(0).toUpperCase() + n.slice(1);
+                  ? "Teste do livro (palavras)"
+                : themePt(n);
             if (n === appState.currentMode) opt.selected = true;
             select.appendChild(opt);
           });
@@ -15386,7 +15390,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
           ) {
             let opt = document.createElement("option");
             opt.value = "tactical_terrain";
-            opt.text = "Terrain";
+            opt.text = "Terreno";
             if (appState.currentMode === "tactical_terrain") opt.selected = true;
             select.appendChild(opt);
           }
@@ -15403,7 +15407,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       let theme = appState._selectedTheme || appState.currentMode;
       appState._fiTheme = theme;
       document.getElementById("fi-theme-label").textContent =
-        "FOR: " + theme.toUpperCase();
+        "TEMA: " + themePt(theme).toUpperCase();
       // Populate inputs from existing defaultForce
       let existing = appState.MODULE_STATES[theme]
         ? appState.MODULE_STATES[theme].defaultForce
@@ -15434,14 +15438,27 @@ function getUrbanShamanWatsonNote(itemLabel) {
       });
       document.getElementById("force-item-modal").style.display = "flex";
     };
+    function forceLabelPt(value) {
+      const theme = appState._fiTheme || appState.currentMode;
+      return ["cards", "numbers", "emojis"].includes(theme) ? value : itemPt(theme,value);
+    }
+    function forceValuePt(text) {
+      const theme = appState._fiTheme || appState.currentMode;
+      const entries = appState.DATA[theme]?.items || [];
+      for (const entry of entries) {
+        const id = typeof entry === "string" ? entry : entry?.n;
+        if (id && String(forceLabelPt(id)).toLocaleLowerCase("pt-BR") === text.toLocaleLowerCase("pt-BR")) return id;
+      }
+      return text;
+    }
     window._addFiRow = function (container, val) {
       let row = document.createElement("div");
       row.className = "force-input-row";
       let idx = container.children.length + 1;
       let input = document.createElement("input");
       input.type = "text";
-      input.value = val || "";
-      input.placeholder = "Force Item " + idx;
+      input.value = forceLabelPt(val || "");
+      input.placeholder = "Item a forçar " + idx;
       input.addEventListener("focus", function () {
         window._fiFocusedInput = this;
       });
@@ -15480,12 +15497,12 @@ function getUrbanShamanWatsonNote(itemLabel) {
           data.items && data.items.length
             ? data.items
             : theme === "camera"
-              ? ["(No photo — use New photo below the grid, then shutter)"]
-              : ["(Add photos: Select theme → My photos → Edit)"];
+              ? ["(Sem foto, toque em Nova foto abaixo da grade e use o obturador)"]
+              : ["(Para adicionar fotos, abra Escolher tema → Minhas fotos → Editar)"];
         items.forEach((item) => {
           let cell = document.createElement("div");
           cell.className = "force-item-cell";
-          cell.textContent = item;
+          cell.textContent = ["emojis","numbers"].includes(theme) ? item : itemPt(theme,item);
           cell.onclick = () => window._selectFiItem(item);
           grid.appendChild(cell);
         });
@@ -15550,11 +15567,11 @@ function getUrbanShamanWatsonNote(itemLabel) {
           cell.style.flexDirection = "column";
           cell.style.fontSize = "1.6vh";
           if (item.svg) {
-            cell.innerHTML = `<div style="height:30px;display:flex;align-items:center;">${item.svg.replace('class="esp-svg"', 'style="height:25px;display:block;"')}</div><div class="fi-label">${item.n}</div>`;
+            cell.innerHTML = `<div style="height:30px;display:flex;align-items:center;">${item.svg.replace('class="esp-svg"', 'style="height:25px;display:block;"')}</div><div class="fi-label">${itemPt(theme,item.n)}</div>`;
           } else if (item.appState) {
-            cell.innerHTML = `<span style="font-size:3vh;">${item.appState}</span><div class="fi-label">${item.n}</div>`;
+            cell.innerHTML = `<span style="font-size:3vh;">${item.appState}</span><div class="fi-label">${itemPt(theme,item.n)}</div>`;
           } else {
-            cell.textContent = item.n;
+            cell.textContent = itemPt(theme,item.n);
           }
           cell.onclick = () => window._selectFiItem(item.n);
           grid.appendChild(cell);
@@ -15607,7 +15624,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
             let labelStyle = (theme === "science" || theme === "dead_or_alive" || theme === "jngl") ? "color:#333;font-weight:700;" : theme === "tactical" ? "color:#39ff14;font-weight:600;" : "color:#aaa;";
             cell.style.backgroundColor = bgColor;
             cell.style.borderRadius = "6px";
-            cell.innerHTML = `<img src="${AppConstants.TRANSPARENT_PXL}" class="fi-sprite" style="background-image:url('${imgSrc}');background-size:${cols * 100}% ${rows * 100}%;background-position:${bgX}% ${bgY}%;"><div class="fi-label" style="${labelStyle}">${name}</div>`;
+            cell.innerHTML = `<img src="${AppConstants.TRANSPARENT_PXL}" class="fi-sprite" style="background-image:url('${imgSrc}');background-size:${cols * 100}% ${rows * 100}%;background-position:${bgX}% ${bgY}%;"><div class="fi-label" style="${labelStyle}">${shamanNoteEscape(itemPt(theme,name))}</div>`;
           }
           cell.onclick = () => window._selectFiItem(name);
           grid.appendChild(cell);
@@ -15621,7 +15638,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       data.items.forEach((item) => {
         let cell = document.createElement("div");
         cell.className = "force-item-cell";
-        cell.textContent = item;
+        cell.textContent = ["emojis","numbers"].includes(theme) ? item : itemPt(theme,item);
         cell.onclick = () => window._selectFiItem(item);
         grid.appendChild(cell);
       });
@@ -15635,7 +15652,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         target = inputs[inputs.length - 1];
       }
       if (target) {
-        target.value = value;
+        target.value = forceLabelPt(value);
         target.focus();
       }
     };
@@ -15643,7 +15660,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       let container = document.getElementById("fi-inputs-container");
       let inputs = container.querySelectorAll("input");
       let values = Array.from(inputs)
-        .map((i) => i.value.trim())
+        .map((i) => forceValuePt(i.value.trim()))
         .filter((v) => v);
       let theme = appState._fiTheme || appState.currentMode;
       if (values.length === 0) values = [AppConstants.BASE_DEFAULTS[theme] || ""];
@@ -15744,7 +15761,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       if (i) {
         t.value = "";
         (n.textContent =
-          "Unlock saved. New themes or modes apply immediately; reopen pickers if they were already open."),
+          "Acesso salvo. Reabra os menus para ver os novos temas e modos"),
           (n.style.color = "#2ecc71"),
           (n.hidden = !1),
           K(),
@@ -15762,12 +15779,12 @@ function getUrbanShamanWatsonNote(itemLabel) {
       if (ok) {
         input.value = "";
         msg.textContent =
-          "Developer access saved on this device. Use the toggle to show or hide pre-release content.";
+          "Acesso de desenvolvedor salvo neste aparelho, use o botão para ativar ou desativar";
         msg.style.color = "#2ecc71";
         msg.hidden = false;
         refreshDeveloperModePanel();
       } else {
-        msg.textContent = "Invalid developer code.";
+        msg.textContent = "Código de desenvolvedor inválido";
         msg.style.color = "#e74c3c";
         msg.hidden = false;
       }
@@ -15780,7 +15797,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
     window.downloadVoxelSpeechPack = async function () {
       const msg = document.getElementById("voxel-settings-msg");
       if (msg) {
-        msg.textContent = "Downloading Voxel speech pack…";
+        msg.textContent = "Baixando o pacote de voz do Voxel…";
         msg.style.color = "#ccc";
         msg.hidden = false;
       }
@@ -15794,8 +15811,8 @@ function getUrbanShamanWatsonNote(itemLabel) {
       const result = await ensureVoxelSpeechPackReady(true, locale);
       if (msg) {
         msg.textContent = result.ready
-          ? `Speech pack ready (${localeMod.getVoxelSpeechLocaleConfig(result.locale || locale).label}) — Voxel works offline on this device.`
-          : result.message || "Download failed.";
+          ? `Pacote de voz em ${localeMod.getVoxelSpeechLocaleConfig(result.locale || locale).label} pronto para uso offline`
+          : result.message || "Falha no download";
         msg.style.color = result.ready ? "#2ecc71" : "#e74c3c";
         msg.hidden = false;
       }
@@ -15815,7 +15832,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         const localeMod = await import(`./voxel/voxel-locale.js?v=${v}`);
         const loc = localeMod.getVoxelSpeechLocale();
         appState.voxelSpeechLocale = loc;
-        msg.textContent = `Language set to ${localeMod.getVoxelSpeechLocaleConfig(loc).label}. Download the speech pack if you have not already.`;
+        msg.textContent = `Idioma definido como ${localeMod.getVoxelSpeechLocaleConfig(loc).label}. Baixe o pacote de voz se ainda não tiver feito isso`;
         msg.style.color = "#ccc";
         msg.hidden = false;
       }
@@ -15829,7 +15846,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
     window.revokeDeveloperAccess = function () {
       if (
         !confirm(
-          "Revoke developer access on this device? You will need the developer code again to unlock.",
+          "Revogar o acesso de desenvolvedor neste dispositivo? Será necessário digitar o código novamente",
         )
       ) {
         return;
@@ -15837,7 +15854,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       revokeDevModeAccess();
       const msg = document.getElementById("dev-mode-msg");
       if (msg) {
-        msg.textContent = "Developer access removed from this device.";
+        msg.textContent = "Acesso de desenvolvedor removido deste aparelho";
         msg.style.color = "#aaa";
         msg.hidden = false;
       }

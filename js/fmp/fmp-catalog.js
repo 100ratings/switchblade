@@ -23,8 +23,8 @@ export const FMP_STEMS = [
 ];
 
 export const FMP_TELL_SUFFIX = " \u00b7";
-export const FMP_SOURCE_TITLE = "Photos";
-export const FMP_ALBUM_TITLE = "Media";
+export const FMP_SOURCE_TITLE = "Fotos";
+export const FMP_ALBUM_TITLE = "Mídia";
 export const FMP_ASSET_ROOT = "assets/fmp";
 
 /** @type {null | { stems: string[], sourceUrl: (stem: string) => string, tileUrl: (stem: string, index1: number) => string, name?: string }} */

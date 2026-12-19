@@ -372,7 +372,7 @@ function handleTranscript(text, isPartial) {
         ? candidates.reduce((a, b) => (b.score > a.score ? b : a))
         : null;
     if (!match) {
-      diag({ lastMatch: "(no lexicon match)", lastItem: "" });
+      diag({ lastMatch: "(sem correspondência no vocabulário)", lastItem: "" });
       return;
     }
     _lastMatchScore = match.score;
@@ -486,7 +486,7 @@ export function enterVoxelMode(appState) {
   }
   setPhase("idle");
   void loadVoxelDeps().then(async (d) => {
-    reportProgress(6, "warming speech");
+    reportProgress(6, "preparando reconhecimento");
     void d.engine.preloadVoxelModel().finally(() => clearProgress());
     const online = typeof navigator !== "undefined" ? navigator.onLine : true;
     void d.pack.ensureVoxelSpeechPackReady(online);
@@ -607,7 +607,7 @@ export async function onVoxelTileTap(tileEl, appState, themeData, opts = {}) {
       orientationPermGranted = await permPromise;
       orientationPermStatus = orientationPermGranted ? "granted" : "denied";
       if (!orientationPermGranted) {
-        reportProgress(15, "orientation denied — tilt lock off", { error: true });
+        reportProgress(15, "orientação negada, trava desativada", { error: true });
         warnOrientationLock("denied");
       }
     } else {
@@ -628,18 +628,18 @@ export async function onVoxelTileTap(tileEl, appState, themeData, opts = {}) {
   }
 
   const online = typeof navigator !== "undefined" ? navigator.onLine : true;
-  reportProgress(12, "speech pack");
+  reportProgress(12, "pacote de voz");
   const pack = await d.pack.ensureVoxelSpeechPackReady(online, d.speechLocale);
   if (!pack.ready) {
-    reportProgress(0, "speech pack offline", { error: true });
+    reportProgress(0, "pacote de voz offline", { error: true });
     vibe(100);
     return;
   }
 
-  reportProgress(18, "word list");
+  reportProgress(18, "lista de palavras");
   await refreshVoxelLexicon(appState, themeData);
   if (!_lexicon?.entries?.length) {
-    reportProgress(0, "no words for theme", { error: true });
+    reportProgress(0, "tema sem palavras", { error: true });
     vibe(100);
     return;
   }
@@ -661,7 +661,7 @@ export async function onVoxelTileTap(tileEl, appState, themeData, opts = {}) {
     const grammarApi = resolveGrammarApi(d);
     if (!grammarApi) {
       throw new Error(
-        "Voxel grammar module missing — upload full js/voxel/ (voxel-deps.js, voxel-grammar.js, voxel-lexicon.js).",
+        "Módulo de gramática ausente, envie a pasta js/voxel/ completa",
       );
     }
     const relaxedRecognition =
@@ -733,7 +733,7 @@ export async function onVoxelTileTap(tileEl, appState, themeData, opts = {}) {
       { noiseSuppression: !relaxedRecognition },
     );
 
-    reportProgress(30, "speech model");
+    reportProgress(30, "modelo de voz");
     await d.engine.preloadVoxelModel(d.speechLocale);
     reportProgress(72, "recognizer");
 
@@ -804,7 +804,7 @@ export async function onVoxelTileTap(tileEl, appState, themeData, opts = {}) {
       tileEl.classList.remove("voxel-armed", "selected", "selected-color");
     }
     setPhase("idle");
-    reportProgress(0, "speech failed", { error: true });
+    reportProgress(0, "falha no reconhecimento", { error: true });
     vibe(100);
   }
 }

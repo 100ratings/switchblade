@@ -20,7 +20,7 @@ const IS_IOS =
 
 function dataUrlToArrayBuffer(dataUrl) {
   const comma = dataUrl.indexOf(",");
-  if (comma < 0) throw new Error("bad data url");
+  if (comma < 0) throw new Error("URL de dados inválida");
   const b64 = dataUrl.slice(comma + 1);
   const bin = atob(b64);
   const bytes = new Uint8Array(bin.length);
@@ -57,7 +57,7 @@ function canvasToJpegArrayBuffer(canvas, quality = JPEG_Q) {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
-      reject(err instanceof Error ? err : new Error(String(err || "tile encode failed")));
+      reject(err instanceof Error ? err : new Error(String(err || "falha ao codificar o bloco")));
     };
     const fallbackFromDataUrl = () => {
       finish(dataUrlToArrayBuffer(canvas.toDataURL("image/jpeg", quality)));
@@ -107,7 +107,7 @@ function canvasToJpegArrayBuffer(canvas, quality = JPEG_Q) {
 export async function buildCameraEntriesFromCanvas(source, cols, rows) {
   const w = source.width;
   const h = source.height;
-  if (w < 2 || h < 2) throw new Error("invalid canvas size");
+  if (w < 2 || h < 2) throw new Error("tamanho da tela inválido");
   const ar = cols / rows;
   const srcAr = w / h;
   let sx, sy, sw, sh;
@@ -129,17 +129,17 @@ export async function buildCameraEntriesFromCanvas(source, cols, rows) {
   work.width = outW;
   work.height = outH;
   const wctx = work.getContext("2d");
-  if (!wctx) throw new Error("no 2d context");
+  if (!wctx) throw new Error("contexto 2D indisponível");
   wctx.drawImage(source, sx, sy, sw, sh, 0, 0, outW, outH);
   const cw = outW / cols;
   const ch = outH / rows;
   const cell = document.createElement("canvas");
   const cctx = cell.getContext("2d");
-  if (!cctx) throw new Error("no cell context");
+  if (!cctx) throw new Error("contexto do bloco indisponível");
   const rawTitles = [];
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      rawTitles.push(`Tile ${r * cols + c + 1}`);
+      rawTitles.push(`Bloco ${r * cols + c + 1}`);
     }
   }
   const uniqueTitles = makeUniqueUserPhotoTitles(rawTitles);
@@ -155,7 +155,7 @@ export async function buildCameraEntriesFromCanvas(source, cols, rows) {
       cell.height = tileH;
       cctx.drawImage(work, px, py, tileW, tileH, 0, 0, tileW, tileH);
       const ab = await canvasToJpegArrayBuffer(cell, JPEG_Q);
-      if (!ab) throw new Error("tile encode failed");
+      if (!ab) throw new Error("falha ao codificar o bloco");
       const ts = Date.now();
       entries.push({
         id: `cam_${ts}_${i}`,

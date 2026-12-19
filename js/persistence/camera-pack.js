@@ -44,7 +44,7 @@ function revokeObjectUrlsOnTheme(slot) {
   });
 }
 
-const PL = "(No photo)";
+const PL = "(Sem foto)";
 
 function emptyPlaceholder() {
   return {

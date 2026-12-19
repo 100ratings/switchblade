@@ -68,7 +68,7 @@ function ensureSlot(appState) {
   const slot = appState?.DATA?.fmp;
   if (!slot) return null;
   if (!Array.isArray(slot.items) || slot.items.length !== 16) {
-    slot.items = Array.from({ length: 16 }, () => "Photo");
+    slot.items = Array.from({ length: 16 }, () => "Foto");
   }
   if (!Array.isArray(slot._objectUrls) || slot._objectUrls.length !== 16) {
     slot._objectUrls = Array(16).fill(null);
@@ -273,7 +273,7 @@ export async function leaveFmpMode(_reason) {
   d?.chrome?.closeFmpZoom?.();
   d?.chrome?.setFmpChromeVisible?.(false);
   const title = document.querySelector(".urban_shaman-header .urban_shaman-title");
-  if (title) title.textContent = "Moments";
+  if (title) title.textContent = "Momentos";
   _phase = "source";
   resetTrickState();
   resetSelection();

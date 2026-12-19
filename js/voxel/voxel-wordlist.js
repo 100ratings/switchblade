@@ -1,3 +1,4 @@
+import { itemPt, themePt } from "../pt-br.js";
 /**
  * @file voxel-wordlist.js * @purpose Human-readable Voxel trigger lists: item (phrase, alias, …) per theme.
  */
@@ -14,7 +15,7 @@ export function formatVoxelItemLabel(item, themeId) {
     return codes.length ? `${raw} ${codes.join(" ")}` : raw;
   }
   if (raw.includes("\n")) return raw.replace(/\s+/g, " ").trim();
-  return raw;
+  return ["numbers","cards","emojis"].includes(id) ? raw : itemPt(id,raw);
 }
 
 /**
@@ -45,22 +46,22 @@ export function formatWordlistReport(themeId, lexicon, grammarPhrases = []) {
   const id = String(themeId);
   const entries = lexicon?.entries || [];
   const lines = [];
-  lines.push(`=== ${id} (Voxel) ===`);
+  lines.push(`=== ${themePt(id)} (Voxel) ===`);
   lines.push("");
   lines.push(
-    "Say a phrase in ( ) to set the tile to the value on the left. Vosk uses the grammar list when active.",
+    "Diga uma das frases entre parênteses para selecionar o bloco à esquerda",
   );
   lines.push("");
 
   if (grammarPhrases?.length) {
-    lines.push(`Vosk grammar (${grammarPhrases.length} lines):`);
+    lines.push(`Gramática do Vosk (${grammarPhrases.length} linhas)`);
     for (const p of grammarPhrases) {
       lines.push(`  ${p}`);
     }
     lines.push("");
   }
 
-  lines.push(`Tile triggers (${entries.length} entries):`);
+  lines.push(`Comandos dos blocos (${entries.length} entradas)`);
   for (const entry of entries) {
     lines.push(formatVoxelEntryLine(entry, id));
   }
@@ -74,17 +75,17 @@ export function formatWordlistReport(themeId, lexicon, grammarPhrases = []) {
  */
 export function formatAllThemesWordlistIndex(byTheme) {
   const lines = [
-    "Switchblade Voxel — word lists by theme",
-    "Format: tile value (spoken phrase, alias, …)",
+    "Switchblade Voxel, listas por tema",
+    "Bloco (frase, alternativa, …)",
     "",
   ];
   for (const [themeId, lexicon] of Object.entries(byTheme).sort(([a], [b]) =>
     a.localeCompare(b),
   )) {
     const n = lexicon?.entries?.length ?? 0;
-    lines.push(`  ${themeId}: ${n} entries`);
+    lines.push(`  ${themePt(themeId)}: ${n} entradas`);
   }
   lines.push("");
-  lines.push("Open a theme file below or use Developer → Voxel word list for the current theme.");
+  lines.push("Abra um arquivo de tema abaixo ou consulte as listas do Voxel no modo de desenvolvedor");
   return lines.join("\n");
 }

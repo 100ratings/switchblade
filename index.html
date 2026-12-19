@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- @sync deploy-marker 2026-06-08-everything0626-key-v1 -->
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
   <meta charset="UTF-8" />
@@ -29,12 +29,12 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
 
-  <link rel="stylesheet" href="styles.css?v=4.2.450" />
-  <link rel="modulepreload" href="js/app-main.js?v=4.2.450" />
-  <link rel="modulepreload" href="js/bootstrap/app-shell-loader.js?v=4.2.450" />
-  <link rel="modulepreload" href="js/bootstrap/app-entry.js?v=4.2.450" />
-  <link rel="modulepreload" href="js/bootstrap/app-main-loader.js?v=4.2.450" />
-  <link rel="modulepreload" href="js/themes/theme-registry.js?v=4.2.450" />
+  <link rel="stylesheet" href="styles.css?v=4.2.451" />
+  <link rel="modulepreload" href="js/app-main.js?v=4.2.451" />
+  <link rel="modulepreload" href="js/bootstrap/app-shell-loader.js?v=4.2.451" />
+  <link rel="modulepreload" href="js/bootstrap/app-entry.js?v=4.2.451" />
+  <link rel="modulepreload" href="js/bootstrap/app-main-loader.js?v=4.2.451" />
+  <link rel="modulepreload" href="js/themes/theme-registry.js?v=4.2.451" />
   <style>#auth-overlay.auth-overlay--booting { display: none !important; }</style>
 </head>
 
@@ -50,18 +50,17 @@
   </svg>
   <!-- Startup screen retained; access-key / purchase gate removed. -->
   <div id="auth-overlay" class="auth-overlay--booting" aria-live="polite">
-    <img src="icon-512.png" class="auth-logo" alt="Switchblade Logo">
+    <img src="icon-512.png" class="auth-logo" alt="Logotipo do Switchblade">
     <div class="auth-title">SWITCHBLADE</div>
-    <div class="auth-subtitle">Starting Switchblade…</div>
+    <div class="auth-subtitle">Iniciando o Switchblade…</div>
     <div id="auth-boot-loading" class="auth-boot-loading" aria-live="polite">
       <div class="auth-boot-spinner" aria-hidden="true"></div>
-      <p class="auth-boot-loading-text">Loading your app…</p>
       <p id="auth-boot-loading-version" class="auth-boot-loading-version"></p>
     </div>
     <div id="auth-access-error" class="auth-access-error" hidden></div>
     <div id="auth-boot-actions" class="auth-boot-actions" hidden>
-      <button type="button" id="auth-boot-retry-btn" class="auth-boot-action-btn">Try again</button>
-      <button type="button" id="auth-boot-repair-btn" class="auth-boot-action-btn auth-boot-action-btn--repair">Repair update</button>
+      <button type="button" id="auth-boot-retry-btn" class="auth-boot-action-btn">Tentar novamente</button>
+      <button type="button" id="auth-boot-repair-btn" class="auth-boot-action-btn auth-boot-action-btn--repair">Reparar atualização</button>
     </div>
   </div>
 
@@ -69,15 +68,15 @@
   <div id="main-app-content" class="authorized">
   <div class="urban_shaman-header">
     <div class="urban_shaman-top-bar">
-      <span class="urban_shaman-blue-btn">Collections</span>
-      <span class="urban_shaman-title">Moments</span>
-      <span class="urban_shaman-blue-btn">Select</span>
+      <span class="urban_shaman-blue-btn">Coleções</span>
+      <span class="urban_shaman-title">Momentos</span>
+      <span class="urban_shaman-blue-btn">Selecionar</span>
     </div>
   </div>
   <div id="camera-chrome" class="camera-chrome" hidden>
     <div class="camera-chrome-top">
       <span class="camera-chrome-balance" aria-hidden="true"></span>
-      <span class="camera-chrome-title" role="img" aria-label="Camera">
+      <span class="camera-chrome-title" role="img" aria-label="Câmera">
         <svg class="camera-chrome-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
           <circle cx="12" cy="13" r="3.5" />
@@ -92,53 +91,53 @@
     <div id="fmp-gap-panel" class="fmp-gap-panel" hidden aria-hidden="true">
       <div class="fmp-gap-variant fmp-gap-variant--albums" data-fmp-gap="albums">
         <div class="fmp-gap-albums">
-          <div class="fmp-gap-folder"><span class="fmp-gap-folder-icon" aria-hidden="true"></span><span>Recents</span></div>
-          <div class="fmp-gap-folder"><span class="fmp-gap-folder-icon" aria-hidden="true"></span><span>Favourites</span></div>
-          <div class="fmp-gap-folder"><span class="fmp-gap-folder-icon" aria-hidden="true"></span><span>Screenshots</span></div>
-          <div class="fmp-gap-folder"><span class="fmp-gap-folder-icon" aria-hidden="true"></span><span>Hidden</span></div>
+          <div class="fmp-gap-folder"><span class="fmp-gap-folder-icon" aria-hidden="true"></span><span>Recentes</span></div>
+          <div class="fmp-gap-folder"><span class="fmp-gap-folder-icon" aria-hidden="true"></span><span>Favoritos</span></div>
+          <div class="fmp-gap-folder"><span class="fmp-gap-folder-icon" aria-hidden="true"></span><span>Capturas de Tela</span></div>
+          <div class="fmp-gap-folder"><span class="fmp-gap-folder-icon" aria-hidden="true"></span><span>Ocultos</span></div>
         </div>
       </div>
       <div class="fmp-gap-variant fmp-gap-variant--edit" data-fmp-gap="edit" hidden>
         <div class="fmp-gap-edit-toolbar" role="presentation">
-          <span class="fmp-gap-edit-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v4H6zm0 7h12v4H6zm0 7h12v4H6z"/></svg><span>Crop</span></span>
-          <span class="fmp-gap-edit-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><span>Filters</span></span>
-          <span class="fmp-gap-edit-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg><span>Adjust</span></span>
-          <span class="fmp-gap-edit-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l6-6 4 4 6-8"/></svg><span>Markup</span></span>
-          <span class="fmp-gap-edit-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/></svg><span>Retouch</span></span>
+          <span class="fmp-gap-edit-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v4H6zm0 7h12v4H6zm0 7h12v4H6z"/></svg><span>Recortar</span></span>
+          <span class="fmp-gap-edit-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><span>Filtros</span></span>
+          <span class="fmp-gap-edit-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg><span>Ajustar</span></span>
+          <span class="fmp-gap-edit-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l6-6 4 4 6-8"/></svg><span>Marcação</span></span>
+          <span class="fmp-gap-edit-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/></svg><span>Retocar</span></span>
         </div>
       </div>
       <div class="fmp-gap-variant fmp-gap-variant--storage" data-fmp-gap="storage" hidden>
         <div class="fmp-gap-storage">
-          <p class="fmp-gap-storage-label">PhotoCloud Storage · 2.4 GB of 5 GB used</p>
+          <p class="fmp-gap-storage-label">Armazenamento do PhotoCloud · 2,4 GB de 5 GB usados</p>
           <div class="fmp-gap-storage-bar" aria-hidden="true"><span class="fmp-gap-storage-fill"></span></div>
         </div>
       </div>
       <div class="fmp-gap-variant fmp-gap-variant--count" data-fmp-gap="count" hidden>
-        <p class="fmp-gap-count" id="fmp-gap-count-text">16 Items</p>
+        <p class="fmp-gap-count" id="fmp-gap-count-text">16 itens</p>
       </div>
       <div class="fmp-gap-variant fmp-gap-variant--search" data-fmp-gap="search" hidden>
         <div class="fmp-gap-search" role="search">
           <svg class="fmp-gap-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-          <span class="fmp-gap-search-placeholder">Search your library…</span>
+          <span class="fmp-gap-search-placeholder">Buscar na fototeca…</span>
         </div>
       </div>
     </div>
   </div>
   <div id="tilt-cards-picker-overlay" class="tilt-cards-picker-overlay" aria-hidden="true">
-    <div id="tilt-cards-picker-grid" class="tilt-cards-picker-grid" role="grid" aria-label="Full deck card picker"></div>
+    <div id="tilt-cards-picker-grid" class="tilt-cards-picker-grid" role="grid" aria-label="Seletor de cartas do baralho completo"></div>
   </div>
   <div id="first-open-swipe-hint" class="first-open-swipe-hint" aria-hidden="true">
-    <div class="first-open-swipe-hint__card" role="dialog" aria-modal="true" aria-label="How to open settings and instructions">
+    <div class="first-open-swipe-hint__card" role="dialog" aria-modal="true" aria-label="Como abrir os ajustes e as instruções">
       <div class="first-open-swipe-hint__arrow" aria-hidden="true">
         <svg viewBox="0 0 120 90" class="first-open-swipe-hint__arrow-svg">
           <path d="M60 8 L92 40 H72 V82 H48 V40 H28 Z" />
         </svg>
       </div>
       <p class="first-open-swipe-hint__text">
-        Swipe up for Settings and Instructions
+        Deslize para cima para abrir os ajustes e as instruções
       </p>
       <button type="button" id="first-open-swipe-hint-close" class="modal-btn first-open-swipe-hint__btn">
-        LET'S GO!
+        VAMOS LÁ!
       </button>
     </div>
   </div>
@@ -146,54 +145,54 @@
   <!-- PWA INSTALL BANNER (ANDROID/CHROME) -->
   <div id="pwa-install-banner">
     <div class="pwa-banner-content">
-      <img src="icon-192.png" class="pwa-banner-icon" alt="App Icon" />
+      <img src="icon-192.png" class="pwa-banner-icon" alt="Ícone do app" />
       <div class="pwa-banner-text">
-        <h4>Install Switchblade</h4>
-        <p>Install for offline use and fullscreen experience.</p>
+        <h4>Instalar o Switchblade</h4>
+        <p>Instale para usar offline e em tela cheia</p>
       </div>
     </div>
     <div class="pwa-banner-btns">
       <button class="pwa-close-btn" onclick="dismissPWABanner()">
-        MAYBE LATER
+        MAIS TARDE
       </button>
       <button class="pwa-install-btn" onclick="installPWA()">
-        INSTALL NOW
+        INSTALAR AGORA
       </button>
     </div>
   </div>
   <div id="bottom-area">
     <div id="camera-bottom-bar" class="camera-bottom-bar" hidden>
       <div class="camera-bottom-tiles" id="camera-bottom-tiles">
-        <button type="button" class="camera-tiles-btn camera-tiles-btn--new" id="camera-tiles-new" aria-label="New photo" onclick="cameraNewPhotoInGrid()">New photo</button>
-        <button type="button" class="camera-tiles-btn" id="camera-tiles-shuffle" aria-label="Shuffle" onclick="performShuffle()">Shuffle</button>
-        <button type="button" class="camera-tiles-btn camera-tiles-btn--reset" id="camera-tiles-reset" aria-label="Reset" onclick="cameraResetPuzzle()">Reset</button>
+        <button type="button" class="camera-tiles-btn camera-tiles-btn--new" id="camera-tiles-new" aria-label="Nova foto" onclick="cameraNewPhotoInGrid()">Nova foto</button>
+        <button type="button" class="camera-tiles-btn" id="camera-tiles-shuffle" aria-label="Embaralhar" onclick="performShuffle()">Embaralhar</button>
+        <button type="button" class="camera-tiles-btn camera-tiles-btn--reset" id="camera-tiles-reset" aria-label="Redefinir" onclick="cameraResetPuzzle()">Redefinir</button>
       </div>
       <div class="camera-bottom-live" id="camera-bottom-live">
         <div class="camera-bottom-live-inner">
-          <button type="button" class="camera-bottom-flip" id="camera-bottom-flip" aria-label="Flip camera" onclick="cameraFlipInGrid()">↻</button>
-          <button type="button" class="camera-shutter" id="camera-shutter" aria-label="Take photo" onclick="cameraShutterInGrid()">
+          <button type="button" class="camera-bottom-flip" id="camera-bottom-flip" aria-label="Alternar câmera" onclick="cameraFlipInGrid()">↻</button>
+          <button type="button" class="camera-shutter" id="camera-shutter" aria-label="Tirar foto" onclick="cameraShutterInGrid()">
             <span class="camera-shutter-ring" aria-hidden="true"></span>
           </button>
         </div>
       </div>
     </div>
     <div id="fmp-bottom-bar" class="fmp-bottom-bar" hidden>
-      <button type="button" class="fmp-bar-btn fmp-nav-btn" id="fmp-nav-prev" aria-label="Previous album">‹</button>
-      <button type="button" class="fmp-bar-btn" id="fmp-select-all">Select All</button>
-      <button type="button" class="fmp-bar-btn" id="fmp-rotate">Rotate Photos</button>
-      <button type="button" class="fmp-bar-btn" id="fmp-share">Share</button>
-      <button type="button" class="fmp-bar-btn fmp-nav-btn" id="fmp-nav-next" aria-label="Next album">›</button>
+      <button type="button" class="fmp-bar-btn fmp-nav-btn" id="fmp-nav-prev" aria-label="Álbum anterior">‹</button>
+      <button type="button" class="fmp-bar-btn" id="fmp-select-all">Selecionar Tudo</button>
+      <button type="button" class="fmp-bar-btn" id="fmp-rotate">Girar Fotos</button>
+      <button type="button" class="fmp-bar-btn" id="fmp-share">Compartilhar</button>
+      <button type="button" class="fmp-bar-btn fmp-nav-btn" id="fmp-nav-next" aria-label="Próximo álbum">›</button>
     </div>
     <div id="jngl-word-bar" class="jngl-word-bar" hidden>
       <span id="jngl-word-preview" class="jngl-word-preview"></span>
-      <button type="button" id="jngl-word-tick" class="jngl-word-action jngl-word-tick" aria-label="Confirm word">
+      <button type="button" id="jngl-word-tick" class="jngl-word-action jngl-word-tick" aria-label="Confirmar palavra">
         ✓
       </button>
-      <button type="button" id="jngl-word-cross" class="jngl-word-action jngl-word-cross" aria-label="Clear selection">
+      <button type="button" id="jngl-word-cross" class="jngl-word-action jngl-word-cross" aria-label="Limpar seleção">
         ✕
       </button>
     </div>
-    <button id="randomise-btn" class="inset-style" ontouchstart="">SHUFFLE</button>
+    <button id="randomise-btn" class="inset-style" ontouchstart="">EMBARALHAR</button>
     <svg id="switchblade-share-glyph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
       stroke-linecap="round" stroke-linejoin="round" class="urban_shaman-share" aria-hidden="true">
       <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13" />
@@ -208,7 +207,7 @@
             letter-spacing: 3px;
             margin-bottom: 20px;
           ">
-        SWITCHBLADE UTILITY APP (V4.2.450)<br /><span style="font-size: 10px; color: #666">BY PHILL SMITH</span>
+        SWITCHBLADE (V4.2.451)<br /><span style="font-size: 10px; color: #666">POR PHILL SMITH</span>
       </h2>
 
       <div class="settings-help-action-row" style="margin-bottom: 5px">
@@ -220,9 +219,9 @@
             padding: 18px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
           ">
-        SELECT THEME
+        ESCOLHER TEMA
       </button>
-      <button type="button" class="settings-help-btn" data-help-id="select_theme" aria-label="Explain Select Theme">?</button>
+      <button type="button" class="settings-help-btn" data-help-id="select_theme" aria-label="Ajuda sobre a seleção de tema">?</button>
       </div>
       <div class="settings-help-action-row" style="margin-bottom: 20px">
       <button class="secondary-btn" onclick="openModeSelector()" style="
@@ -233,16 +232,16 @@
             padding: 18px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
           ">
-        SELECT MODE
+        ESCOLHER MODO
       </button>
-      <button type="button" class="settings-help-btn" data-help-id="select_mode" aria-label="Explain Select Mode">?</button>
+      <button type="button" class="settings-help-btn" data-help-id="select_mode" aria-label="Ajuda sobre a seleção de modo">?</button>
       </div>
       <div style="display: flex; gap: 10px; width: 100%; margin-bottom: 5px">
         <button class="secondary-btn" onclick="openSubModal('logic-modal')" style="flex: 1; margin-top: 0">
-          🔧 FUNCTIONS
+          🔧 FUNÇÕES
         </button>
         <button class="secondary-btn" onclick="openSubModal('customization-modal')" style="flex: 1; margin-top: 0">
-          🖌️ VISUAL STYLE
+          🖌️ APARÊNCIA
         </button>
       </div>
 
@@ -256,30 +255,30 @@
               margin-top: 10px;
               box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
             ">
-          INSTALL TO PHONE
+          INSTALAR NO CELULAR
         </button>
       </div>
 
       <!-- iOS TUTORIAL (ONLY SHOWS ON iOS BROWSER) -->
       <div id="ios-install-tutorial">
         <h3 style="font-size: 13px; color: #3498db; margin-top: 0">
-          INSTALL ON iPHONE
+          INSTALAR NO iPHONE
         </h3>
         <div class="ios-step">
           <span class="ios-icon">⎋</span>
-          <span>Tap the <strong>Share</strong> button in Safari</span>
+          <span>Toque no botão <strong>Compartilhar</strong> do Safari</span>
         </div>
         <div class="ios-step">
           <span class="ios-icon">⊞</span>
-          <span>Scroll down and tap <strong>Add to Home Screen</strong></span>
+          <span>Role para baixo e toque em <strong>Adicionar à Tela de Início</strong></span>
         </div>
         <div class="ios-step">
           <span class="ios-icon">⊕</span>
-          <span>Tap <strong>Add</strong> in the top right corner</span>
+          <span>Toque em <strong>Adicionar</strong> no canto superior direito</span>
         </div>
       </div>
 
-      <div class="settings-section-title">Help & Instructions</div>
+      <div class="settings-section-title">Ajuda e instruções</div>
       <div style="width: 100%; margin-bottom: 15px">
         <button type="button" class="secondary-btn" onclick="openSubModal('instructions-modal')" style="
               background: #2980b9;
@@ -292,7 +291,7 @@
               margin-top: 0;
               margin-bottom: 8px;
             ">
-          INSTRUCTIONS
+          INSTRUÇÕES
         </button>
         <button type="button" class="secondary-btn" onclick="openSubModal('mode-instructions-modal')" style="
               background: #2980b9;
@@ -304,22 +303,22 @@
               box-sizing: border-box;
               margin-top: 0;
             ">
-          MODE INSTRUCTIONS
+          INSTRUÇÕES DO MODO
         </button>
       </div>
 
-      <div class="settings-section-title">Utilities & Info</div>
+      <div class="settings-section-title">Utilitários e informações</div>
       <button type="button" class="secondary-btn" onclick="openSubModal('utilities-info-modal')" style="
             width: 100%;
             box-sizing: border-box;
             margin-top: 0;
           ">
-        OPEN UTILITIES & INFO…
+        ABRIR UTILITÁRIOS…
       </button>
 
       <div class="modal-footer">
         <button class="modal-btn" style="margin-top: 0; width: 100%;" onclick="saveSettings()">
-          SAVE & EXIT
+          SALVAR E SAIR
         </button>
       </div>
     </div>
@@ -329,10 +328,10 @@
   <div id="utilities-info-modal" class="modal">
     <div class="modal-content">
       <h2 style="font-size: 14px; color: #aaa; letter-spacing: 2px">
-        UTILITIES & INFO
+        UTILITÁRIOS E INFORMAÇÕES
       </h2>
       <p id="sb-update-download-hint" class="sb-settings-update-hint" hidden>
-        Connecting to the server and downloading the new version. The app will restart itself when it's done — leave it alone for a few seconds.
+        Baixando a nova versão do servidor, aguarde alguns segundos até o app reiniciar sozinho
       </p>
       <div style="margin-top: 5px">
         <div class="settings-help-action-row" style="margin-bottom: 20px">
@@ -345,9 +344,9 @@
                 padding-top: 28px;
                 padding-bottom: 28px;
               ">
-            CHECK FOR UPDATE
+            VERIFICAR ATUALIZAÇÕES
           </button>
-          <button type="button" class="settings-help-btn" data-help-id="utilities_check_for_update" aria-label="Explain Check for update">?</button>
+          <button type="button" class="settings-help-btn" data-help-id="utilities_check_for_update" aria-label="Ajuda sobre atualizações">?</button>
         </div>
 
         <div class="settings-help-action-row" style="margin-bottom: 20px">
@@ -357,9 +356,9 @@
                 border: 1px solid #666;
                 margin-top: 0;
               ">
-            BACKUP & RESTORE
+            BACKUP E RESTAURAÇÃO
           </button>
-          <button type="button" class="settings-help-btn" data-help-id="utilities_backup_restore" aria-label="Explain Backup and restore">?</button>
+          <button type="button" class="settings-help-btn" data-help-id="utilities_backup_restore" aria-label="Ajuda sobre backup e restauração">?</button>
         </div>
 
         <div class="settings-help-action-row" style="margin-bottom: 20px">
@@ -369,9 +368,9 @@
                 border: 1px solid #666;
                 margin-top: 0;
               ">
-            CREDITS & COPYRIGHT
+            CRÉDITOS E DIREITOS AUTORAIS
           </button>
-          <button type="button" class="settings-help-btn" data-help-id="utilities_credits" aria-label="Explain Credits and copyright">?</button>
+          <button type="button" class="settings-help-btn" data-help-id="utilities_credits" aria-label="Sobre os créditos e direitos autorais">?</button>
         </div>
 
         <div class="settings-help-action-row" style="margin-bottom: 20px">
@@ -381,9 +380,9 @@
                 color: #fff;
                 border: 1px solid #666;
               ">
-            DIAGNOSTICS
+            DIAGNÓSTICO
           </button>
-          <button type="button" class="settings-help-btn" data-help-id="utilities_diagnostics" aria-label="Explain Diagnostics">?</button>
+          <button type="button" class="settings-help-btn" data-help-id="utilities_diagnostics" aria-label="Ajuda sobre diagnóstico">?</button>
         </div>
 
         <div class="settings-help-action-row" style="margin-bottom: 20px">
@@ -397,9 +396,9 @@
                 letter-spacing: 1px;
               ">
             <span id="offline-ready-indicator-dot" aria-hidden="true">●</span>
-            <span id="offline-ready-indicator-label">OFFLINE READY STATUS: CHECKING…</span>
+            <span id="offline-ready-indicator-label">USO OFFLINE EM VERIFICAÇÃO…</span>
           </button>
-          <button type="button" class="settings-help-btn" data-help-id="utilities_offline_ready_status" aria-label="Explain Offline ready status">?</button>
+          <button type="button" class="settings-help-btn" data-help-id="utilities_offline_ready_status" aria-label="Ajuda sobre disponibilidade offline">?</button>
         </div>
 
         <div class="settings-help-action-row" style="margin-bottom: 20px">
@@ -409,16 +408,16 @@
                 border: 1px solid #666;
                 margin-top: 0;
               ">
-            REPAIR INSTALLATION
+            REPARAR INSTALAÇÃO
           </button>
-          <button type="button" class="settings-help-btn" data-help-id="utilities_repair_installation" aria-label="Explain Repair installation">?</button>
+          <button type="button" class="settings-help-btn" data-help-id="utilities_repair_installation" aria-label="Ajuda para reparar a instalação">?</button>
         </div>
 
         <div class="settings-help-action-row" style="margin-bottom: 20px">
           <button class="secondary-btn reset-btn" style="margin-top: 0" onclick="factoryReset()">
-            FACTORY RESET
+            RESTAURAR PADRÕES
           </button>
-          <button type="button" class="settings-help-btn" data-help-id="utilities_factory_reset" aria-label="Explain Factory reset">?</button>
+          <button type="button" class="settings-help-btn" data-help-id="utilities_factory_reset" aria-label="Ajuda para restaurar os padrões">?</button>
         </div>
 
         <div class="settings-help-action-row" style="margin-bottom: 20px">
@@ -430,14 +429,14 @@
                 font-size: 12px;
                 letter-spacing: 1px;
               ">
-            DEVELOPER MODE…
+            MODO DE DESENVOLVEDOR…
           </button>
-          <button type="button" class="settings-help-btn" data-help-id="utilities_developer_mode" aria-label="Explain Developer mode">?</button>
+          <button type="button" class="settings-help-btn" data-help-id="utilities_developer_mode" aria-label="Ajuda sobre o modo de desenvolvedor">?</button>
         </div>
       </div>
       <div class="modal-footer">
         <button class="back-btn-green" onclick="closeSubModal('utilities-info-modal')">
-          BACK
+          VOLTAR
         </button>
       </div>
     </div>
@@ -447,19 +446,19 @@
   <div id="dev-mode-modal" class="modal">
     <div class="modal-content">
       <h2 style="font-size: 14px; color: #aaa; letter-spacing: 2px">
-        DEVELOPER MODE
+        MODO DE DESENVOLVEDOR
       </h2>
       <p style="font-size: 12px; color: #888; margin: 0 0 12px; line-height: 1.45">
-        Pre-release themes and features stay hidden from normal use until you unlock with a developer code. After that, turn developer mode on or off anytime without re-entering the code.
+        O código de desenvolvedor libera temas e recursos em teste, depois você pode ativar e desativar esse modo sem digitar o código novamente
       </p>
 
       <div id="dev-mode-unlock-panel">
-        <label for="dev-mode-code-input" style="font-size: 11px; color: #888; letter-spacing: 1px">DEVELOPER CODE</label>
+        <label for="dev-mode-code-input" style="font-size: 11px; color: #888; letter-spacing: 1px">CÓDIGO DE DESENVOLVEDOR</label>
         <input type="password" id="dev-mode-code-input" autocomplete="off" spellcheck="false"
-          placeholder="Enter developer code"
+          placeholder="Digite o código de desenvolvedor"
           style="width: 100%; box-sizing: border-box; padding: 10px; border-radius: 8px; border: 1px solid #444; background: #111; color: #eee; margin: 6px 0 10px" />
         <button type="button" class="secondary-btn" style="margin-top: 0" onclick="applyDeveloperUnlockCode()">
-          UNLOCK DEVELOPER ACCESS
+          LIBERAR ACESSO DE DESENVOLVEDOR
         </button>
       </div>
 
@@ -473,9 +472,9 @@
               border: none;
               width: 100%;
             ">
-          TURN DEVELOPER MODE ON
+          ATIVAR MODO DE DESENVOLVEDOR
         </button>
-        <p style="font-size: 11px; color: #777; margin: 0 0 6px; letter-spacing: 1px">PRE-RELEASE (DEV-GATED)</p>
+        <p style="font-size: 11px; color: #777; margin: 0 0 6px; letter-spacing: 1px">EM TESTE (DESENVOLVEDORES)</p>
         <ul id="dev-mode-gated-list" style="font-size: 12px; color: #aaa; margin: 0 0 14px 18px; line-height: 1.5; padding: 0"></ul>
         <button type="button" class="secondary-btn" onclick="openSubModal('voxel-settings-modal')" style="
               margin-top: 0;
@@ -486,7 +485,7 @@
               width: 100%;
               font-size: 11px;
             ">
-          VOXEL SETTINGS…
+          AJUSTES DO VOXEL…
         </button>
         <button type="button" class="secondary-btn" style="
               margin-top: 0;
@@ -495,14 +494,14 @@
               border: 1px solid #555;
               font-size: 11px;
             " onclick="revokeDeveloperAccess()">
-          REVOKE DEVELOPER ACCESS ON THIS DEVICE
+          REVOGAR ACESSO NESTE DISPOSITIVO
         </button>
       </div>
 
       <p id="dev-mode-msg" hidden style="margin-top: 10px; font-size: 13px"></p>
       <div class="modal-footer">
         <button class="back-btn-green" onclick="closeSubModal('dev-mode-modal')">
-          BACK
+          VOLTAR
         </button>
       </div>
     </div>
@@ -512,105 +511,105 @@
   <div id="logic-modal" class="modal">
     <div class="modal-content">
       <h2 style="font-size: 14px; color: #aaa; letter-spacing: 2px">
-        FUNCTIONS
+        FUNÇÕES
       </h2>
 
       <select id="mode-select" onchange="handleModeChange()" style="display: none"></select>
       <!-- Synced from app state / guest tiles; logic uses modal grid for UI -->
       <select id="op-mode-select" style="display: none" aria-hidden="true">
-        <option value="full">Full Range</option>
-        <option value="peek_only">Peek Only</option>
-        <option value="force_only">Force Only</option>
-        <option value="force_random">Force Random</option>
-        <option value="quinta">Quinta Mode</option>
-        <option value="multi_shuffle_force">Multi Shuffle</option>
+        <option value="full">Modo completo</option>
+        <option value="peek_only">Só espiada</option>
+        <option value="force_only">Só forçagem</option>
+        <option value="force_random">Forçagem aleatória</option>
+        <option value="quinta">Modo Quinta</option>
+        <option value="multi_shuffle_force">Embaralhamento múltiplo</option>
         <option value="pateo_manual">PATEO Manual</option>
-        <option value="pateo_auto">PATEO Automatic</option>
+        <option value="pateo_auto">PATEO automático</option>
         <option value="ultramem">ULTRAMEM</option>
         <option value="wavelength">WAVELENGTH</option>
         <option value="tilt">TILT</option>
-        <option value="booktest">Booktest</option>
+        <option value="booktest">Teste do livro</option>
         <option value="jngl">JNGL</option>
-        <option value="psychic">Psychic</option>
+        <option value="psychic">Psíquico</option>
         <option value="mnemonica">Mnemonica</option>
         <option value="mnemonica_plus">Mnemonica Plus</option>
-        <option value="memdeck_mnemonica">Memdeck Mnemonica</option>
-        <option value="memdeck_identity">Memdeck Identity</option>
-        <option value="memdeck_aronson">Memdeck Aronson</option>
-        <option value="memdeck_si_stebbins">Memdeck Si Stebbins</option>
-        <option value="memdeck_redford">Memdeck Redford</option>
-        <option value="memdeck_breakthrough">Memdeck Breakthrough</option>
-        <option value="memdeck_8kings">Memdeck 8Kings</option>
-        <option value="memdeck_user">Memdeck USER</option>
+        <option value="memdeck_mnemonica">Baralho Mnemonica</option>
+        <option value="memdeck_identity">Baralho Identity</option>
+        <option value="memdeck_aronson">Baralho Aronson</option>
+        <option value="memdeck_si_stebbins">Baralho Si Stebbins</option>
+        <option value="memdeck_redford">Baralho Redford</option>
+        <option value="memdeck_breakthrough">Baralho Breakthrough</option>
+        <option value="memdeck_8kings">Baralho 8Kings</option>
+        <option value="memdeck_user">Baralho personalizado</option>
       </select>
       <div class="settings-help-row">
-        <label>PEEK SYSTEM</label>
-        <button type="button" class="settings-help-btn" data-help-id="peek_system" aria-label="Explain Peek System">?</button>
+        <label>SISTEMA DE ESPIADA</label>
+        <button type="button" class="settings-help-btn" data-help-id="peek_system" aria-label="Ajuda sobre o sistema de espiada">?</button>
       </div>
       <select id="peek-system-select">
-        <option value="one_shot">One Shot (Default)</option>
-        <option value="flip_flop">Flip Flop</option>
-        <option value="foolproof">Foolproof</option>
+        <option value="one_shot">Única (padrão)</option>
+        <option value="flip_flop">Alternada</option>
+        <option value="foolproof">À prova de erros</option>
         <option value="radial">Radial</option>
-        <option value="peek_history_only">Peek History Only</option>
+        <option value="peek_history_only">Só histórico de espiadas</option>
       </select>
 
       <div class="settings-help-row">
-        <label>PEEK DURATION</label>
-        <button type="button" class="settings-help-btn" data-help-id="peek_shuffle_limit" aria-label="Explain Peek Duration">?</button>
+        <label>DURAÇÃO DA ESPIADA</label>
+        <button type="button" class="settings-help-btn" data-help-id="peek_shuffle_limit" aria-label="Ajuda sobre a duração da espiada">?</button>
       </div>
-      <select id="peek-shuffle-limit-select" aria-label="Peek duration in shuffles">
-        <option value="unlimited">Unlimited (default)</option>
-        <option value="1">1 shuffle</option>
-        <option value="2">2 shuffles</option>
-        <option value="3">3 shuffles</option>
-        <option value="4">4 shuffles</option>
-        <option value="5">5 shuffles</option>
+      <select id="peek-shuffle-limit-select" aria-label="Duração da espiada em embaralhamentos">
+        <option value="unlimited">Ilimitada (padrão)</option>
+        <option value="1">1 embaralhamento</option>
+        <option value="2">2 embaralhamentos</option>
+        <option value="3">3 embaralhamentos</option>
+        <option value="4">4 embaralhamentos</option>
+        <option value="5">5 embaralhamentos</option>
       </select>
 
       <div class="settings-help-row">
-        <label>ARM TRIGGER COUNT (PEEK-&gt;FORCE)</label>
-        <button type="button" class="settings-help-btn" data-help-id="arm_trigger_count" aria-label="Explain Arm Trigger Count">?</button>
+        <label>TOQUES PARA ATIVAR A FORÇAGEM</label>
+        <button type="button" class="settings-help-btn" data-help-id="arm_trigger_count" aria-label="Ajuda sobre os toques para ativar a forçagem">?</button>
       </div>
-      <input type="number" id="trigger-count" min="2" max="10" placeholder="Default: 4" />
+      <input type="number" id="trigger-count" min="2" max="10" placeholder="Padrão (4)" />
 
       <div class="settings-toggle-grid">
-        <div class="toggle-container" title="Forced item vanishes from top rows instantly when selected">
+        <div class="toggle-container" title="O item forçado some das primeiras fileiras assim que é selecionado">
           <div class="toggle-label-wrap">
-            <span class="toggle-label toggle-label--two-line">STEALTH<br>FORCE</span>
-            <button type="button" class="settings-help-btn" data-help-id="stealth_force" aria-label="Explain Stealth Force">?</button>
+            <span class="toggle-label toggle-label--two-line">FORÇAGEM<br>DISCRETA</span>
+            <button type="button" class="settings-help-btn" data-help-id="stealth_force" aria-label="Ajuda sobre a forçagem discreta">?</button>
           </div>
           <input type="checkbox" id="stealth-force-toggle" style="width: 20px; height: 20px; margin: 0" />
         </div>
 
         <div class="toggle-container">
           <div class="toggle-label-wrap">
-            <span class="toggle-label toggle-label--two-line">HAPTIC<br>FEEDBACK</span>
-            <button type="button" class="settings-help-btn" data-help-id="haptic_feedback" aria-label="Explain Haptic Feedback">?</button>
+            <span class="toggle-label toggle-label--two-line">RESPOSTA<br>TÁTIL</span>
+            <button type="button" class="settings-help-btn" data-help-id="haptic_feedback" aria-label="Ajuda sobre a resposta tátil">?</button>
           </div>
           <input type="checkbox" id="vibrate-toggle" style="width: 20px; height: 20px; margin: 0" checked />
         </div>
 
         <div class="toggle-container">
           <div class="toggle-label-wrap">
-            <span class="toggle-label toggle-label--two-line">PS<br>MODE</span>
-            <button type="button" class="settings-help-btn" data-help-id="ps_mode" aria-label="Explain PS Mode">?</button>
+            <span class="toggle-label toggle-label--two-line">MODO<br>PS</span>
+            <button type="button" class="settings-help-btn" data-help-id="ps_mode" aria-label="Ajuda sobre o modo PS">?</button>
           </div>
           <input type="checkbox" id="ps-mode-toggle" style="width: 20px; height: 20px; margin: 0" />
         </div>
 
         <div class="toggle-container">
           <div class="toggle-label-wrap">
-            <span class="toggle-label toggle-label--two-line">SHAKE<br>SHUFFLE</span>
-            <button type="button" class="settings-help-btn" data-help-id="shake_shuffle" aria-label="Explain Shake Shuffle">?</button>
+            <span class="toggle-label toggle-label--two-line">AGITAR PARA<br>EMBARALHAR</span>
+            <button type="button" class="settings-help-btn" data-help-id="shake_shuffle" aria-label="Ajuda sobre embaralhar ao agitar">?</button>
           </div>
           <input type="checkbox" id="shake-shuffle-toggle" style="width: 20px; height: 20px; margin: 0" />
         </div>
       </div>
 
       <div class="settings-help-row">
-        <label id="quinta-set-size-label">QUINTA SET SIZE</label>
-        <button type="button" class="settings-help-btn" data-help-id="quinta_set_size" aria-label="Explain Quinta Set Size">?</button>
+        <label id="quinta-set-size-label">TAMANHO DO GRUPO NO QUINTA</label>
+        <button type="button" class="settings-help-btn" data-help-id="quinta_set_size" aria-label="Ajuda sobre o tamanho do grupo no Quinta">?</button>
       </div>
       <select id="quinta-set-size-select">
         <option value="5">5 (Quinta)</option>
@@ -625,27 +624,27 @@
               color: #fff;
               border: none;
             ">
-          TILT SETTINGS…
+          AJUSTES DO TILT…
         </button>
         <button type="button" class="secondary-btn logic-mode-settings-btn" onclick="openSubModal('voxel-settings-modal')" style="
               background: #16a085;
               color: #fff;
               border: none;
             ">
-          VOXEL SETTINGS…
+          AJUSTES DO VOXEL…
         </button>
       </div>
 
       <div class="settings-help-action-row">
         <button class="secondary-btn" onclick="openReorderModal()">
-        RESEQUENCE THEMES
+        REORDENAR TEMAS
         </button>
-        <button type="button" class="settings-help-btn" data-help-id="resequence_themes" aria-label="Explain Resequence Themes">?</button>
+        <button type="button" class="settings-help-btn" data-help-id="resequence_themes" aria-label="Ajuda para reordenar temas">?</button>
       </div>
 
       <div class="modal-footer">
         <button class="back-btn-green" onclick="closeSubModal('logic-modal')">
-          BACK
+          VOLTAR
         </button>
       </div>
     </div>
@@ -655,36 +654,36 @@
   <div id="tilt-settings-modal" class="modal">
     <div class="modal-content">
       <h2 style="font-size: 14px; color: #aaa; letter-spacing: 2px">
-        TILT SETTINGS
+        AJUSTES DO TILT
       </h2>
       <p style="font-size: 12px; color: #888; margin: 0 0 14px; line-height: 1.45">
-        Configure navigation style and steering sensitivity for TILT mode. These apply whenever TILT is your operational mode.
+        Escolha como navegar e ajuste a sensibilidade dos movimentos no modo TILT
       </p>
 
       <div id="tilt-settings-panel" class="tilt-settings-panel">
         <div class="settings-tilt-nav-kind-row">
-          <label for="settings-tilt-nav-kind" class="settings-tilt-sensitivity-label settings-tilt-sensitivity-label--stacked">TILT<br>NAV</label>
-          <select id="settings-tilt-nav-kind" class="settings-tilt-nav-kind-select" aria-label="TILT navigation type">
-            <option value="tilt">Tilt (steer phone)</option>
-            <option value="ticker">Ticker (auto scan)</option>
+          <label for="settings-tilt-nav-kind" class="settings-tilt-sensitivity-label settings-tilt-sensitivity-label--stacked">TILT<br>NAVEGAÇÃO</label>
+          <select id="settings-tilt-nav-kind" class="settings-tilt-nav-kind-select" aria-label="Tipo de navegação do TILT">
+            <option value="tilt">Inclinação (mova o celular)</option>
+            <option value="ticker">Varredura automática</option>
           </select>
-          <button type="button" class="settings-help-btn" data-help-id="tilt_settings" aria-label="Explain TILT settings">?</button>
+          <button type="button" class="settings-help-btn" data-help-id="tilt_settings" aria-label="Ajuda sobre os ajustes do TILT">?</button>
         </div>
         <p id="settings-tilt-ticker-hint" class="settings-tilt-ticker-hint" hidden>
-          Ticker scans tiles from top-left across each row. Tilt the phone with a broad movement to lock the selection.
+          A varredura começa no canto superior esquerdo e percorre cada fileira, incline bem o celular para confirmar a seleção
         </p>
         <div class="settings-tilt-sensitivity-row">
-          <label for="settings-tilt-sensitivity" id="settings-tilt-sensitivity-label" class="settings-tilt-sensitivity-label settings-tilt-sensitivity-label--stacked">TILT<br>SENS</label>
+          <label for="settings-tilt-sensitivity" id="settings-tilt-sensitivity-label" class="settings-tilt-sensitivity-label settings-tilt-sensitivity-label--stacked">TILT<br>SENSIB.</label>
           <input type="range" id="settings-tilt-sensitivity" class="settings-tilt-sensitivity-slider"
             min="1" max="15" step="1" value="5" aria-valuemin="1" aria-valuemax="15" aria-valuenow="5"
-            aria-label="TILT sensitivity" />
+            aria-label="Sensibilidade do TILT" />
           <span id="settings-tilt-sensitivity-value" class="settings-tilt-sensitivity-value" aria-hidden="true">5</span>
         </div>
       </div>
 
       <div class="modal-footer">
         <button class="back-btn-green" onclick="closeSubModal('tilt-settings-modal')">
-          BACK
+          VOLTAR
         </button>
       </div>
     </div>
@@ -694,42 +693,42 @@
   <div id="voxel-settings-modal" class="modal">
     <div class="modal-content">
       <h2 style="font-size: 14px; color: #aaa; letter-spacing: 2px">
-        VOXEL SETTINGS
+        AJUSTES DO VOXEL
       </h2>
       <p class="voxel-settings-intro">
-        Voice-driven tile mode uses an offline speech model on your device. Choose a language, download its pack once while online, then Voxel works in airplane mode.
+        O Voxel seleciona blocos por voz usando o reconhecimento offline do celular, escolha o idioma e baixe o pacote uma vez com internet para usar até no modo avião
       </p>
 
       <div id="voxel-settings-panel" class="voxel-settings-panel">
         <div class="voxel-settings-section">
-          <div class="settings-section-title">Speech</div>
+          <div class="settings-section-title">Voz</div>
           <div class="settings-help-row">
-            <label for="voxel-speech-locale-select">LANGUAGE</label>
+            <label for="voxel-speech-locale-select">IDIOMA</label>
           </div>
-          <select id="voxel-speech-locale-select" class="voxel-settings-select" aria-label="Voxel speech language"></select>
+          <select id="voxel-speech-locale-select" class="voxel-settings-select" aria-label="Idioma de voz do Voxel"></select>
           <p id="voxel-settings-locale-hint" class="voxel-settings-meta-hint"></p>
           <p id="voxel-settings-pack-status" class="voxel-settings-pack-status"></p>
           <button type="button" id="voxel-settings-download-btn" class="secondary-btn voxel-settings-action-btn voxel-settings-action-btn--speech">
-            DOWNLOAD SPEECH PACK
+            BAIXAR PACOTE DE VOZ
           </button>
         </div>
 
         <div class="settings-section-divider" aria-hidden="true"></div>
 
         <div class="voxel-settings-section">
-          <div class="settings-section-title">Listening</div>
+          <div class="settings-section-title">Escuta</div>
           <div class="settings-help-row">
-            <label for="voxel-relaxed-recognition">ACCENT-FRIENDLY LISTENING</label>
+            <label for="voxel-relaxed-recognition">RECONHECIMENTO DE SOTAQUES</label>
           </div>
           <p class="voxel-settings-field-hint">
-            Activate AFL if you are having difficulty being heard - AFL lowers the acceptance probability to adapt to different speaking styles.
+            Se o app não entender sua fala, ative o AFL para aceitar pronúncias mais variadas
           </p>
           <label class="toggle-container voxel-afl-toggle" for="voxel-relaxed-recognition">
             <span class="toggle-label">AFL</span>
             <input
               type="checkbox"
               id="voxel-relaxed-recognition"
-              aria-label="Accent-friendly listening"
+              aria-label="Reconhecimento de sotaques"
               class="voxel-settings-checkbox"
             />
           </label>
@@ -738,12 +737,12 @@
         <div class="settings-section-divider" aria-hidden="true"></div>
 
         <div class="voxel-settings-section voxel-rotation-lock-setting">
-          <div class="settings-section-title">Lock</div>
+          <div class="settings-section-title">Trava</div>
           <div class="settings-help-row">
-            <label for="voxel-rotation-lock-sensitivity" class="settings-tilt-sensitivity-label settings-tilt-sensitivity-label--stacked">LOCK<br>SENS</label>
+            <label for="voxel-rotation-lock-sensitivity" class="settings-tilt-sensitivity-label settings-tilt-sensitivity-label--stacked">SENSIB. DA<br>TRAVA</label>
           </div>
           <p class="voxel-settings-field-hint">
-            How easily rotation locks your tile after you speak. Turn down if it locks too easily; turn up if you need a smaller tilt to lock.
+            Ajuste a inclinação necessária para travar o bloco após falar, diminua a sensibilidade se ele travar cedo demais ou aumente para travar com menos movimento
           </p>
           <div class="settings-tilt-sensitivity-row">
             <input
@@ -757,7 +756,7 @@
               aria-valuemin="1"
               aria-valuemax="15"
               aria-valuenow="10"
-              aria-label="Voxel rotation lock sensitivity"
+              aria-label="Sensibilidade da trava por inclinação do Voxel"
             />
             <span id="voxel-rotation-lock-sensitivity-value" class="settings-tilt-sensitivity-value" aria-hidden="true">10</span>
           </div>
@@ -765,37 +764,37 @@
 
         <div id="voxel-stack-mode-section" class="voxel-settings-section" hidden>
           <div class="settings-section-divider" aria-hidden="true"></div>
-          <div class="settings-section-title">Stack</div>
+          <div class="settings-section-title">Baralho memorizado</div>
           <p class="voxel-settings-field-hint">
-            Cards theme only. Say a card; tile shows the card above it in the stack.
+            Só no tema Cartas, diga uma carta para ver a que está acima dela na ordem do baralho
           </p>
           <label class="toggle-container voxel-stack-mode-toggle" for="voxel-stack-mode-enabled">
-            <span class="toggle-label">STACK MODE</span>
+            <span class="toggle-label">USAR BARALHO MEMORIZADO</span>
             <input
               type="checkbox"
               id="voxel-stack-mode-enabled"
-              aria-label="Voxel memdeck stack mode"
+              aria-label="Modo de baralho memorizado do Voxel"
               class="voxel-settings-checkbox"
             />
           </label>
           <div class="settings-help-row voxel-stack-select-row">
-            <label for="voxel-stack-mode-memdeck">STACK</label>
+            <label for="voxel-stack-mode-memdeck">ORDEM</label>
           </div>
-          <select id="voxel-stack-mode-memdeck" class="voxel-settings-select voxel-stack-mode-select" aria-label="Memdeck stack for Voxel stack mode"></select>
+          <select id="voxel-stack-mode-memdeck" class="voxel-settings-select voxel-stack-mode-select" aria-label="Ordem do baralho para o Voxel"></select>
           <p id="voxel-stack-mode-theme-hint" class="voxel-settings-meta-hint" hidden>
-            Stack mode is on — switch to the Cards theme for stack lookup.
+            Baralho memorizado ativo, selecione o tema Cartas para consultar a ordem
           </p>
         </div>
 
         <div class="settings-section-divider" aria-hidden="true"></div>
 
         <div class="voxel-settings-section voxel-settings-section--advanced">
-          <div class="settings-section-title">Advanced</div>
+          <div class="settings-section-title">Avançado</div>
           <button type="button" id="voxel-settings-wordlist-btn" class="secondary-btn voxel-settings-action-btn voxel-settings-action-btn--wordlist">
-            VIEW WORD LIST (CURRENT THEME)
+            VER PALAVRAS DO TEMA ATUAL
           </button>
           <p id="voxel-settings-wordlist-hint" class="voxel-settings-meta-hint">
-            Format: tile value (say any phrase in brackets). German pilot themes: colors, numbers, cards, shapes.
+            Cada bloco aparece seguido das opções de fala entre parênteses, diga qualquer uma delas
           </p>
           <textarea id="voxel-settings-wordlist" readonly hidden rows="10" class="voxel-settings-wordlist"></textarea>
           <p id="voxel-settings-diag" class="voxel-settings-diag"></p>
@@ -806,7 +805,7 @@
 
       <div class="modal-footer">
         <button class="back-btn-green" onclick="closeSubModal('voxel-settings-modal')">
-          BACK
+          VOLTAR
         </button>
       </div>
     </div>
@@ -816,7 +815,7 @@
   <div id="module-selector-modal" class="modal">
     <div class="modal-content">
       <h2 style="font-size: 14px; color: #aaa; letter-spacing: 2px">
-        SELECT THEME
+        ESCOLHER TEMA
       </h2>
       <div class="module-grid-scroll">
         <div id="module-grid" class="module-grid">
@@ -829,11 +828,11 @@
             color: white;
             border: none;
           " onclick="openForceItemModal()">
-        SET FORCE ITEM / SEQUENCE
+        DEFINIR FORÇAGEM OU SEQUÊNCIA
       </button>
       <div class="modal-footer">
         <button class="back-btn-green" onclick="applySelectedTheme()">
-          BACK
+          VOLTAR
         </button>
       </div>
     </div>
@@ -843,7 +842,7 @@
   <div id="force-item-modal" class="modal">
     <div class="modal-content">
       <h2 style="font-size: 14px; color: #aaa; letter-spacing: 2px">
-        SET FORCE ITEM / SEQUENCE
+        DEFINIR FORÇAGEM OU SEQUÊNCIA
       </h2>
       <p id="fi-theme-label" style="
             font-size: 11px;
@@ -854,9 +853,9 @@
       <div id="fi-inputs-container"></div>
       <button class="secondary-btn" style="margin-top: 8px; font-size: 12px; padding: 10px"
         onclick="addForceItemSlot()">
-        + ADD ANOTHER FORCE ITEM
+        + ADICIONAR OUTRO ITEM
       </button>
-      <label style="margin-top: 15px; font-size: 11px; color: #888">SELECT FROM BELOW</label>
+      <label style="margin-top: 15px; font-size: 11px; color: #888">ESCOLHA ABAIXO</label>
       <div id="fi-grid" class="force-item-grid"></div>
       <button class="secondary-btn" style="
             margin-top: 15px;
@@ -864,10 +863,10 @@
             color: white;
             border: none;
           " onclick="saveForceItems()">
-        SAVE &amp; CLOSE
+        SALVAR E FECHAR
       </button>
       <button class="secondary-btn" style="margin-top: 8px" onclick="closeForceItemModal()">
-        CANCEL
+        CANCELAR
       </button>
     </div>
   </div>
@@ -876,7 +875,7 @@
   <div id="mode-selector-modal" class="modal">
     <div class="modal-content">
       <h2 style="font-size: 14px; color: #aaa; letter-spacing: 2px">
-        SELECT MODE
+        ESCOLHER MODO
       </h2>
       <div class="module-grid-scroll">
         <div id="mode-grid" class="module-grid">
@@ -885,7 +884,7 @@
       </div>
       <div class="modal-footer">
         <button class="back-btn-green" onclick="closeSubModal('mode-selector-modal')">
-          BACK
+          VOLTAR
         </button>
       </div>
     </div>
@@ -894,13 +893,13 @@
   <div id="addon-purchase-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="addon-purchase-title">
     <div class="modal-content custom-modal-narrow addon-purchase-modal-content">
       <h2 id="addon-purchase-title" style="font-size: 14px; color: #aaa; letter-spacing: 2px; text-align: center">
-        OPTION UNAVAILABLE
+        OPÇÃO INDISPONÍVEL
       </h2>
       <p style="font-size: 13px; color: #ccc; line-height: 1.5; margin: 12px 0">
-        This option is not available in the current build.
+        Esta opção não está disponível nesta versão
       </p>
       <button type="button" class="secondary-btn" onclick="closeAddonPurchaseModal()">
-        Close
+        Fechar
       </button>
     </div>
   </div>
@@ -908,93 +907,93 @@
   <!-- USER memdeck: custom stack (text list) -->
   <div id="booktest-editor-modal" class="modal">
     <div class="modal-content booktest-editor-content">
-      <h2 class="booktest-editor-title">EDIT BOOKTEST</h2>
-      <p class="booktest-editor-hint">Up to six books. Each row is a page label and its paired word. Duplicate pages in the same book are not allowed.</p>
+      <h2 class="booktest-editor-title">EDITAR TESTE DO LIVRO</h2>
+      <p class="booktest-editor-hint">Cadastre até seis livros, com uma página e sua palavra por linha, sem repetir páginas no mesmo livro</p>
       <div id="booktest-editor-tabs" class="booktest-editor-tabs" role="tablist"></div>
-      <label class="booktest-editor-label" for="booktest-editor-book-name">Book name</label>
+      <label class="booktest-editor-label" for="booktest-editor-book-name">Nome do livro</label>
       <input type="text" id="booktest-editor-book-name" class="booktest-editor-name-input" maxlength="80" autocomplete="off" />
       <div id="booktest-editor-rows" class="booktest-editor-rows"></div>
       <input type="file" id="booktest-import-file" accept=".txt,.csv,text/plain" hidden />
       <div class="booktest-editor-actions">
         <div class="booktest-editor-actions-row">
-          <button type="button" class="secondary-btn" onclick="booktestEditorAddRow()">+ ROW</button>
-          <button type="button" class="secondary-btn" onclick="booktestEditorAddBook()">+ BOOK</button>
+          <button type="button" class="secondary-btn" onclick="booktestEditorAddRow()">+ LINHA</button>
+          <button type="button" class="secondary-btn" onclick="booktestEditorAddBook()">+ LIVRO</button>
         </div>
-        <button type="button" class="secondary-btn booktest-editor-load-btn" onclick="booktestEditorTriggerImport()">LOAD FILE</button>
+        <button type="button" class="secondary-btn booktest-editor-load-btn" onclick="booktestEditorTriggerImport()">CARREGAR ARQUIVO</button>
       </div>
       <div class="modal-footer booktest-editor-footer">
-        <button type="button" class="modal-btn" onclick="saveBooktestEditor()">SAVE</button>
-        <button type="button" class="back-btn-green" onclick="closeBooktestEditor()">CANCEL</button>
+        <button type="button" class="modal-btn" onclick="saveBooktestEditor()">SALVAR</button>
+        <button type="button" class="back-btn-green" onclick="closeBooktestEditor()">CANCELAR</button>
       </div>
     </div>
   </div>
 
   <div id="user-memdeck-editor-modal" class="modal">
     <div class="modal-content user-memdeck-editor-content">
-      <h2 class="user-memdeck-editor-title">EDIT USER STACK</h2>
-      <p class="user-memdeck-editor-hint">52 boxes: position <strong>1</strong> is the top of the deck. Suits: ♥ ♦ ♠ ♣ or H D S C (e.g. A♥ or AH).</p>
-      <div id="user-memdeck-inputs-grid" class="user-memdeck-inputs-grid" role="group" aria-label="Stack positions 1 through 52"></div>
+      <h2 class="user-memdeck-editor-title">EDITAR BARALHO PERSONALIZADO</h2>
+      <p class="user-memdeck-editor-hint">52 posições, a posição <strong>1</strong> é o topo do baralho. Use ♥ ♦ ♠ ♣ ou H D S C para os naipes (por exemplo, A♥ ou AH)</p>
+      <div id="user-memdeck-inputs-grid" class="user-memdeck-inputs-grid" role="group" aria-label="Posições de 1 a 52"></div>
       <div class="modal-footer user-memdeck-editor-footer">
-        <button type="button" class="modal-btn" onclick="saveUserMemdeckEditor()">SAVE STACK</button>
-        <button type="button" class="back-btn-green" onclick="closeUserMemdeckEditor()">CANCEL</button>
+        <button type="button" class="modal-btn" onclick="saveUserMemdeckEditor()">SALVAR ORDEM</button>
+        <button type="button" class="back-btn-green" onclick="closeUserMemdeckEditor()">CANCELAR</button>
       </div>
     </div>
   </div>
 
   <div id="user-photos-editor-modal" class="modal">
     <div class="modal-content user-photos-editor-content custom-modal-narrow">
-      <h2 class="user-photos-editor-title">EDIT MY PHOTOS</h2>
-      <label for="user-photos-theme-name" class="user-photos-label-overline">THEME NAME (FOR MENU)</label>
-      <input type="text" id="user-photos-theme-name" class="user-photos-theme-name-input custom-modal-stacked-field" maxlength="80" autocomplete="off" placeholder="e.g. My photos" />
-      <label for="user-photos-album-in-use" class="user-photos-label-overline">ALBUM IN USE (FOR PERFORMANCE)</label>
+      <h2 class="user-photos-editor-title">EDITAR MINHAS FOTOS</h2>
+      <label for="user-photos-theme-name" class="user-photos-label-overline">NOME DO TEMA NO MENU</label>
+      <input type="text" id="user-photos-theme-name" class="user-photos-theme-name-input custom-modal-stacked-field" maxlength="80" autocomplete="off" placeholder="Ex. Minhas fotos" />
+      <label for="user-photos-album-in-use" class="user-photos-label-overline">ÁLBUM DA APRESENTAÇÃO</label>
       <select id="user-photos-album-in-use" class="user-photos-album-in-use-select custom-modal-stacked-field"></select>
       <div id="user-photos-editor-tabs" class="user-photos-editor-tabs" role="tablist"></div>
-      <label for="user-photos-album-name" class="user-photos-label-overline">ALBUM NAME</label>
-      <input type="text" id="user-photos-album-name" class="user-photos-album-name-input custom-modal-stacked-field" maxlength="80" autocomplete="off" placeholder="e.g. Album 1" />
-      <p class="user-photos-editor-hint">Up to 3 albums, 48 images each. Switch <strong>Album in use</strong> before you perform. Use <strong>+ Add images</strong> for captions (peeks and force). Large photos are scaled down.</p>
+      <label for="user-photos-album-name" class="user-photos-label-overline">NOME DO ÁLBUM</label>
+      <input type="text" id="user-photos-album-name" class="user-photos-album-name-input custom-modal-stacked-field" maxlength="80" autocomplete="off" placeholder="Ex. Álbum 1" />
+      <p class="user-photos-editor-hint">Até 3 álbuns com 48 imagens cada, altere o <strong>Álbum em uso</strong> antes da apresentação. Use <strong>+ Adicionar imagens</strong> para as legendas das espiadas e forçagens. Fotos grandes serão reduzidas</p>
       <div class="user-photos-editor-toolbar">
         <label class="user-photos-add-btn secondary-btn">
-          + ADD IMAGES
+          + ADICIONAR IMAGENS
           <input type="file" class="user-photos-file-input" accept="image/jpeg,image/png,image/webp,image/gif" multiple
             onchange="userPhotosOnAddFiles(event)" />
         </label>
       </div>
       <div id="user-photos-editor-list" class="user-photos-editor-list" role="list"></div>
       <div class="modal-footer user-photos-editor-footer">
-        <button type="button" class="modal-btn" onclick="saveUserPhotosEditor()">SAVE</button>
-        <button type="button" class="back-btn-green" onclick="closeUserPhotosEditor()">CANCEL</button>
+        <button type="button" class="modal-btn" onclick="saveUserPhotosEditor()">SALVAR</button>
+        <button type="button" class="back-btn-green" onclick="closeUserPhotosEditor()">CANCELAR</button>
       </div>
     </div>
   </div>
 
   <div id="fmp-set-editor-modal" class="modal">
     <div class="modal-content fmp-set-editor-content custom-modal-narrow">
-      <h2 class="fmp-set-editor-title">LOAD FMP SET</h2>
-      <p class="fmp-set-editor-hint">Upload the zip of 16 photos (or all the .webp files). Each photo must include a source and 16 tiles, named like this:</p>
-      <pre class="fmp-set-editor-names">name-source.webp
-name-01.webp
-name-02.webp
+      <h2 class="fmp-set-editor-title">CARREGAR CONJUNTO FMP</h2>
+      <p class="fmp-set-editor-hint">Envie o ZIP com 16 fotos ou todos os arquivos .webp, cada foto deve ter uma imagem original e 16 blocos com estes nomes</p>
+      <pre class="fmp-set-editor-names">nome-source.webp
+nome-01.webp
+nome-02.webp
 ...
-name-16.webp</pre>
-      <p class="fmp-set-editor-hint">Example: <strong>dog-source.webp</strong>, <strong>dog-01.webp</strong> ... <strong>dog-16.webp</strong>. You need 16 complete photos (272 files). The set stays on this device. Use <strong>SET IN USE</strong> to switch between the custom set and the built-in photos without deleting the upload.</p>
-      <p id="fmp-set-status" class="fmp-set-status">Currently using: Built-in set</p>
+nome-16.webp</pre>
+      <p class="fmp-set-editor-hint">Exemplo <strong>cachorro-source.webp</strong>, <strong>cachorro-01.webp</strong> ... <strong>cachorro-16.webp</strong>. São necessárias 16 fotos completas (272 arquivos), o conjunto fica neste aparelho. Use <strong>CONJUNTO EM USO</strong> para alternar entre suas fotos e as do app sem apagar os arquivos enviados</p>
+      <p id="fmp-set-status" class="fmp-set-status">Conjunto padrão em uso</p>
       <div id="fmp-set-in-use-wrap" class="fmp-set-in-use-wrap" hidden>
-        <label for="fmp-set-in-use" class="user-photos-label-overline">SET IN USE</label>
+        <label for="fmp-set-in-use" class="user-photos-label-overline">CONJUNTO EM USO</label>
         <select id="fmp-set-in-use" class="user-photos-album-in-use-select custom-modal-stacked-field">
-          <option value="custom">Custom set</option>
-          <option value="builtin">Built-in set</option>
+          <option value="custom">Conjunto personalizado</option>
+          <option value="builtin">Conjunto padrão</option>
         </select>
       </div>
       <p id="fmp-set-error" class="fmp-set-error" role="alert"></p>
       <div class="fmp-set-editor-toolbar">
         <label class="user-photos-add-btn secondary-btn">
-          LOAD ZIP OR WEBP FILES
+          CARREGAR ZIP OU ARQUIVOS WEBP
           <input type="file" id="fmp-set-file-input" class="user-photos-file-input" accept=".zip,application/zip,image/webp,.webp" multiple />
         </label>
-        <button type="button" id="fmp-set-remove" class="secondary-btn fmp-set-remove-btn" disabled>REMOVE CUSTOM SET</button>
+        <button type="button" id="fmp-set-remove" class="secondary-btn fmp-set-remove-btn" disabled>REMOVER CONJUNTO PERSONALIZADO</button>
       </div>
       <div class="modal-footer fmp-set-editor-footer">
-        <button type="button" id="fmp-set-close" class="back-btn-green">CLOSE</button>
+        <button type="button" id="fmp-set-close" class="back-btn-green">FECHAR</button>
       </div>
     </div>
   </div>
@@ -1003,7 +1002,7 @@ name-16.webp</pre>
   <div id="customization-modal" class="modal">
     <div class="modal-content">
       <h2 style="font-size: 14px; color: #aaa; letter-spacing: 2px">
-        VISUAL STYLE
+        APARÊNCIA
       </h2>
 
       <div class="settings-help-action-row">
@@ -1018,77 +1017,77 @@ name-16.webp</pre>
               padding: 16px;
               box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
             ">
-        ENTER FULLSCREEN
+        ATIVAR TELA CHEIA
       </button>
-      <button type="button" class="settings-help-btn settings-help-btn--offset-top" data-help-id="fullscreen" aria-label="Explain Fullscreen">?</button>
+      <button type="button" class="settings-help-btn settings-help-btn--offset-top" data-help-id="fullscreen" aria-label="Ajuda sobre tela cheia">?</button>
       </div>
 
       <div class="settings-help-action-row">
       <button class="secondary-btn" onclick="openBtnConfigModal()">
-        CONFIGURE SHUFFLE BUTTON
+        CONFIGURAR BOTÃO EMBARALHAR
       </button>
-      <button type="button" class="settings-help-btn" data-help-id="configure_shuffle_button" aria-label="Explain Configure Shuffle Button">?</button>
+      <button type="button" class="settings-help-btn" data-help-id="configure_shuffle_button" aria-label="Ajuda para configurar o botão Embaralhar">?</button>
       </div>
 
       <div class="toggle-container" style="margin-top: 15px">
         <div class="toggle-label-wrap">
-          <span class="toggle-label">ANIMATIONS</span>
-          <button type="button" class="settings-help-btn" data-help-id="animations" aria-label="Explain Animations">?</button>
+          <span class="toggle-label">ANIMAÇÕES</span>
+          <button type="button" class="settings-help-btn" data-help-id="animations" aria-label="Ajuda sobre animações">?</button>
         </div>
         <input type="checkbox" id="animation-toggle" checked style="width: 20px; height: 20px; margin: 0" />
       </div>
 
       <div class="settings-help-row">
-        <label style="margin-top: 15px">TEXT THEME SIZE</label>
-        <button type="button" class="settings-help-btn settings-help-btn--offset-top" data-help-id="text_theme_size" aria-label="Explain Text Theme Size">?</button>
+        <label style="margin-top: 15px">TAMANHO DO TEXTO</label>
+        <button type="button" class="settings-help-btn settings-help-btn--offset-top" data-help-id="text_theme_size" aria-label="Ajuda sobre o tamanho do texto">?</button>
       </div>
       <div class="user-edit-grid" style="grid-template-columns: 1fr 1fr 1fr; margin-top: 5px">
         <button id="btn-text-small" class="secondary-btn" style="margin-top: 0" onclick="setTextSize('1.6vh')">
-          SMALL
+          PEQUENO
         </button>
         <button id="btn-text-medium" class="secondary-btn" style="margin-top: 0" onclick="setTextSize('1.8vh')">
-          MEDIUM
+          MÉDIO
         </button>
         <button id="btn-text-large" class="secondary-btn" style="margin-top: 0" onclick="setTextSize('2vh')">
-          LARGE
+          GRANDE
         </button>
       </div>
 
       <div class="settings-help-row">
-        <label style="margin-top: 20px">ICON SIZE</label>
-        <button type="button" class="settings-help-btn settings-help-btn--offset-top" data-help-id="icon_size" aria-label="Explain Icon Size">?</button>
+        <label style="margin-top: 20px">TAMANHO DOS ÍCONES</label>
+        <button type="button" class="settings-help-btn settings-help-btn--offset-top" data-help-id="icon_size" aria-label="Ajuda sobre o tamanho dos ícones">?</button>
       </div>
       <div class="user-edit-grid" style="grid-template-columns: 1fr 1fr 1fr">
         <button id="btn-icon-small" class="secondary-btn" style="margin-top: 0" onclick="setIconSize('0.7')">
-          SMALL
+          PEQUENO
         </button>
         <button id="btn-icon-medium" class="secondary-btn" style="margin-top: 0" onclick="setIconSize('0.85')">
-          MEDIUM
+          MÉDIO
         </button>
         <button id="btn-icon-large" class="secondary-btn" style="margin-top: 0" onclick="setIconSize('1')">
-          LARGE
+          GRANDE
         </button>
       </div>
 
       <div class="settings-help-row">
-        <label style="margin-top: 20px">GRID TILES</label>
-        <button type="button" class="settings-help-btn settings-help-btn--offset-top" data-help-id="grid_tiles" aria-label="Explain Grid Tiles">?</button>
+        <label style="margin-top: 20px">BLOCOS DA GRADE</label>
+        <button type="button" class="settings-help-btn settings-help-btn--offset-top" data-help-id="grid_tiles" aria-label="Ajuda sobre os blocos da grade">?</button>
       </div>
       <div class="user-edit-grid" style="grid-template-columns: 1fr 1fr 1fr">
         <button id="btn-tiles-less" class="secondary-btn" style="margin-top: 0" onclick="setGridModifier(-1)">
-          LESS TILES
+          MENOS BLOCOS
         </button>
         <button id="btn-tiles-regular" class="secondary-btn" style="margin-top: 0" onclick="setGridModifier(0)">
-          REGULAR
+          PADRÃO
         </button>
         <button id="btn-tiles-more" class="secondary-btn" style="margin-top: 0" onclick="setGridModifier(1)">
-          MORE TILES
+          MAIS BLOCOS
         </button>
       </div>
 
       <div class="modal-footer">
         <button class="back-btn-green" onclick="closeSubModal('customization-modal')">
-          BACK
+          VOLTAR
         </button>
       </div>
     </div>
@@ -1098,7 +1097,7 @@ name-16.webp</pre>
   <div id="backup-modal" class="modal">
     <div class="modal-content">
       <h2 style="font-size: 14px; color: #aaa; letter-spacing: 2px">
-        BACKUP & RESTORE
+        BACKUP E RESTAURAÇÃO
       </h2>
       <p style="
             font-size: 11px;
@@ -1106,20 +1105,19 @@ name-16.webp</pre>
             margin-bottom: 20px;
             line-height: 1.4;
           ">
-        Export your custom lists and settings to a file to keep them safe if
-        the app is uninstalled.
+        Exporte suas listas e seus ajustes para um arquivo para poder recuperá-los se desinstalar o app
       </p>
       <button class="secondary-btn" style="background: #27ae60; color: white" onclick="exportConfig()">
-        EXPORT BACKUP FILE
+        EXPORTAR BACKUP
       </button>
       <button class="secondary-btn" style="background: #3498db; color: white; margin-top: 10px"
         onclick="triggerImport()">
-        IMPORT BACKUP FILE
+        IMPORTAR BACKUP
       </button>
       <input type="file" id="import-input" style="display: none" onchange="importConfig(event)" accept=".json" />
       <div class="modal-footer">
         <button class="back-btn-green" onclick="closeSubModal('backup-modal')">
-          BACK
+          VOLTAR
         </button>
       </div>
     </div>
@@ -1129,23 +1127,23 @@ name-16.webp</pre>
   <div id="offline-ready-modal" class="modal">
     <div class="modal-content custom-modal-narrow">
       <h2 style="font-size: 14px; color: #aaa; letter-spacing: 2px">
-        OFFLINE READY STATUS
+        DISPONIBILIDADE OFFLINE
       </h2>
       <p id="offline-ready-status-line" style="font-size: 13px; color: #ccc; line-height: 1.5; text-align: left; margin: 8px 0 10px">
-        Checking installation status…
+        Verificando a instalação…
       </p>
       <div id="offline-ready-progress-wrap" class="offline-ready-progress-wrap" hidden>
         <div class="offline-ready-progress-track" aria-hidden="true">
           <div id="offline-ready-progress-bar" class="offline-ready-progress-bar"></div>
         </div>
-        <p id="offline-ready-progress-label" class="offline-ready-progress-label">Preparing…</p>
+        <p id="offline-ready-progress-label" class="offline-ready-progress-label">Preparando…</p>
       </div>
       <p id="offline-ready-guidance-text" style="font-size: 13px; color: #ccc; line-height: 1.5; text-align: left; margin: 12px 0 18px">
-        Switchblade is fully installed and ready to run with no internet connection - please activate Aeroplane mode on your phone and reopen the app to check.
+        O Switchblade está pronto para uso offline, ative o modo avião e abra o app novamente para testar
       </p>
       <div class="modal-footer">
         <button class="back-btn-green" onclick="closeSubModal('offline-ready-modal')">
-          BACK
+          VOLTAR
         </button>
       </div>
     </div>
@@ -1155,47 +1153,47 @@ name-16.webp</pre>
   <div id="diagnostics-modal" class="modal">
     <div class="modal-content">
       <h2 style="font-size: 14px; color: #aaa; letter-spacing: 2px">
-        DIAGNOSTICS
+        DIAGNÓSTICO
       </h2>
       <p class="sb-settings-update-lead" style="margin-bottom: 12px">
-        Build, runtime and offline status below. For new releases, use <strong>Check for update</strong> in Settings → Utilities — when the worker finishes, use <strong>Reload now</strong> on the banner (or reload from the browser menu).
+        Veja abaixo a versão e a disponibilidade offline. Para atualizar, toque em <strong>Verificar atualizações</strong> em Ajustes → Utilitários e depois em <strong>Recarregar agora</strong> no aviso ou recarregue pelo menu do navegador
       </p>
       <p id="sb-settings-runtime-warning" class="sb-settings-update-lead" hidden style="margin-bottom: 12px; color: #ffb3a7">
-        Runtime looks stale or incomplete in this session. Run <strong>Check for update</strong>, then reload the app.
+        Esta sessão parece incompleta ou desatualizada, toque em <strong>Verificar atualizações</strong> e recarregue o app
       </p>
       <div id="sb-settings-meta" class="sb-settings-meta" aria-live="polite">
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">App version</span><span id="sb-settings-app-version" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">App module</span><span id="sb-settings-module-version" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">App build id</span><span id="sb-settings-app-build-id" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Versão do app</span><span id="sb-settings-app-version" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Módulo do app</span><span id="sb-settings-module-version" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Identificador da compilação</span><span id="sb-settings-app-build-id" class="sb-meta-v">—</span></div>
         <div class="sb-settings-meta-row"><span class="sb-meta-k">Service worker</span><span id="sb-settings-sw-version" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">SW build id</span><span id="sb-settings-sw-build-id" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">Release channel</span><span id="sb-settings-release-channel" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">Version coherence</span><span id="sb-settings-version-coherence" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">Phonocypher diagnostics schema</span><span class="sb-meta-v">v1</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">Trace entry</span><span id="sb-settings-trace-entry" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">Trace auth-gate</span><span id="sb-settings-trace-auth" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">Trace loader</span><span id="sb-settings-trace-loader" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">Trace app-main</span><span id="sb-settings-trace-main" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">Trace constants</span><span id="sb-settings-trace-constants" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">Quinta module</span><span id="sb-settings-quinta-token" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">Developer mode</span><span id="sb-settings-dev-mode" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row sb-settings-meta-row--block"><span class="sb-meta-k">Active packs</span><span id="sb-settings-active-packs" class="sb-meta-v sb-meta-wrap">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">Network</span><span id="sb-settings-online" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">Storage (used / quota)</span><span id="sb-settings-storage" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">SW register attempted</span><span id="sb-settings-sw-register-attempted" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row sb-settings-meta-row--block"><span class="sb-meta-k">SW register error</span><span id="sb-settings-sw-register-error" class="sb-meta-v sb-meta-wrap">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">SW registration scope</span><span id="sb-settings-sw-scope" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">SW reg state</span><span id="sb-settings-sw-state" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">SW controller</span><span id="sb-settings-sw-controller" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row sb-settings-meta-row--block"><span class="sb-meta-k">SW script fetch</span><span id="sb-settings-sw-fetch" class="sb-meta-v sb-meta-wrap">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">Phonocypher audio status</span><span id="sb-settings-max-audio-status" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">Phonocypher route</span><span id="sb-settings-max-audio-route" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row sb-settings-meta-row--block"><span class="sb-meta-k">Phonocypher capture</span><span id="sb-settings-max-audio-capture" class="sb-meta-v sb-meta-wrap">—</span></div>
-        <div class="sb-settings-meta-row sb-settings-meta-row--block"><span class="sb-meta-k">Phonocypher last error</span><span id="sb-settings-max-audio-error" class="sb-meta-v sb-meta-wrap">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Compilação do SW</span><span id="sb-settings-sw-build-id" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Canal de lançamento</span><span id="sb-settings-release-channel" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Compatibilidade das versões</span><span id="sb-settings-version-coherence" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Esquema de diagnóstico do Phonocypher</span><span class="sb-meta-v">v1</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Rastreio de entrada</span><span id="sb-settings-trace-entry" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Rastreio de autenticação</span><span id="sb-settings-trace-auth" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Rastreio de carregamento</span><span id="sb-settings-trace-loader" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Rastreio do app principal</span><span id="sb-settings-trace-main" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Rastreio das constantes</span><span id="sb-settings-trace-constants" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Módulo Quinta</span><span id="sb-settings-quinta-token" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Modo de desenvolvedor</span><span id="sb-settings-dev-mode" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row sb-settings-meta-row--block"><span class="sb-meta-k">Pacotes ativos</span><span id="sb-settings-active-packs" class="sb-meta-v sb-meta-wrap">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Rede</span><span id="sb-settings-online" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Armazenamento (uso / limite)</span><span id="sb-settings-storage" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Tentativa de registro do SW</span><span id="sb-settings-sw-register-attempted" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row sb-settings-meta-row--block"><span class="sb-meta-k">Erro de registro do SW</span><span id="sb-settings-sw-register-error" class="sb-meta-v sb-meta-wrap">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Escopo do SW</span><span id="sb-settings-sw-scope" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Estado do registro do SW</span><span id="sb-settings-sw-state" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Controlador do SW</span><span id="sb-settings-sw-controller" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row sb-settings-meta-row--block"><span class="sb-meta-k">Download do script do SW</span><span id="sb-settings-sw-fetch" class="sb-meta-v sb-meta-wrap">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Áudio do Phonocypher</span><span id="sb-settings-max-audio-status" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Rota do Phonocypher</span><span id="sb-settings-max-audio-route" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row sb-settings-meta-row--block"><span class="sb-meta-k">Captura do Phonocypher</span><span id="sb-settings-max-audio-capture" class="sb-meta-v sb-meta-wrap">—</span></div>
+        <div class="sb-settings-meta-row sb-settings-meta-row--block"><span class="sb-meta-k">Último erro do Phonocypher</span><span id="sb-settings-max-audio-error" class="sb-meta-v sb-meta-wrap">—</span></div>
       </div>
       <div class="modal-footer">
         <button class="back-btn-green" onclick="closeSubModal('diagnostics-modal')">
-          BACK
+          VOLTAR
         </button>
       </div>
     </div>
@@ -1204,28 +1202,28 @@ name-16.webp</pre>
   <!-- SUB-MENU: PEEK HISTORY -->
   <div id="peek-history-modal" class="modal">
     <div class="modal-content peek-history-modal-content">
-      <h2 class="peek-history-modal-title">PEEK HISTORY</h2>
-      <p class="peek-history-modal-hint">(TOP ITEM IS MOST RECENT)</p>
+      <h2 class="peek-history-modal-title">HISTÓRICO DE ESPIADAS</h2>
+      <p class="peek-history-modal-hint">(MAIS RECENTE NO TOPO)</p>
       <div id="peek-history-list" class="peek-history-list">
         <!-- Dynamically populated -->
       </div>
       <div class="peek-history-modal-footer">
         <div class="peek-history-session-grid" aria-live="polite">
           <div class="peek-history-session-chip">
-            <span class="peek-history-session-label">Mode</span>
+            <span class="peek-history-session-label">Modo</span>
             <span id="peek-history-current-mode" class="peek-history-session-value">—</span>
           </div>
           <div class="peek-history-session-chip">
-            <span class="peek-history-session-label">Theme</span>
+            <span class="peek-history-session-label">Tema</span>
             <span id="peek-history-current-theme" class="peek-history-session-value">—</span>
           </div>
           <div id="peek-history-memdeck-top-chip" class="peek-history-session-chip peek-history-session-chip--memdeck" hidden>
-            <span class="peek-history-session-label">Top card</span>
+            <span class="peek-history-session-label">Carta do topo</span>
             <span id="peek-history-memdeck-top-card" class="peek-history-session-value">—</span>
           </div>
         </div>
         <div class="peek-history-slide-reset-wrap">
-          <div class="peek-history-slide-reset-label" aria-hidden="true">SLIDE TO RESET</div>
+          <div class="peek-history-slide-reset-label" aria-hidden="true">DESLIZE PARA REDEFINIR</div>
           <input
             id="peek-history-reset-slider"
             class="peek-history-reset-slider"
@@ -1236,11 +1234,11 @@ name-16.webp</pre>
             value="0"
             oninput="handleSlideToReset(this)"
             onchange="handleSlideToResetRelease(this)"
-            aria-label="Slide to reset everything"
+            aria-label="Deslize para redefinir tudo"
           />
         </div>
         <button type="button" class="modal-btn peek-history-btn-back" onclick="closePeekHistoryModal()">
-          BACK
+          VOLTAR
         </button>
       </div>
     </div>
@@ -1249,12 +1247,12 @@ name-16.webp</pre>
   <div id="reorder-modal" class="modal">
     <div class="modal-content">
       <h2 style="font-size: 14px; color: #aaa; letter-spacing: 2px">
-        THEME ORDER
+        ORDEM DOS TEMAS
       </h2>
       <div id="mode-reorder-list"></div>
       <div class="modal-footer">
         <button class="back-btn-green" onclick="closeReorderModal()">
-          DONE
+          CONCLUIR
         </button>
       </div>
     </div>
@@ -1263,56 +1261,56 @@ name-16.webp</pre>
   <div id="btn-config-modal" class="modal">
     <div class="modal-content">
       <h2 style="font-size: 14px; color: #aaa; letter-spacing: 2px">
-        BUTTON APPEARANCE
+        APARÊNCIA DO BOTÃO
       </h2>
       <div class="settings-help-action-row">
-        <div class="settings-help-inline-text">Button Type</div>
-        <button type="button" class="settings-help-btn" data-help-id="button_appearance_type" aria-label="Explain Button Appearance Type">?</button>
+        <div class="settings-help-inline-text">Tipo de botão</div>
+        <button type="button" class="settings-help-btn" data-help-id="button_appearance_type" aria-label="Ajuda sobre o tipo de botão">?</button>
       </div>
       <div class="radio-group">
         <div class="radio-item">
           <input type="radio" id="btn-type-text" name="btn-type" value="text" onchange="handleBtnTypeChange()" />
-          <label for="btn-type-text" style="display: inline; margin: 0; color: white">"SHUFFLE" (Default)</label>
+          <label for="btn-type-text" style="display: inline; margin: 0; color: white">"EMBARALHAR" (padrão)</label>
         </div>
         <div class="radio-item">
           <input type="radio" id="btn-type-icon" name="btn-type" value="icon" onchange="handleBtnTypeChange()" />
-          <label for="btn-type-icon" style="display: inline; margin: 0; color: white">Icon (Symbol)</label>
+          <label for="btn-type-icon" style="display: inline; margin: 0; color: white">Ícone (símbolo)</label>
         </div>
         <div class="radio-item">
           <input type="radio" id="btn-type-custom" name="btn-type" value="custom" onchange="handleBtnTypeChange()" />
-          <label for="btn-type-custom" style="display: inline; margin: 0; color: white">Custom Text</label>
+          <label for="btn-type-custom" style="display: inline; margin: 0; color: white">Texto personalizado</label>
         </div>
       </div>
       <div class="settings-help-action-row">
-      <input type="text" id="custom-btn-text-input" placeholder="e.g. MIX, DEAL, GO..." maxlength="10" />
-        <button type="button" class="settings-help-btn settings-help-btn--input-offset" data-help-id="button_custom_text" aria-label="Explain Custom Button Text">?</button>
+      <input type="text" id="custom-btn-text-input" placeholder="Ex. MISTURAR, DAR, VAI..." maxlength="10" />
+        <button type="button" class="settings-help-btn settings-help-btn--input-offset" data-help-id="button_custom_text" aria-label="Ajuda sobre o texto do botão">?</button>
       </div>
       <div class="settings-help-row">
-      <label style="margin-top: 20px">VISUAL STYLE</label>
-        <button type="button" class="settings-help-btn settings-help-btn--offset-top" data-help-id="button_visual_style" aria-label="Explain Button Visual Style">?</button>
+      <label style="margin-top: 20px">APARÊNCIA</label>
+        <button type="button" class="settings-help-btn settings-help-btn--offset-top" data-help-id="button_visual_style" aria-label="Ajuda sobre o estilo do botão">?</button>
       </div>
       <div class="style-btn-group">
         <div class="style-btn btn-default" onclick="setBtnStyle('default')">
-          DEFAULT
+          PADRÃO
         </div>
         <div class="style-btn btn-green" onclick="setBtnStyle('green')">
-          GREEN
+          VERDE
         </div>
-        <div class="style-btn btn-red" onclick="setBtnStyle('red')">RED</div>
+        <div class="style-btn btn-red" onclick="setBtnStyle('red')">VERMELHO</div>
         <div class="style-btn btn-purple" onclick="setBtnStyle('purple')">
-          PURPLE
+          ROXO
         </div>
         <div class="style-btn btn-orange" onclick="setBtnStyle('orange')">
-          ORANGE
+          LARANJA
         </div>
         <div class="style-btn btn-grey" onclick="setBtnStyle('grey')">
-          GREY
+          CINZA
         </div>
       </div>
 
       <div class="modal-footer" style="flex-direction: column; gap: 10px">
         <button class="back-btn-green" onclick="saveBtnConfig()">
-          SAVE & CLOSE
+          SALVAR E FECHAR
         </button>
         <button class="secondary-btn" style="
               background: transparent;
@@ -1320,7 +1318,7 @@ name-16.webp</pre>
               margin: 0;
               padding: 10px;
             " onclick="closeBtnConfigModal()">
-          CANCEL
+          CANCELAR
         </button>
       </div>
     </div>
@@ -1329,18 +1327,18 @@ name-16.webp</pre>
   <div id="custom-modal" class="modal">
     <div class="modal-content custom-modal-narrow">
       <h2 id="custom-modal-title" style="font-size: 14px; color: #aaa; letter-spacing: 2px">
-        EDIT USER THEME
+        EDITAR TEMA PERSONALIZADO
       </h2>
-      <label>THEME NAME (FOR MENU)</label>
-      <input type="text" id="user-module-name" placeholder="e.g. Drinks" class="custom-modal-stacked-field" />
-      <label>ENTER ITEMS (ONE PER LINE)</label>
+      <label>NOME DO TEMA NO MENU</label>
+      <input type="text" id="user-module-name" placeholder="Ex. Bebidas" class="custom-modal-stacked-field" />
+      <label>DIGITE UM ITEM POR LINHA</label>
       <textarea id="user-list-input" class="custom-modal-stacked-field" maxlength="5000" placeholder="Item 1&#10;Item 2&#10;Item 3..."></textarea>
       <div style="font-size: 10px; color: #666; margin-top: 5px">
-        First item in list will be the default force.
+        O primeiro item da lista será a forçagem padrão
       </div>
       <div class="modal-footer" style="flex-direction: column; gap: 10px">
         <button class="back-btn-green" onclick="saveCustomList()">
-          SAVE & CLOSE
+          SALVAR E FECHAR
         </button>
         <button class="secondary-btn" style="
               background: transparent;
@@ -1348,7 +1346,7 @@ name-16.webp</pre>
               margin: 0;
               padding: 10px;
             " onclick="closeCustomModal()">
-          CANCEL
+          CANCELAR
         </button>
       </div>
     </div>
@@ -1357,24 +1355,24 @@ name-16.webp</pre>
   <div id="credits-modal" class="modal">
     <div class="modal-content">
       <h2 style="font-size: 14px; color: #aaa; letter-spacing: 2px">
-        CREDITS
+        CRÉDITOS
       </h2>
       <div style="margin: 20px 0; font-size: 14px; color: #ddd; line-height: 1.6">
         <p style="font-weight: bold; margin-bottom: 15px; font-size: 16px">
-          Created by Phill Smith
+          Criado por Phill Smith
         </p>
         <p style="font-size: 12px; color: #999; margin-bottom: 15px">
-          Copyright © Phill Smith Creative Ltd.<br />All Rights Reserved.
+          Copyright © Phill Smith Creative Ltd.<br />Todos os direitos reservados
         </p>
         <p style="font-size: 11px; color: #888; margin-bottom: 15px; line-height: 1.55">
-          <span style="display: block; font-weight: 600; color: #aaa; margin-bottom: 6px; letter-spacing: 0.5px">Third-Party Intellectual Property</span>
-          Switchblade is an independent utility application. Logos, movie posters, sport team marks, photographs, artwork, titles, character names, and other trademarked or copyrighted material shown in the app remain the sole property of their respective owners. Such material is displayed for identification and reference purposes only.
+          <span style="display: block; font-weight: 600; color: #aaa; margin-bottom: 6px; letter-spacing: 0.5px">Propriedade intelectual de terceiros</span>
+          O Switchblade é um aplicativo independente. Logotipos, cartazes de filmes, marcas de equipes esportivas, fotografias, ilustrações, títulos, nomes de personagens e demais materiais protegidos pertencem exclusivamente aos respectivos titulares e são exibidos apenas para identificação e referência
           <br /><br />
-          No sponsorship, affiliation, association, endorsement, or approval by any third-party rights holder is stated or implied. Phill Smith Creative Ltd. claims no ownership of third-party intellectual property and makes no assertion of rights therein beyond those necessary to operate the application. Movie information and poster imagery may be supplied via third-party data services; those services are not endorsed or certified by Switchblade.
+          Não há indicação expressa ou implícita de patrocínio, vínculo, associação, endosso ou aprovação pelos titulares desses direitos. A Phill Smith Creative Ltd. não reivindica a propriedade intelectual de terceiros nem direitos além dos necessários ao funcionamento do aplicativo. Dados e cartazes de filmes podem ser fornecidos por serviços de terceiros, sem endosso ou certificação do Switchblade
         </p>
         <div style="border-top: 1px solid #444; margin: 15px 0"></div>
         <p style="font-size: 12px; color: #aaa; margin-bottom: 10px">
-          Special Thanks to:
+          Agradecimentos especiais a
         </p>
         <p style="font-weight: bold; color: #fff; font-size: 15px">
           Luke Hennessy<br />John Watson
@@ -1382,7 +1380,7 @@ name-16.webp</pre>
       </div>
       <div class="modal-footer">
         <button class="back-btn-green" onclick="closeCreditsModal()">
-          BACK
+          VOLTAR
         </button>
       </div>
     </div>
@@ -1393,11 +1391,11 @@ name-16.webp</pre>
     <div class="modal-content">
       <div class="ins-nav-bar">
         <h2 style="font-size: 14px; color: #aaa; letter-spacing: 2px; margin: 0">
-          INSTRUCTIONS
+          INSTRUÇÕES
         </h2>
       </div>
       <div class="instructions-body">
-        <div id="instructions-content-container">Loading instructions...</div>
+        <div id="instructions-content-container">Carregando instruções...</div>
       </div>
       <script>
         function getInstructionsVersionTag() {
@@ -1437,7 +1435,7 @@ name-16.webp</pre>
             console.error('Error loading instructions:', error);
             const container = document.getElementById('instructions-content-container');
             if (container) {
-              container.innerHTML = '<p style="color: #e74c3c; padding: 20px;">Failed to load instructions. Please check your connection.</p>';
+              container.innerHTML = '<p style="color: #e74c3c; padding: 20px;">Não foi possível carregar as instruções, confira a conexão</p>';
             }
           }
         }
@@ -1446,7 +1444,7 @@ name-16.webp</pre>
       
       <div class="modal-footer">
         <button class="modal-btn" style="margin: 10px 30px 30px; width: 100%; max-width: 400px" onclick="closeSubModal('instructions-modal')">
-          BACK
+          VOLTAR
         </button>
       </div>
     </div>
@@ -1457,23 +1455,23 @@ name-16.webp</pre>
     <div class="modal-content">
       <div class="ins-nav-bar">
         <h2 style="font-size: 14px; color: #aaa; letter-spacing: 2px; margin: 0">
-          MODE INSTRUCTIONS
+          INSTRUÇÕES DO MODO
         </h2>
       </div>
       <div class="instructions-body">
         <div class="ins-container">
           <h3 style="color: #fff; border-bottom: 1px solid #333; padding-bottom: 10px; margin-top: 0;">
-            Mode: <span id="mode-instructions-mode-label">—</span>
+            Modo <span id="mode-instructions-mode-label">—</span>
           </h3>
           <p style="font-size: 12px; color: #888; margin: 0 0 16px">
-            Shown for your <strong>current operational mode</strong> (Modes in settings). Switch mode, then open this again to refresh.
+            Instruções para o <strong>modo atual</strong> selecionado nos ajustes. Se mudar de modo, reabra esta tela
           </p>
           <div id="mode-instructions-dynamic" class="mode-instructions-dynamic"></div>
         </div>
       </div>
       <div class="modal-footer">
         <button class="modal-btn" style="margin: 10px 30px 30px; width: 100%; max-width: 400px" onclick="closeSubModal('mode-instructions-modal')">
-          BACK
+          VOLTAR
         </button>
       </div>
     </div>
@@ -1483,14 +1481,14 @@ name-16.webp</pre>
   <div id="settings-help-modal" class="modal">
     <div class="modal-content custom-modal-narrow">
       <h2 id="settings-help-title" style="font-size: 14px; color: #aaa; letter-spacing: 2px">
-        SETTING HELP
+        AJUDA DO AJUSTE
       </h2>
       <p id="settings-help-body" style="font-size: 13px; color: #ccc; line-height: 1.5; text-align: left; margin: 12px 0 18px">
-        Help text is loading...
+        Carregando ajuda...
       </p>
       <div class="modal-footer">
         <button class="back-btn-green" onclick="closeSettingsHelpModal()">
-          BACK
+          VOLTAR
         </button>
       </div>
     </div>
@@ -1507,13 +1505,13 @@ name-16.webp</pre>
     </defs>
   </svg>
   <div id="fmp-zoom-overlay" class="fmp-zoom-overlay" hidden aria-hidden="true">
-    <button type="button" id="fmp-zoom-close" class="fmp-zoom-close" aria-label="Close">✕</button>
+    <button type="button" id="fmp-zoom-close" class="fmp-zoom-close" aria-label="Fechar">✕</button>
     <img id="fmp-zoom-img" class="fmp-zoom-img" alt="" />
   </div>
   <div id="urban_shaman-overlay" onclick="if(!window.zoomClick) closeUrbanShamanZoom()">
     <div class="zoom-close-btn">✕</div>
     <div class="zoom-content">
-      <img id="urban_shaman-overlay-img" src="" alt="Full size photo" />
+      <img id="urban_shaman-overlay-img" src="" alt="Foto em tamanho original" />
       <div id="urban_shaman-metadata"></div>
     </div>
   </div>
@@ -1525,7 +1523,7 @@ name-16.webp</pre>
     <div class="ls-blackout"></div>
     <div class="ls-content">
       <div class="ls-clock-area">
-        <div id="ls-date" class="ls-date">Thursday, March 16</div>
+        <div id="ls-date" class="ls-date">quinta-feira, 16 de março</div>
         <div id="ls-time" class="ls-time">03:02</div>
       </div>
       <div class="ls-dnd">
@@ -1533,7 +1531,7 @@ name-16.webp</pre>
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
             <path fill="currentColor" d="M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36c-0.98,1.37-2.58,2.26-4.4,2.26 c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z" />
           </svg>
-          <span style="font-size:0.85rem; font-weight:500; opacity:0.9; margin-left:8px;">Do Not Disturb</span>
+          <span style="font-size:0.85rem; font-weight:500; opacity:0.9; margin-left:8px;">Não Perturbe</span>
         </div>
       </div>
       <div class="ls-notifications">
@@ -1544,7 +1542,7 @@ name-16.webp</pre>
               <b>Pinterest</b>
               <span class="ls-notif-time">2m</span>
             </div>
-            <div style="opacity:0.8; font-size:0.9rem;">You have 12 new ideas waiting...</div>
+            <div style="opacity:0.8; font-size:0.9rem;">Você tem 12 novas ideias...</div>
           </div>
         </div>
         <div class="ls-notif-card ls-lightroom">
@@ -1555,7 +1553,7 @@ name-16.webp</pre>
               <span class="ls-notif-time">14m</span>
             </div>
             <div class="ls-lightroom-peek-line">
-              <span class="ls-lightroom-peek-q" aria-hidden="true">"</span><span id="ls-peek-cover-word" class="ls-peek-cover-word ls-peek-cover-word--placeholder" translate="no">Sunset</span><span class="ls-lightroom-peek-q" aria-hidden="true">" has been synced to all…</span>
+              <span class="ls-lightroom-peek-q" aria-hidden="true">"</span><span id="ls-peek-cover-word" class="ls-peek-cover-word ls-peek-cover-word--placeholder" translate="no">Pôr do sol</span><span class="ls-lightroom-peek-q" aria-hidden="true">" foi sincronizado com todos…</span>
             </div>
           </div>
         </div>
@@ -1585,21 +1583,21 @@ name-16.webp</pre>
   <div id="sb-media-toast" class="sb-media-toast" hidden role="status">
     <span id="sb-media-toast-msg" class="sb-media-toast-msg"></span>
     <button type="button" id="sb-media-toast-retry" class="secondary-btn sb-media-toast-retry" hidden>
-      Retry
+      Tentar novamente
     </button>
-    <button type="button" id="sb-media-toast-dismiss" class="sb-media-toast-dismiss" aria-label="Dismiss">
+    <button type="button" id="sb-media-toast-dismiss" class="sb-media-toast-dismiss" aria-label="Dispensar">
       ×
     </button>
   </div>
   <div id="sb-sw-nudge" class="sb-sw-nudge" hidden role="status">
     <span id="sb-sw-nudge-msg" class="sb-sw-nudge-msg"></span>
-    <button type="button" id="sb-sw-nudge-reload" class="secondary-btn sb-sw-nudge-reload">Reload now</button>
-    <button type="button" id="sb-sw-nudge-dismiss" class="sb-sw-nudge-dismiss" aria-label="Dismiss">×</button>
+    <button type="button" id="sb-sw-nudge-reload" class="secondary-btn sb-sw-nudge-reload">Recarregar agora</button>
+    <button type="button" id="sb-sw-nudge-dismiss" class="sb-sw-nudge-dismiss" aria-label="Dispensar">×</button>
   </div>
 
 <script src="js/themes/data/urban-shaman-watson-notes-global.js"></script>
 <script type="module">
-  const __SB_BOOT_V = "4.2.450";
+  const __SB_BOOT_V = "4.2.451";
   try {
     window.__SB_BOOT_V = __SB_BOOT_V;
     // Seed early so SW registration / shell never fall through to literal "dev".
@@ -1749,7 +1747,7 @@ name-16.webp</pre>
       if (err) {
         err.hidden = false;
         err.textContent =
-          "Repair needs internet — it clears and reinstalls offline files. Connect online first, or tap Try again.";
+          "O reparo apaga e reinstala os arquivos offline, conecte-se à internet e tente novamente";
       }
       return;
     }
@@ -1836,14 +1834,14 @@ name-16.webp</pre>
       const failInfo = formatBootFailureDetail(bootErr);
       const diagParts = [];
       if (failInfo.phase && failInfo.phase !== "unknown") {
-        diagParts.push(`phase: ${failInfo.phase}`);
+        diagParts.push(`fase: ${failInfo.phase}`);
       }
       if (failInfo.phaseDetail) diagParts.push(failInfo.phaseDetail);
       diagParts.push(
-        failInfo.swControlled ? "service worker: controlling" : "service worker: not controlling",
+        failInfo.swControlled ? "service worker ativo" : "service worker inativo",
       );
       const diagSuffix = diagParts.length ? ` (${diagParts.join(" · ")})` : "";
-      const detail = failInfo.detail || "boot failed";
+      const detail = failInfo.detail || "falha na inicialização";
       if (overlay) {
         overlay.classList.remove("auth-overlay--booting");
       }
@@ -1851,8 +1849,8 @@ name-16.webp</pre>
       if (err) {
         err.hidden = false;
         err.textContent = offline
-          ? `Switchblade could not start offline. Connect once online, wait for Offline Ready: READY, then try again.${diagSuffix}`
-          : `Switchblade could not start (${detail}). Tap Try again or Repair update.${diagSuffix}`;
+          ? `Conecte-se à internet e aguarde a confirmação de uso offline antes de tentar novamente${diagSuffix}`
+          : `Falha ao iniciar o Switchblade (${detail}). Toque em Tentar novamente ou Reparar atualização${diagSuffix}`;
       }
       if (actions) actions.hidden = false;
       console.error("[Switchblade] cold boot import failed", bootErr);

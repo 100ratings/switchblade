@@ -37,7 +37,7 @@ function safeTitle(t) {
     .replace(/[\r\n\0]/g, " ")
     .trim()
     .slice(0, MAX_TITLE_LEN);
-  return s || "Photo";
+  return s || "Foto";
 }
 
 /**
@@ -106,7 +106,7 @@ export function defaultUserPhotosLibrary() {
     sets: [
       {
         id: "s0",
-        name: "Album 1",
+        name: "Álbum 1",
         updatedAt: now,
         entries: [],
       },
@@ -124,7 +124,7 @@ export function parseUserPhotosLibrary(rec) {
   }
   let sets = rec.sets.slice(0, MAX_ALBUMS).map((s, i) => ({
     id: String(s.id || `s${i}`),
-    name: safeAlbumName(s.name, `Album ${i + 1}`),
+    name: safeAlbumName(s.name, `Álbum ${i + 1}`),
     updatedAt: Number(s.updatedAt) || Date.now(),
     entries: Array.isArray(s.entries)
       ? s.entries.slice(0, MAX_PHOTOS).map((e) => ({
@@ -164,7 +164,7 @@ export function migrateV1PackToLibrary(v1Rec) {
     sets: [
       {
         id: "s0",
-        name: "Album 1",
+        name: "Álbum 1",
         updatedAt: Number(v1Rec?.updatedAt) || now,
         entries: Array.isArray(v1Rec?.entries)
           ? v1Rec.entries.slice(0, MAX_PHOTOS)
@@ -331,7 +331,7 @@ function revokeObjectUrlsOnTheme(slot) {
   });
 }
 
-const PLACEHOLDER_ITEMS = ["(Add photos: Select theme → My photos → Edit)"];
+const PLACEHOLDER_ITEMS = ["(Para adicionar fotos, abra Escolher tema → Minhas fotos → Editar)"];
 
 /**
  * @param {any} up
@@ -413,7 +413,7 @@ export async function buildEntriesFromFiles(files, titles) {
     const file = files[i];
     const enc = await encodeImageFileToJpeg(file);
     if (!enc) continue;
-    const defaultTitle = file.name.replace(/\.[^.]+$/, "") || `Photo ${i + 1}`;
+    const defaultTitle = file.name.replace(/\.[^.]+$/, "") || `Foto ${i + 1}`;
     const rawT = titles[i] != null ? titles[i] : defaultTitle;
     const id = `up_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 8)}`;
     if (usedIds.has(id)) continue;

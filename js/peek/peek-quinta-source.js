@@ -1,3 +1,4 @@
+import { itemPt } from "../pt-br.js";
 /**
  * @file peek-quinta-source.js
    * @sync deploy-marker 2026-06-24-backup-import-boot-fix-v1
@@ -43,37 +44,37 @@ export function peekQuintaEffectiveLength(s) {
 }
 
 const SUIT_WORD = {
-  "\u2665": "hearts",
-  "\u2666": "diamonds",
-  "\u2660": "spades",
-  "\u2663": "clubs",
+  "\u2665": "copas",
+  "\u2666": "ouros",
+  "\u2660": "espadas",
+  "\u2663": "paus",
 };
 
 const SUIT_LETTER = {
-  H: "hearts",
-  D: "diamonds",
-  S: "spades",
-  C: "clubs",
+  H: "copas",
+  D: "ouros",
+  S: "espadas",
+  C: "paus",
 };
 
 const RANK_WORD = {
-  A: "ace",
-  "2": "two",
-  "3": "three",
-  "4": "four",
-  "5": "five",
-  "6": "six",
-  "7": "seven",
-  "8": "eight",
-  "9": "nine",
-  "10": "ten",
-  J: "jack",
-  Q: "queen",
-  K: "king",
+  A: "ás",
+  "2": "dois",
+  "3": "três",
+  "4": "quatro",
+  "5": "cinco",
+  "6": "seis",
+  "7": "sete",
+  "8": "oito",
+  "9": "nove",
+  "10": "dez",
+  J: "valete",
+  Q: "dama",
+  K: "rei",
 };
 
 /**
- * Spelled suit name + rank word, e.g. sevenofhearts, for Quinta length.
+ * Spelled suit name + rank word, e.g. setedecopas, for Quinta length.
  * Accepts display forms from formatCardString (unicode suit or trailing H/D/S/C).
  */
 export function playingCardToPeekQuintaSpellString(raw) {
@@ -96,7 +97,7 @@ export function playingCardToPeekQuintaSpellString(raw) {
   const rankKey = rankPart.toUpperCase();
   const rankWord = RANK_WORD[rankKey];
   if (!rankWord) return null;
-  return `${rankWord}of${suitWord}`;
+  return `${rankWord}de${suitWord}`;
 }
 
 function mod(n, m) {
@@ -210,12 +211,12 @@ export function buildPeekHistoryQuintaDotsHtml(sourceString, escapeAttr) {
   const dotIndex = state.index;
   const metricLabel =
     state.metric === "number"
-      ? "number " + len
-      : "length " + len + " non-space/non-punctuation";
+      ? "número " + len
+      : "tamanho " + len + " sem espaços nem pontuação";
   let aria =
-    "Quinta start " +
+    "Início do Quinta " +
     (dotIndex + 1) +
-    " of 4 (" +
+    " de 4 (" +
     metricLabel +
     ")";
   for (let i = 0; i < 4; i++) {
@@ -270,7 +271,7 @@ export function getPeekQuintaSourceString(entry, context = {}) {
     if (strat === "movie_title") {
       return movieTitleForPeekQuinta(entry);
     }
-    return entry;
+    return String(itemPt(currentMode,entry));
   }
 
   if (typeof entry !== "object") return null;
@@ -278,7 +279,7 @@ export function getPeekQuintaSourceString(entry, context = {}) {
   if (entry.n != null && entry.svg) {
     const strat = strategyForMode("esp");
     if (strat === "none") return null;
-    return String(entry.n);
+    return String(itemPt(entry.mode || (entry.svg ? "esp" : currentMode),entry.n));
   }
 
   if (entry.n != null && entry.mode && reg[entry.mode]) {
@@ -299,11 +300,11 @@ export function getPeekQuintaSourceString(entry, context = {}) {
     if (strat === "movie_title") {
       return movieTitleForPeekQuinta(entry.n);
     }
-    return String(entry.n);
+    return String(itemPt(entry.mode || (entry.svg ? "esp" : currentMode),entry.n));
   }
 
   if (entry.appState != null && entry.n != null) {
-    return String(entry.n);
+    return String(itemPt(entry.mode || (entry.svg ? "esp" : currentMode),entry.n));
   }
 
   if (entry.text != null) {

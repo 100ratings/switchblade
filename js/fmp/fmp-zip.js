@@ -34,7 +34,7 @@ async function inflateRaw(bytes) {
     const buf = await new Response(stream).arrayBuffer();
     return new Uint8Array(buf);
   }
-  throw new Error("This device cannot unpack zip files");
+  throw new Error("Este dispositivo não consegue extrair arquivos ZIP");
 }
 
 function decodeName(bytes, utf8) {
@@ -54,7 +54,7 @@ export async function unzipEntries(buffer) {
   const u8 = new Uint8Array(buffer);
   const view = new DataView(buffer);
   const eocd = findEocd(u8);
-  if (eocd < 0) throw new Error("Not a zip file");
+  if (eocd < 0) throw new Error("Arquivo ZIP inválido");
   const count = u16(view, eocd + 10);
   let offset = u32(view, eocd + 16);
   const out = [];

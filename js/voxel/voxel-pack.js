@@ -34,6 +34,7 @@ export const VOXEL_SPEECH_PACK_PRECACHE_TIMEOUT_MS = 180000;
 
 export const VOXEL_SPEECH_SHARED_URLS = [
 
+    './js/pt-br.js',
     './vendor/vosk-browser/dist/vosk.js',
   './js/voxel/generated-voxel-locales.js',
   './js/voxel/generated-voxel-wordlists.js',
@@ -238,9 +239,9 @@ function modelMissingOnServerMessage(localeId) {
 
   return (
 
-    `The ${cfg.label} speech model is not on the server (missing ${file}). ` +
+    `O modelo de voz em ${cfg.label} não está no servidor (falta ${file}). ` +
 
-    "Upload that file from assets/vosk/ (~45 MB for Deutsch), then try again."
+    "Envie o arquivo da pasta assets/vosk/ e tente novamente"
 
   );
 
@@ -266,9 +267,9 @@ function modelDownloadFailedMessage(localeId, probeReachable) {
 
     return (
 
-      `Could not finish downloading the ${cfg.label} speech model${size}. ` +
+      `Não foi possível terminar de baixar o modelo de voz em ${cfg.label} ${size}. ` +
 
-      "Stay on Wi-Fi, keep this screen open, and tap download again — large models can take a few minutes."
+      "Mantenha o Wi-Fi conectado e esta tela aberta, depois toque novamente para baixar. Pode levar alguns minutos"
 
     );
 
@@ -276,9 +277,9 @@ function modelDownloadFailedMessage(localeId, probeReachable) {
 
   return (
 
-    `Could not download the ${cfg.label} speech model${size}. ` +
+    `Não foi possível baixar o modelo de voz em ${cfg.label} ${size}. ` +
 
-    "Check your connection and try again from Functions → Voxel settings."
+    "Confira a conexão e tente novamente em Funções → Ajustes do Voxel"
 
   );
 
@@ -528,7 +529,7 @@ export async function ensureVoxelSpeechPackReady(online, localeId) {
 
       message:
 
-        "Speech pack not on this device. Connect once with internet to download, then Voxel works offline.",
+        "Este dispositivo ainda não tem o pacote de voz, conecte-se à internet para baixá-lo e usar o Voxel offline",
 
     };
 
@@ -554,7 +555,7 @@ export async function ensureVoxelSpeechPackReady(online, localeId) {
 
         message:
 
-          "Could not download Voxel runtime. Check connection and try again from Functions → Voxel settings.",
+          "Falha ao baixar o sistema do Voxel, verifique a conexão e tente novamente",
 
       };
 
@@ -650,7 +651,7 @@ export async function ensureVoxelSpeechPackReady(online, localeId) {
 
     message:
 
-      "Could not finish downloading the speech pack. Stay on Wi-Fi, keep this screen open, and try again from Functions → Voxel settings.",
+      "Download incompleto, mantenha esta tela aberta com o Wi-Fi conectado e tente novamente",
 
   };
 

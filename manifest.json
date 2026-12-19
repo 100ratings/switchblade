@@ -1,7 +1,8 @@
 {
     "id": "/switchblade/",
-    "version": "4.2.450",
+    "version": "4.2.451",
     "name": "Switchblade",
+    "lang": "pt-BR",
     "short_name": "Switchblade",
     "categories": [
         "utilities",
@@ -9,7 +10,7 @@
     ],
     "shortcuts": [
         {
-            "name": "Open Numbers",
+            "name": "Abrir números",
             "url": "index.html?mode=numbers",
             "icons": [
                 {
@@ -19,7 +20,7 @@
             ]
         },
         {
-            "name": "Open Cards",
+            "name": "Abrir cartas",
             "url": "index.html?mode=cards",
             "icons": [
                 {
@@ -29,7 +30,7 @@
             ]
         }
     ],
-    "start_url": "index.html?v=4.2.450",
+    "start_url": "index.html?v=4.2.451",
     "scope": "./",
     "display": "fullscreen",
     "display_override": [
@@ -39,7 +40,7 @@
     "orientation": "portrait-primary",
     "background_color": "#010101",
     "theme_color": "#010101",
-    "description": "Professional Digital Mentalism Utility",
+    "description": "Ferramenta digital para apresentações de mágica",
     "icons": [
         {
             "src": "icon-192.png",

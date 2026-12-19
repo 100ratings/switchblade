@@ -205,7 +205,7 @@ const MEMDECK = (function () {
         { val: "memdeck_redford", label: "Redford", emoji: "\u{1F3A9}" },
         { val: "memdeck_breakthrough", label: "Breakthrough", emoji: "\u{1F9EE}" },
         { val: "memdeck_8kings", label: "8Kings", emoji: "\u{1F451}" },
-        { val: "memdeck_user", label: "USER", emoji: "\u{1F4DD}" },
+        { val: "memdeck_user", label: "Personalizado", emoji: "\u{1F4DD}" },
       ];
     },
 

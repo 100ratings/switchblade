@@ -152,7 +152,7 @@ export async function ensureThemeRegistryLoaded(versionTag) {
           const theme = mod[entry.exportName];
           if (!theme) {
             throw new Error(
-              `Theme module js/themes/data/${entry.file} missing export ${entry.exportName}`,
+              `Módulo de tema js/themes/data/${entry.file} sem exportação ${entry.exportName}`,
             );
           }
           registry[entry.id] = theme;

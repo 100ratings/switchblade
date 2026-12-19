@@ -6,18 +6,18 @@
  * @sideEffects None.
  */
 const STARSIGN_ENTRIES = [
-  { appState: "\u2648", n: "Aries", dates: "March 21 \u2013 April 19" },
-  { appState: "\u2649", n: "Taurus", dates: "April 20 \u2013 May 20" },
-  { appState: "\u264A", n: "Gemini", dates: "May 21 \u2013 June 20" },
-  { appState: "\u264B", n: "Cancer", dates: "June 21 \u2013 July 22" },
-  { appState: "\u264C", n: "Leo", dates: "July 23 \u2013 August 22" },
-  { appState: "\u264D", n: "Virgo", dates: "August 23 \u2013 September 22" },
-  { appState: "\u264E", n: "Libra", dates: "September 23 \u2013 October 22" },
-  { appState: "\u264F", n: "Scorpio", dates: "October 23 \u2013 November 22" },
-  { appState: "\u2650", n: "Sagittarius", dates: "November 23 \u2013 December 21" },
-  { appState: "\u2651", n: "Capricorn", dates: "December 22 \u2013 January 19" },
-  { appState: "\u2652", n: "Aquarius", dates: "January 20 \u2013 February 19" },
-  { appState: "\u2653", n: "Pisces", dates: "February 20 \u2013 March 20" },
+  { appState: "\u2648", n: "Aries", dates: "21 de março a 19 de abril" },
+  { appState: "\u2649", n: "Taurus", dates: "20 de abril a 20 de maio" },
+  { appState: "\u264A", n: "Gemini", dates: "21 de maio a 20 de junho" },
+  { appState: "\u264B", n: "Cancer", dates: "21 de junho a 22 de julho" },
+  { appState: "\u264C", n: "Leo", dates: "23 de julho a 22 de agosto" },
+  { appState: "\u264D", n: "Virgo", dates: "23 de agosto a 22 de setembro" },
+  { appState: "\u264E", n: "Libra", dates: "23 de setembro a 22 de outubro" },
+  { appState: "\u264F", n: "Scorpio", dates: "23 de outubro a 22 de novembro" },
+  { appState: "\u2650", n: "Sagittarius", dates: "23 de novembro a 21 de dezembro" },
+  { appState: "\u2651", n: "Capricorn", dates: "22 de dezembro a 19 de janeiro" },
+  { appState: "\u2652", n: "Aquarius", dates: "20 de janeiro a 19 de fevereiro" },
+  { appState: "\u2653", n: "Pisces", dates: "20 de fevereiro a 20 de março" },
 ];
 
 /** Name → date range; used by PATEO star-sign tiles when theme items lack `dates`. */

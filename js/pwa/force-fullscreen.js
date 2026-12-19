@@ -61,7 +61,7 @@ function requestFs(el) {
     console.warn(
       "[Switchblade] Fullscreen API unavailable on this browser (likely iOS Safari in PWA mode).",
     );
-    return Promise.reject(new Error("Fullscreen API unavailable"));
+    return Promise.reject(new Error("Tela cheia indisponível"));
   }
   try {
     return Promise.resolve(fn.call(target, { navigationUI: "hide" })).catch(
@@ -154,7 +154,7 @@ document.addEventListener("webkitfullscreenchange", () => {
 function updateButtonLabel() {
   const btn = document.getElementById("settings-fullscreen-btn");
   if (!btn) return;
-  btn.innerText = isFullscreen() ? "EXIT FULLSCREEN" : "ENTER FULLSCREEN";
+  btn.innerText = isFullscreen() ? "SAIR DA TELA CHEIA" : "ATIVAR TELA CHEIA";
 }
 
 if (document.readyState === "loading") {

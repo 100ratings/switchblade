@@ -41,7 +41,7 @@ async function startUnlockedApp() {
   try {
     const loader = await import(`../bootstrap/app-main-loader.js?v=${encodeURIComponent(version)}`);
     if (!loader || typeof loader.ensureAppMainLoaded !== "function") {
-      throw new Error("App loader is unavailable.");
+      throw new Error("Carregador do app indisponível");
     }
     await loader.ensureAppMainLoaded();
     const main = document.getElementById("main-app-content");
@@ -57,7 +57,7 @@ async function startUnlockedApp() {
     if (loading) loading.hidden = true;
     if (error) {
       error.hidden = false;
-      error.textContent = `Switchblade could not start (${err && err.message ? err.message : String(err)}). Check the connection or use Try again.`;
+      error.textContent = `Não foi possível abrir o Switchblade (${err && err.message ? err.message : String(err)}). Confira a conexão ou toque em Tentar novamente`;
     }
     if (actions) actions.hidden = false;
     console.error("[Switchblade] self-hosted app boot failed", err);

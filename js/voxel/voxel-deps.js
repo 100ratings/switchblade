@@ -125,7 +125,7 @@ export async function loadVoxelDeps() {
     };
     if (!getVoxelGrammarApi(bundle)) {
       throw new Error(
-        "Voxel grammar API unavailable — upload js/voxel/voxel-grammar.js, voxel-lexicon.js, voxel-deps.js together.",
+        "Gramática do Voxel indisponível, envie js/voxel/voxel-grammar.js",
       );
     }
     return bundle;

@@ -91,9 +91,9 @@ async function probeSwScriptFetch() {
     const summary =
       "status " +
       response.status +
-      ", redirected " +
+      ", redirecionado " +
       (response.redirected ? "yes" : "no") +
-      ", content-type " +
+      ", tipo de conteúdo " +
       ct +
       ", final " +
       response.url;
@@ -107,7 +107,7 @@ async function probeSwScriptFetch() {
   } catch (e) {
     setSwDiag({
       scriptFetchSummary:
-        "fetch failed: " + (e && e.message ? String(e.message) : String(e)),
+        "falha no download " + (e && e.message ? String(e.message) : String(e)),
     });
   }
 }
@@ -151,7 +151,7 @@ function postSkipWaiting(worker) {
 function resetUpdateButtonAfterDelay() {
   let updateBtn = document.getElementById("update-app-btn");
   if (!updateBtn) return;
-  updateBtn.innerText = "CHECK FOR UPDATE";
+  updateBtn.innerText = "VERIFICAR ATUALIZAÇÕES";
   updateBtn.style.background = "#e67e22";
   updateBtn.onclick = checkForUpdate;
   isCheckingForUpdate = false;
@@ -164,17 +164,17 @@ function finishCheckForUpdate(btn, ok) {
   if (updateCheckTimeout) clearTimeout(updateCheckTimeout);
   if (!btn) return;
   if (ok) {
-    btn.innerText = "UP TO DATE";
+    btn.innerText = "ATUALIZADO";
     btn.style.background = "#27ae60";
   } else {
-    btn.innerText = "CHECK FAILED — RELOAD";
+    btn.innerText = "FALHA NA VERIFICAÇÃO, RECARREGUE";
     btn.style.background = "#e74c3c";
     btn.onclick = () => window.location.reload();
     isCheckingForUpdate = false;
     return;
   }
   updateCheckTimeout = setTimeout(() => {
-    btn.innerText = "CHECK FOR UPDATE";
+    btn.innerText = "VERIFICAR ATUALIZAÇÕES";
     btn.style.background = "#e67e22";
     btn.onclick = checkForUpdate;
     isCheckingForUpdate = false;
@@ -187,12 +187,12 @@ function finishCheckForUpdateWorkerSilent(btn) {
   setUpdateDownloadHintVisible(false);
   if (updateCheckTimeout) clearTimeout(updateCheckTimeout);
   if (!btn) return;
-  btn.innerText = "TAP TO RELOAD";
+  btn.innerText = "TOQUE PARA RECARREGAR";
   btn.style.background = "#f39c12";
   btn.onclick = () => window.location.reload();
   isCheckingForUpdate = false;
   updateCheckTimeout = setTimeout(() => {
-    btn.innerText = "CHECK FOR UPDATE";
+    btn.innerText = "VERIFICAR ATUALIZAÇÕES";
     btn.style.background = "#e67e22";
     btn.onclick = checkForUpdate;
   }, 6000);
@@ -383,14 +383,14 @@ async function repairInstallation(options = {}) {
     const authRepairBtn = document.getElementById("auth-boot-repair-btn");
     const err = document.getElementById("auth-access-error");
     const offlineMsg =
-      "Repair needs internet — it clears and reinstalls offline files. Connect online first, or tap Try again.";
+      "O reparo apaga e reinstala os arquivos offline, conecte-se à internet e tente novamente";
     if (err) {
       err.hidden = false;
       err.textContent = offlineMsg;
     }
     if (authRepairBtn) {
       authRepairBtn.disabled = false;
-      authRepairBtn.textContent = "Repair update";
+      authRepairBtn.textContent = "Reparar atualização";
     }
     return;
   }
@@ -398,7 +398,7 @@ async function repairInstallation(options = {}) {
     options && typeof options.reason === "string" ? options.reason : "manual";
   const btn = document.getElementById("repair-install-btn");
   const authRepairBtn = document.getElementById("auth-boot-repair-btn");
-  const repairingLabel = "REPAIRING…";
+  const repairingLabel = "REPARANDO…";
   try {
     if (btn) {
       btn.disabled = true;
@@ -490,10 +490,10 @@ if ("serviceWorker" in navigator) {
           let updateBtn = document.getElementById("update-app-btn");
           if (updateBtn) {
             if (isCheckingForUpdate) {
-              updateBtn.innerText = "UPDATING...";
+              updateBtn.innerText = "ATUALIZANDO...";
               updateBtn.style.background = "#3498db";
             } else {
-              updateBtn.innerText = "DOWNLOADING...";
+              updateBtn.innerText = "BAIXANDO...";
               updateBtn.style.background = "#3498db";
             }
             setUpdateDownloadHintVisible(true);
@@ -504,8 +504,8 @@ if ("serviceWorker" in navigator) {
           installWatchdogId = setTimeout(() => {
             installWatchdogId = null;
             let b = document.getElementById("update-app-btn");
-            if (b && b.innerText === "DOWNLOADING...") {
-              b.innerText = "STUCK? RELOAD APP";
+            if (b && b.innerText === "BAIXANDO...") {
+              b.innerText = "TRAVOU? RECARREGUE O APP";
               b.style.background = "#e74c3c";
               b.onclick = () => window.location.reload();
             }
@@ -522,7 +522,7 @@ if ("serviceWorker" in navigator) {
             if (newWorker.state === "installed") {
               if (navigator.serviceWorker.controller) {
                 if (updateBtn) {
-                  updateBtn.innerText = "TAP TO RESTART";
+                  updateBtn.innerText = "TOQUE PARA REINICIAR";
                   updateBtn.style.background = "#27ae60";
                   updateBtn.onclick = () => {
                     postSkipWaiting(newWorker);
@@ -530,7 +530,7 @@ if ("serviceWorker" in navigator) {
                 }
               } else {
                 if (updateBtn) {
-                  updateBtn.innerText = "UPDATE READY";
+                  updateBtn.innerText = "ATUALIZAÇÃO PRONTA";
                   updateBtn.style.background = "#27ae60";
                   updateBtn.onclick = () => {
                     window.location.reload();
@@ -542,11 +542,11 @@ if ("serviceWorker" in navigator) {
               let btn = document.getElementById("update-app-btn");
               if (btn) {
                 if (isCheckingForUpdate) {
-                  btn.innerText = "UP TO DATE";
+                  btn.innerText = "ATUALIZADO";
                   btn.style.background = "#27ae60";
                   setTimeout(resetUpdateButtonAfterDelay, 2000);
                 } else {
-                  btn.innerText = "CHECK FOR UPDATE";
+                  btn.innerText = "VERIFICAR ATUALIZAÇÕES";
                   btn.style.background = "#e67e22";
                   btn.onclick = checkForUpdate;
                 }
@@ -603,7 +603,7 @@ if ("serviceWorker" in navigator) {
           /* ignore storage failures and fall through to manual nudge */
         }
         showSwReloadNudge(
-          "A new version is active. Reload when you are ready, or continue and reload later.",
+          "A nova versão já está ativa, recarregue agora ou quando terminar",
         );
       }
     });
@@ -619,7 +619,7 @@ if ("serviceWorker" in navigator) {
 } else {
   setSwDiag({
     attempted: false,
-    registerError: "Service workers not supported in this browser.",
+    registerError: "Este navegador não aceita service workers",
     hasController: false,
     registrationState: "unsupported",
   });
@@ -704,7 +704,7 @@ async function checkForUpdate(autoApply=false) {
   isCheckingForUpdate=true;
   const btn=document.getElementById("update-app-btn");
   const status=(label,color)=>{if(btn){btn.textContent=label;btn.style.background=color;}};
-  status("CHECKING…","#3498db");
+  status("VERIFICANDO…","#3498db");
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),5000);
   try {
@@ -712,15 +712,15 @@ async function checkForUpdate(autoApply=false) {
     if(!response.ok) throw Error("HTTP "+response.status);
     const data=await response.json();
     const current=getRuntimeAppVersion();
-    if(!/^\d+\.\d+\.\d+$/.test(data.version)||!/^\d+\.\d+\.\d+$/.test(current)) throw Error("Invalid version");
+    if(!/^\d+\.\d+\.\d+$/.test(data.version)||!/^\d+\.\d+\.\d+$/.test(current)) throw Error("Versão inválida");
     remoteRelease=compareRelease(data.version,current)>0?data.version:null;
     if(remoteRelease){
-      status("UPDATE AVAILABLE (v"+remoteRelease+")","#27ae60");
+      status("ATUALIZAÇÃO DISPONÍVEL (v"+remoteRelease+")","#27ae60");
       if(autoApply===true && new URL(location.href).searchParams.get("v")!==remoteRelease) applyRelease();
-    }else status("UP TO DATE (v"+current+")","#27ae60");
+    }else status("ATUALIZADO (v"+current+")","#27ae60");
   }catch{
     remoteRelease=null;
-    status("CHECK FAILED — TAP TO RETRY","#e74c3c");
+    status("FALHA, TOQUE PARA TENTAR DE NOVO","#e74c3c");
   }finally{clearTimeout(timer);isCheckingForUpdate=false;}
 }
 window.checkForUpdate=checkForUpdate;

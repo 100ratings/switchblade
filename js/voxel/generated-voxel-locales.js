@@ -7,7 +7,7 @@
 export const VOXEL_SPEECH_LOCALES = {
   "en-gb": {
     "id": "en-gb",
-    "label": "English (UK)",
+    "label": "Inglês (Reino Unido)",
     "nativeLabel": "English (UK)",
     "voskName": "vosk-model-small-en-gb-0.15",
     "modelUrl": "./assets/vosk/vosk-model-small-en-gb-0.15.tar.gz",
@@ -20,7 +20,7 @@ export const VOXEL_SPEECH_LOCALES = {
   },
   "en-us": {
     "id": "en-us",
-    "label": "English (US)",
+    "label": "Inglês (EUA)",
     "nativeLabel": "English (US)",
     "voskName": "vosk-model-small-en-us-0.15",
     "modelUrl": "./assets/vosk/vosk-model-small-en-us-0.15.tar.gz",
@@ -33,7 +33,7 @@ export const VOXEL_SPEECH_LOCALES = {
   },
   "de": {
     "id": "de",
-    "label": "German",
+    "label": "Alemão",
     "nativeLabel": "Deutsch",
     "voskName": "vosk-model-small-de-0.15",
     "modelUrl": "./assets/vosk/vosk-model-small-de-0.15.tar.gz",
@@ -46,7 +46,7 @@ export const VOXEL_SPEECH_LOCALES = {
   },
   "fr": {
     "id": "fr",
-    "label": "French",
+    "label": "Francês",
     "nativeLabel": "Français",
     "voskName": "vosk-model-small-fr-0.22",
     "modelUrl": "./assets/vosk/vosk-model-small-fr-0.22.tar.gz",
@@ -59,7 +59,7 @@ export const VOXEL_SPEECH_LOCALES = {
   },
   "es": {
     "id": "es",
-    "label": "Spanish",
+    "label": "Espanhol",
     "nativeLabel": "Español",
     "voskName": "vosk-model-small-es-0.42",
     "modelUrl": "./assets/vosk/vosk-model-small-es-0.42.tar.gz",
@@ -72,7 +72,7 @@ export const VOXEL_SPEECH_LOCALES = {
   },
   "it": {
     "id": "it",
-    "label": "Italian",
+    "label": "Italiano",
     "nativeLabel": "Italiano",
     "voskName": "vosk-model-small-it-0.22",
     "modelUrl": "./assets/vosk/vosk-model-small-it-0.22.tar.gz",
@@ -85,7 +85,7 @@ export const VOXEL_SPEECH_LOCALES = {
   },
   "pt": {
     "id": "pt",
-    "label": "Portuguese",
+    "label": "Português (Brasil)",
     "nativeLabel": "Português",
     "voskName": "vosk-model-small-pt-0.3",
     "modelUrl": "./assets/vosk/vosk-model-small-pt-0.3.tar.gz",
@@ -98,7 +98,7 @@ export const VOXEL_SPEECH_LOCALES = {
   },
   "nl": {
     "id": "nl",
-    "label": "Dutch",
+    "label": "Holandês",
     "nativeLabel": "Nederlands",
     "voskName": "vosk-model-small-nl-0.22",
     "modelUrl": "./assets/vosk/vosk-model-small-nl-0.22.tar.gz",
@@ -111,7 +111,7 @@ export const VOXEL_SPEECH_LOCALES = {
   },
   "cs": {
     "id": "cs",
-    "label": "Czech",
+    "label": "Tcheco",
     "nativeLabel": "Čeština",
     "voskName": "vosk-model-small-cs-0.4-rhasspy",
     "modelUrl": "./assets/vosk/vosk-model-small-cs-0.4-rhasspy.tar.gz",
@@ -124,7 +124,7 @@ export const VOXEL_SPEECH_LOCALES = {
   },
   "sv": {
     "id": "sv",
-    "label": "Swedish",
+    "label": "Sueco",
     "nativeLabel": "Svenska",
     "voskName": "vosk-model-small-sv-rhasspy-0.15",
     "modelUrl": "./assets/vosk/vosk-model-small-sv-rhasspy-0.15.tar.gz",
@@ -137,7 +137,7 @@ export const VOXEL_SPEECH_LOCALES = {
   },
   "ar": {
     "id": "ar",
-    "label": "Arabic",
+    "label": "Árabe",
     "nativeLabel": "العربية",
     "voskName": "vosk-model-small-ar-0.3",
     "modelUrl": "./assets/vosk/vosk-model-small-ar-0.3.tar.gz",
@@ -150,7 +150,7 @@ export const VOXEL_SPEECH_LOCALES = {
   },
   "cn": {
     "id": "cn",
-    "label": "Chinese",
+    "label": "Chinês",
     "nativeLabel": "中文",
     "voskName": "vosk-model-small-cn-0.22",
     "modelUrl": "./assets/vosk/vosk-model-small-cn-0.22.tar.gz",
@@ -163,7 +163,7 @@ export const VOXEL_SPEECH_LOCALES = {
   },
   "ja": {
     "id": "ja",
-    "label": "Japanese",
+    "label": "Japonês",
     "nativeLabel": "日本語",
     "voskName": "vosk-model-small-ja-0.22",
     "modelUrl": "./assets/vosk/vosk-model-small-ja-0.22.tar.gz",
@@ -209,7 +209,7 @@ export const VOXEL_SPEECH_TO_WORDLIST_LOCALE = {
 
 export const VOXEL_SPEECH_LOCALE_IDS = ["en-gb","en-us","de","fr","es","it","pt","nl","cs","sv","ar","cn","ja","hi"];
 
-export const DEFAULT_VOXEL_SPEECH_LOCALE = "en-gb";
+export const DEFAULT_VOXEL_SPEECH_LOCALE = "pt";
 
 /** Legacy storage alias. */
 export const VOXEL_SPEECH_LOCALE_ALIASES = { en: "en-gb" };

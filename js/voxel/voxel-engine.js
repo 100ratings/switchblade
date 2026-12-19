@@ -44,9 +44,9 @@ export function loadVoskApi() {
     s.dataset.sbVosk = "1";
     s.onload = () => {
       if (window.Vosk) resolve(window.Vosk);
-      else reject(new Error("Vosk global missing after script load"));
+      else reject(new Error("Vosk não encontrado após o carregamento"));
     };
-    s.onerror = () => reject(new Error("Failed to load Vosk script"));
+    s.onerror = () => reject(new Error("Falha ao carregar o Vosk"));
     document.head.appendChild(s);
   });
   return _voskApiPromise;
@@ -106,7 +106,7 @@ export async function getVoxelModel(localeId) {
 export async function waitForVoxelModelReady(model, timeoutMs = 120000) {
   if (model?.ready) return model;
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error("Vosk model load timeout")), timeoutMs);
+    const timer = setTimeout(() => reject(new Error("Tempo esgotado ao carregar o modelo")), timeoutMs);
     model.on("load", (message) => {
       if (message?.result) {
         clearTimeout(timer);
@@ -125,7 +125,7 @@ export async function createVoxelRecognizer(sampleRate = 16000, grammarJson = nu
   const model = await getVoxelModel(localeId);
   await waitForVoxelModelReady(model);
   if (!model.ready) {
-    throw new Error("Vosk model not ready");
+    throw new Error("Modelo do Vosk indisponível");
   }
   const Rec = model.KaldiRecognizer;
   let grammar =
@@ -134,7 +134,7 @@ export async function createVoxelRecognizer(sampleRate = 16000, grammarJson = nu
     grammar = ensureVoskGrammarHasUnk(grammar);
     const parsed = JSON.parse(grammar);
     if (!Array.isArray(parsed) || parsed.length < 2) {
-      throw new Error("Vosk grammar must be a JSON array with [unk] and at least one phrase");
+      throw new Error("A gramática deve ser uma lista JSON com [unk] e pelo menos uma frase");
     }
   }
   const recognizer = grammar ? new Rec(sampleRate, grammar) : new Rec(sampleRate);

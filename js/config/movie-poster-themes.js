@@ -40,15 +40,15 @@ export const MOVIE_SELECTOR_ORDER = [
 /** @type {Record<string, string>} */
 export const MOVIE_THEME_SELECTOR_LABELS = {
   movies: "TOP 100",
-  movies_action: "ACTION",
-  movies_comedy: "COMEDY",
+  movies_action: "AÇÃO",
+  movies_comedy: "COMÉDIA",
   movies_drama: "DRAMA",
-  movies_horror: "HORROR",
-  movies_scifi: "SCI-FI",
-  movies_fantasy: "FANTASY",
-  movies_thriller: "THRILLER",
+  movies_horror: "TERROR",
+  movies_scifi: "FICÇÃO CIENTÍFICA",
+  movies_fantasy: "FANTASIA",
+  movies_thriller: "SUSPENSE",
   movies_romance: "ROMANCE",
-  movies_family: "FAMILY",
+  movies_family: "FAMÍLIA",
 };
 
 /** Genre pack wall backgrounds (Top 100 keeps brick `wall bg.webp` via CSS default). */

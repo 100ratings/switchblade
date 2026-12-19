@@ -120,9 +120,9 @@ export function fmpSetErrorMessage(parsed) {
   const n = parsed.stems.length;
   if (n >= FMP_SET_STEM_COUNT) return "";
   if (n === 0) {
-    return "No complete FMP photos found. Use name-source.webp and name-01.webp through name-16.webp.";
+    return "Nenhuma foto FMP completa, use nome-source.webp e os arquivos de nome-01.webp a nome-16.webp";
   }
-  return `Found ${n} complete photo${n === 1 ? "" : "s"}, need ${FMP_SET_STEM_COUNT}.`;
+  return `Encontramos ${n} foto completa${n === 1 ? "" : "s"}, são necessárias ${FMP_SET_STEM_COUNT}.`;
 }
 
 export async function installFmpParsedSet(parsed, name) {
@@ -138,7 +138,7 @@ export async function installFmpParsedSet(parsed, name) {
       files[fileKey(stem, kind)] = parsed.files[fileKey(stem, kind)];
     }
   }
-  await store.saveFmpCustomSet({ name: name || "Custom set", stems, files });
+  await store.saveFmpCustomSet({ name: name || "Conjunto personalizado", stems, files });
 }
 
 export async function fmpCustomSetStatus() {
@@ -147,13 +147,13 @@ export async function fmpCustomSetStatus() {
   const stored = !!(rec && Array.isArray(rec.stems) && rec.stems.length === 16);
   const enabled = stored && rec.useCustom !== false;
   if (!stored) {
-    return { stored: false, enabled: false, label: "Built-in set" };
+    return { stored: false, enabled: false, label: "Conjunto padrão" };
   }
   return {
     stored: true,
     enabled,
-    label: enabled ? `Custom set (${rec.stems.length} photos)` : "Built-in set",
-    name: rec.name || "Custom set",
+    label: enabled ? `Conjunto personalizado (${rec.stems.length} fotos)` : "Conjunto padrão",
+    name: rec.name || "Conjunto personalizado",
   };
 }
 
@@ -171,12 +171,12 @@ async function refreshFmpSetStatus() {
   const removeBtn = document.getElementById("fmp-set-remove");
   try {
     const st = await fmpCustomSetStatus();
-    if (statusEl) statusEl.textContent = "Currently using: " + st.label;
+    if (statusEl) statusEl.textContent = "Em uso: " + st.label;
     if (wrap) wrap.hidden = !st.stored;
     if (sel) sel.value = st.enabled ? "custom" : "builtin";
     if (removeBtn) removeBtn.disabled = !st.stored;
   } catch {
-    if (statusEl) statusEl.textContent = "Currently using: Built-in set";
+    if (statusEl) statusEl.textContent = "Conjunto padrão em uso";
     if (wrap) wrap.hidden = true;
     if (removeBtn) removeBtn.disabled = true;
   }
@@ -187,16 +187,16 @@ async function onFmpSetFiles(fileList) {
   const errEl = document.getElementById("fmp-set-error");
   if (errEl) errEl.textContent = "";
   if (!fileList || !fileList.length) return;
-  if (statusEl) statusEl.textContent = "Loading set\u2026";
+  if (statusEl) statusEl.textContent = "Carregando conjunto…";
   try {
     const parsed = await parseFmpFileList(fileList);
-    await installFmpParsedSet(parsed, "Custom set");
+    await installFmpParsedSet(parsed, "Conjunto personalizado");
     await refreshFmpSetStatus();
     if (typeof window.reloadFmpCustomCatalog === "function") {
       await window.reloadFmpCustomCatalog();
     }
   } catch (err) {
-    if (errEl) errEl.textContent = err && err.message ? String(err.message) : "Could not load set";
+    if (errEl) errEl.textContent = err && err.message ? String(err.message) : "Falha ao carregar conjunto";
     await refreshFmpSetStatus();
   }
 }

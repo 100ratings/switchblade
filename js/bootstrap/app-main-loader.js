@@ -54,7 +54,7 @@ async function probeAppMainUrl(appMainUrl) {
   });
   if (!res.ok) {
     throw new Error(
-      `app-main.js returned HTTP ${res.status}. Upload js/app-main.js for v${resolveBootstrapVersion()} to the server.`,
+      `app-main.js retornou HTTP ${res.status}. Envie js/app-main.js da versão ${resolveBootstrapVersion()} no servidor`,
     );
   }
   const ct = String(res.headers.get("content-type") || "").toLowerCase();
@@ -212,8 +212,8 @@ function withTimeout(promise, ms, label) {
         reject(
           new Error(
             label
-              ? `${label} timed out after ${ms}ms`
-              : `Operation timed out after ${ms}ms`,
+              ? `${label} excedeu o limite de ${ms}ms`
+              : `A operação excedeu o limite de ${ms}ms`,
           ),
         );
       }, ms);
@@ -281,9 +281,9 @@ function formatImportFailure(importErr) {
     /error loading dynamically imported module/i.test(msg)
   ) {
     return new Error(
-      "App files on the server don't match this version (v" +
+      "Os arquivos do servidor não correspondem à versão (v" +
         resolveBootstrapVersion() +
-        "). Tap Repair update to reset caches, or ask support to re-upload the full js/ folder.",
+        "). Toque em Reparar atualização para limpar o cache ou peça ao suporte para reenviar os arquivos",
     );
   }
   return importErr instanceof Error ? importErr : new Error(msg);
@@ -313,11 +313,11 @@ async function findBrokenAppMainDependency() {
       }
       const ct = String(res.headers.get("content-type") || "").toLowerCase();
       if (ct.includes("text/html")) {
-        return `${relativeToProjectPath(probeUrl)} (server returned an HTML page, not JavaScript)`;
+        return `${relativeToProjectPath(probeUrl)} (o servidor enviou HTML em vez de JavaScript)`;
       }
       return "";
     } catch {
-      return `${relativeToProjectPath(probeUrl)} (could not be reached or timed out)`;
+      return `${relativeToProjectPath(probeUrl)} (sem resposta ou tempo esgotado)`;
     }
   });
   const results = await Promise.all(checks);
@@ -365,14 +365,14 @@ export async function ensureAppMainLoaded() {
       document.head.appendChild(preload);
       const themeMod = await import(themeRegUrl);
       if (typeof themeMod.ensureThemeRegistryLoaded !== "function") {
-        logBootPhase("theme-registry-fail", "missing ensureThemeRegistryLoaded");
+        logBootPhase("theme-registry-fail", "função ensureThemeRegistryLoaded ausente");
         throw new Error("theme-registry.js missing ensureThemeRegistryLoaded()");
       }
       try {
         await withTimeout(
           themeMod.ensureThemeRegistryLoaded(resolveBootstrapVersion()),
           THEME_REGISTRY_TIMEOUT_MS,
-          "Theme registry load",
+          "Carregamento dos temas",
         );
       } catch (themeErr) {
         logBootPhase(
@@ -383,7 +383,7 @@ export async function ensureAppMainLoaded() {
           const broken = await findBrokenAppMainDependency();
           if (broken) {
             throw new Error(
-              `A required app file is missing on the server: ${broken}. Re-upload the full js/ folder (this file did not get uploaded), then reload.`,
+              `Arquivo obrigatório ausente no servidor: ${broken}. Envie a pasta js/ completa e recarregue o app`,
             );
           }
         }
@@ -404,7 +404,7 @@ export async function ensureAppMainLoaded() {
           const broken = await findBrokenAppMainDependency();
           if (broken) {
             throw new Error(
-              `A required app file is missing on the server: ${broken}. Re-upload the full js/ folder (this file did not get uploaded), then reload.`,
+              `Arquivo obrigatório ausente no servidor: ${broken}. Envie a pasta js/ completa e recarregue o app`,
             );
           }
         }
