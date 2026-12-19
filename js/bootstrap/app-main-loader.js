@@ -354,18 +354,7 @@ export async function ensureAppMainLoaded() {
         /* ignore */
       }
 
-      logBootPhase("probe-start");
-      if (!shouldSkipDependencyProbes()) {
-        const brokenEarly = await findBrokenAppMainDependency();
-        if (brokenEarly) {
-          logBootPhase("probe-fail", brokenEarly);
-          throw new Error(
-            `A required app file is missing on the server: ${brokenEarly}. Re-upload the full js/ folder (this file did not get uploaded), then reload.`,
-          );
-        }
-      }
-      logBootPhase("probe-ok");
-
+      // Native module imports validate delivery; probe only when diagnosing failures.
       const themeRegUrl = new URL(`../themes/theme-registry.js?v=${v}`, import.meta.url)
         .href;
       logBootPhase("theme-registry-start");
@@ -398,12 +387,6 @@ export async function ensureAppMainLoaded() {
       logBootPhase("theme-registry-ok");
 
       const appMainUrl = new URL(`../app-main.js?v=${v}`, import.meta.url).href;
-      if (!shouldSkipNetworkProbes()) {
-        logBootPhase("app-main-probe-start");
-        await probeAppMainUrl(appMainUrl);
-        logBootPhase("app-main-probe-ok");
-      }
-
       logBootPhase("app-main-import-start");
       try {
         await import(appMainUrl);
