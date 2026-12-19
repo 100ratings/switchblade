@@ -1,6 +1,6 @@
 // @sync deploy-marker 2026-06-08-everything0626-key-v1
-const VERSION = '4.2.447';
-const BUILD_ID = '4.2.447+everything0926-v1';
+const VERSION = '4.2.448';
+const BUILD_ID = '4.2.448+everything0926-v1';
 /** Network fetches in SW must not hang on airplane mode / captive Wi‑Fi. */
 const SW_FETCH_TIMEOUT_MS = 4000;
 /** Large offline pack assets (Vosk speech models, etc.) — must exceed slow mobile download time. */
@@ -1738,6 +1738,10 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
+    if (url.pathname.endsWith('/version.json')) {
+        event.respondWith(fetch(req, { cache: 'no-store' }));
+        return;
+    }
     const offlineClient = shouldRelaxSiblingCacheFallback();
 
     if (url.pathname.includes('/js/') || url.pathname.endsWith('/MEMDECK.js')) {
