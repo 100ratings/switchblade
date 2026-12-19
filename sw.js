@@ -1,6 +1,6 @@
 // @sync deploy-marker 2026-06-08-everything0626-key-v1
-const VERSION = '4.2.448';
-const BUILD_ID = '4.2.448+everything0926-v1';
+const VERSION = '4.2.449';
+const BUILD_ID = '4.2.449+everything0926-v1';
 /** Network fetches in SW must not hang on airplane mode / captive Wi‑Fi. */
 const SW_FETCH_TIMEOUT_MS = 4000;
 /** Large offline pack assets (Vosk speech models, etc.) — must exceed slow mobile download time. */
