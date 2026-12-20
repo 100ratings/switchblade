@@ -29,12 +29,12 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
 
-  <link rel="stylesheet" href="styles.css?v=4.2.454" />
-  <link rel="modulepreload" href="js/app-main.js?v=4.2.454" />
-  <link rel="modulepreload" href="js/bootstrap/app-shell-loader.js?v=4.2.454" />
-  <link rel="modulepreload" href="js/bootstrap/app-entry.js?v=4.2.454" />
-  <link rel="modulepreload" href="js/bootstrap/app-main-loader.js?v=4.2.454" />
-  <link rel="modulepreload" href="js/themes/theme-registry.js?v=4.2.454" />
+  <link rel="stylesheet" href="styles.css?v=4.2.455" />
+  <link rel="modulepreload" href="js/app-main.js?v=4.2.455" />
+  <link rel="modulepreload" href="js/bootstrap/app-shell-loader.js?v=4.2.455" />
+  <link rel="modulepreload" href="js/bootstrap/app-entry.js?v=4.2.455" />
+  <link rel="modulepreload" href="js/bootstrap/app-main-loader.js?v=4.2.455" />
+  <link rel="modulepreload" href="js/themes/theme-registry.js?v=4.2.455" />
   <style>#auth-overlay.auth-overlay--booting { display: none !important; }</style>
 </head>
 
@@ -207,7 +207,7 @@
             letter-spacing: 3px;
             margin-bottom: 20px;
           ">
-        SWITCHBLADE (V4.2.454)<br /><span style="font-size: 10px; color: #666">POR PHILL SMITH</span>
+        SWITCHBLADE (V4.2.455)<br /><span style="font-size: 10px; color: #666">POR PHILL SMITH</span>
       </h2>
 
       <div class="settings-help-action-row" style="margin-bottom: 5px">
@@ -440,8 +440,8 @@
       <!-- Synced from app state / guest tiles; logic uses modal grid for UI -->
       <select id="op-mode-select" style="display: none" aria-hidden="true">
         <option value="full">Modo completo</option>
-        <option value="peek_only">Só espiada</option>
-        <option value="force_only">Só forçagem</option>
+        <option value="peek_only">Só Peek</option>
+        <option value="force_only">Só Force</option>
         <option value="force_random">Forçagem aleatória</option>
         <option value="quinta">Modo Quinta</option>
         <option value="multi_shuffle_force">Embaralhamento múltiplo</option>
@@ -450,7 +450,7 @@
         <option value="ultramem">ULTRAMEM</option>
         <option value="wavelength">WAVELENGTH</option>
         <option value="tilt">TILT</option>
-        <option value="booktest">Teste do livro</option>
+        <option value="booktest">Booktest</option>
         <option value="jngl">JNGL</option>
         <option value="psychic">Psíquico</option>
         <option value="mnemonica">Mnemonica</option>
@@ -829,7 +829,7 @@
   <!-- USER memdeck: custom stack (text list) -->
   <div id="booktest-editor-modal" class="modal">
     <div class="modal-content booktest-editor-content">
-      <h2 class="booktest-editor-title">EDITAR TESTE DO LIVRO</h2>
+      <h2 class="booktest-editor-title">EDITAR BOOKTEST</h2>
       <p class="booktest-editor-hint">Cadastre até seis livros, com uma página e sua palavra por linha, sem repetir páginas no mesmo livro</p>
       <div id="booktest-editor-tabs" class="booktest-editor-tabs" role="tablist"></div>
       <label class="booktest-editor-label" for="booktest-editor-book-name">Nome do livro</label>
@@ -1519,7 +1519,7 @@ nome-16.webp</pre>
 
 <script src="js/themes/data/urban-shaman-watson-notes-global.js"></script>
 <script type="module">
-  const __SB_BOOT_V = "4.2.454";
+  const __SB_BOOT_V = "4.2.455";
   try {
     window.__SB_BOOT_V = __SB_BOOT_V;
     // Seed early so SW registration / shell never fall through to literal "dev".

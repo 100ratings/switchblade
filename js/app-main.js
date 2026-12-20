@@ -591,10 +591,10 @@ function getUrbanShamanWatsonNote(itemLabel) {
         },
         OPERATIONAL_MODES: [
           { val: "full", label: "Modo completo", emoji: "\u267E" },
-          { val: "peek_only", label: "Só espiada", emoji: "\u{1F50E}" },
+          { val: "peek_only", label: "Só Peek", emoji: "\u{1F50E}" },
           {
             val: "force_only",
-            label: "Só forçagem",
+            label: "Só Force",
             emoji: "\u26A0\uFE0F",
           },
           { val: "quinta", label: "Modo Quinta", emoji: "5\uFE0F\u20E3" },
@@ -615,7 +615,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
           },
           { val: "ultramem", label: "ULTRAMEM", emoji: "\u{1F48E}" },
           { val: "wavelength", label: "WAVELENGTH", emoji: "\u{1F30A}" },
-          { val: "booktest", label: "Teste do livro", emoji: "\u{1F4D6}" },
+          { val: "booktest", label: "Booktest", emoji: "\u{1F4D6}" },
           { val: "jngl", label: "JNGL", emoji: "\u{1F33F}" },
           { val: "tilt", label: "TILT", emoji: "\u{1F4F1}" },
           { val: "voxel", label: "Voxel", emoji: "\u{1F3A4}" },
@@ -1461,7 +1461,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         appState._selectedTheme = appState.currentMode;
         let header = document.createElement("div");
         header.className = "module-category-header";
-        header.textContent = "TESTE DO LIVRO";
+        header.textContent = "BOOKTEST";
         t.appendChild(header);
         ["booktest_pages", "booktest_words"].forEach((o) => {
           let s = document.createElement("div");
@@ -4513,8 +4513,8 @@ function getUrbanShamanWatsonNote(itemLabel) {
       }
       if (themeId === "jngl") return "JNGL";
       if (themeId === "tactical_terrain") return "Terreno";
-      if (themeId === "booktest_pages") return "Teste do livro (páginas)";
-      if (themeId === "booktest_words") return "Teste do livro (palavras)";
+      if (themeId === "booktest_pages") return "Booktest (páginas)";
+      if (themeId === "booktest_words") return "Booktest (palavras)";
       return themePt(themeId);
     }
     function getPeekHistoryOperationalModeLabel() {
@@ -14258,9 +14258,9 @@ function getUrbanShamanWatsonNote(itemLabel) {
             ? (i.text =
                 (appState.USER_NAMES[n] || n) + " \u270F\uFE0F")
             : n === "booktest_pages"
-              ? (i.text = "Teste do livro (páginas)")
+              ? (i.text = "Booktest (páginas)")
             : n === "booktest_words"
-              ? (i.text = "Teste do livro (palavras)")
+              ? (i.text = "Booktest (palavras)")
               : n === "jngl"
                 ? (i.text = "JNGL")
               : n === "wedding_lux"
@@ -15377,9 +15377,9 @@ function getUrbanShamanWatsonNote(itemLabel) {
                   : n === "tactical_terrain"
                     ? "Terreno"
                 : n === "booktest_pages"
-                  ? "Teste do livro (páginas)"
+                  ? "Booktest (páginas)"
                 : n === "booktest_words"
-                  ? "Teste do livro (palavras)"
+                  ? "Booktest (palavras)"
                 : themePt(n);
             if (n === appState.currentMode) opt.selected = true;
             select.appendChild(opt);

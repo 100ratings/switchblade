@@ -23,7 +23,7 @@ const MODE_INSTRUCTIONS_HTML = {
 </div>`,
   peek_only: `
 <div class="mode-instructions-prose">
-  <p><strong>Só espiada</strong><br /><a href="https://youtu.be/p4y4d9Qt8hc" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; background: linear-gradient(135deg, #e74c3c, #c0392b); color: #fff; text-decoration: none; font-weight: 700; letter-spacing: 0.4px; padding: 10px 14px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.35);">▶ ASSISTIR AO VÍDEO</a></p>
+  <p><strong>Só Peek</strong><br /><a href="https://youtu.be/p4y4d9Qt8hc" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; background: linear-gradient(135deg, #e74c3c, #c0392b); color: #fff; text-decoration: none; font-weight: 700; letter-spacing: 0.4px; padding: 10px 14px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.35);">▶ ASSISTIR AO VÍDEO</a></p>
   <p>Escolha este modo em Ajustes → Escolher modo para permitir apenas escolhas livres, mesmo depois de vários embaralhamentos</p>
   <p>Em Funções → Sistema de espiada, escolha como identificar a seleção</p>
   <p>Radial destaca o item com cantos mais arredondados. Única, a opção padrão, repete o item nas duas últimas fileiras. Alternada muda o item de um canto inferior para o outro a cada embaralhamento. À prova de erros mantém o item no canto inferior esquerdo</p>
@@ -32,7 +32,7 @@ const MODE_INSTRUCTIONS_HTML = {
 </div>`,
   force_only: `
 <div class="mode-instructions-prose">
-  <p><strong>Só forçagem</strong><br /><a href="https://youtu.be/p4y4d9Qt8hc" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; background: linear-gradient(135deg, #e74c3c, #c0392b); color: #fff; text-decoration: none; font-weight: 700; letter-spacing: 0.4px; padding: 10px 14px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.35);">▶ ASSISTIR AO VÍDEO</a></p>
+  <p><strong>Só Force</strong><br /><a href="https://youtu.be/p4y4d9Qt8hc" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; background: linear-gradient(135deg, #e74c3c, #c0392b); color: #fff; text-decoration: none; font-weight: 700; letter-spacing: 0.4px; padding: 10px 14px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.35);">▶ ASSISTIR AO VÍDEO</a></p>
   <p>O primeiro bloco tocado após cada embaralhamento assume o valor preparado. O item repetido nas duas fileiras superiores indica a forçagem atual</p>
   <p>Em Escolher tema, use Definir forçagem ou sequência para selecionar um item ou organizar vários em ordem cíclica</p>
   <p>Segure o celular um pouco abaixo da linha dos olhos. Peça ao participante que olhe para você e toque na tela usando a visão periférica. Assim ele não acompanha a troca do bloco</p>
@@ -131,10 +131,10 @@ const MODE_INSTRUCTIONS_HTML = {
 </div>`,
   booktest: `
 <div class="mode-instructions-prose">
-  <p><strong>Teste do livro</strong><br /><a href="https://youtu.be/wbgnSSQAt5A" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; background: linear-gradient(135deg, #e74c3c, #c0392b); color: #fff; text-decoration: none; font-weight: 700; letter-spacing: 0.4px; padding: 10px 14px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.35);">▶ ASSISTIR AO VÍDEO</a></p>
+  <p><strong>Booktest</strong><br /><a href="https://youtu.be/wbgnSSQAt5A" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; background: linear-gradient(135deg, #e74c3c, #c0392b); color: #fff; text-decoration: none; font-weight: 700; letter-spacing: 0.4px; padding: 10px 14px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.35);">▶ ASSISTIR AO VÍDEO</a></p>
   <p>Associe cada página de um livro à primeira palavra impressa nela. A pessoa pode escolher uma palavra na grade e depois chegar à página correspondente, ou começar pela página e chegar à palavra</p>
   <p><strong>Preparação</strong></p>
-  <p>Em Escolher modo, toque em Editar no bloco Teste do livro. Cadastre até seis livros, cada um com uma linha por página. O app mostra apenas as páginas cadastradas. Você pode pular títulos de capítulos, ilustrações e páginas que comecem com palavras pouco interessantes. Experimente cadastrar de 50 a 60 páginas distribuídas pelo livro</p>
+  <p>Em Escolher modo, toque em Editar no bloco Booktest. Cadastre até seis livros, cada um com uma linha por página. O app mostra apenas as páginas cadastradas. Você pode pular títulos de capítulos, ilustrações e páginas que comecem com palavras pouco interessantes. Experimente cadastrar de 50 a 60 páginas distribuídas pelo livro</p>
   <p>Para importar um arquivo de texto, separe a página e a palavra por vírgula, uma entrada por linha. Exemplo</p>
   <p>14, banana<br>17, alegoria<br>18, neblina</p>
   <p>Só a primeira palavra após a vírgula é usada. Exporte um backup quando terminar</p>
@@ -150,7 +150,7 @@ const MODE_INSTRUCTIONS_HTML = {
   <p>Peça que ele embaralhe e confirme que a palavra sumiu. Receba o celular e embaralhe mais uma vez. A palavra aparecerá em zigue-zague, começando no segundo bloco da primeira fileira</p>
   <p>Leia a segunda coluna na primeira fileira, a terceira na segunda, a segunda na terceira e assim por diante. Para a palavra CASA, procure C, A, S, A nessas posições</p>
   <p>Com várias pessoas, use a grade para a palavra mais recente e o histórico para as anteriores</p>
-  <p>Somente o modo JNGL registra várias letras juntas. Nos demais modos, JNGL funciona como um tema de letras individuais. No modo completo ou Só forçagem, prepare uma sequência de letras para formar uma palavra com escolhas de várias pessoas</p>
+  <p>Somente o modo JNGL registra várias letras juntas. Nos demais modos, JNGL funciona como um tema de letras individuais. No modo completo ou Só Force, prepare uma sequência de letras para formar uma palavra com escolhas de várias pessoas</p>
 </div>`,
   user_photos: `
 <div class="mode-instructions-prose">
