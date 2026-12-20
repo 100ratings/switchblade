@@ -29,12 +29,12 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
 
-  <link rel="stylesheet" href="styles.css?v=4.2.453" />
-  <link rel="modulepreload" href="js/app-main.js?v=4.2.453" />
-  <link rel="modulepreload" href="js/bootstrap/app-shell-loader.js?v=4.2.453" />
-  <link rel="modulepreload" href="js/bootstrap/app-entry.js?v=4.2.453" />
-  <link rel="modulepreload" href="js/bootstrap/app-main-loader.js?v=4.2.453" />
-  <link rel="modulepreload" href="js/themes/theme-registry.js?v=4.2.453" />
+  <link rel="stylesheet" href="styles.css?v=4.2.454" />
+  <link rel="modulepreload" href="js/app-main.js?v=4.2.454" />
+  <link rel="modulepreload" href="js/bootstrap/app-shell-loader.js?v=4.2.454" />
+  <link rel="modulepreload" href="js/bootstrap/app-entry.js?v=4.2.454" />
+  <link rel="modulepreload" href="js/bootstrap/app-main-loader.js?v=4.2.454" />
+  <link rel="modulepreload" href="js/themes/theme-registry.js?v=4.2.454" />
   <style>#auth-overlay.auth-overlay--booting { display: none !important; }</style>
 </head>
 
@@ -207,7 +207,7 @@
             letter-spacing: 3px;
             margin-bottom: 20px;
           ">
-        SWITCHBLADE (V4.2.453)<br /><span style="font-size: 10px; color: #666">POR PHILL SMITH</span>
+        SWITCHBLADE (V4.2.454)<br /><span style="font-size: 10px; color: #666">POR PHILL SMITH</span>
       </h2>
 
       <div class="settings-help-action-row" style="margin-bottom: 5px">
@@ -420,87 +420,9 @@
           <button type="button" class="settings-help-btn" data-help-id="utilities_factory_reset" aria-label="Ajuda para restaurar os padrões">?</button>
         </div>
 
-        <div class="settings-help-action-row" style="margin-bottom: 20px">
-          <button type="button" id="dev-mode-open-btn" class="secondary-btn" onclick="openSubModal('dev-mode-modal')" style="
-                background: #3d3d4a;
-                color: #bbb;
-                border: 1px solid #555;
-                margin-top: 0;
-                font-size: 12px;
-                letter-spacing: 1px;
-              ">
-            MODO DE DESENVOLVEDOR…
-          </button>
-          <button type="button" class="settings-help-btn" data-help-id="utilities_developer_mode" aria-label="Ajuda sobre o modo de desenvolvedor">?</button>
-        </div>
       </div>
       <div class="modal-footer">
         <button class="back-btn-green" onclick="closeSubModal('utilities-info-modal')">
-          VOLTAR
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- SUB-MENU: DEVELOPER MODE -->
-  <div id="dev-mode-modal" class="modal">
-    <div class="modal-content">
-      <h2 style="font-size: 14px; color: #aaa; letter-spacing: 2px">
-        MODO DE DESENVOLVEDOR
-      </h2>
-      <p style="font-size: 12px; color: #888; margin: 0 0 12px; line-height: 1.45">
-        O código de desenvolvedor libera temas e recursos em teste, depois você pode ativar e desativar esse modo sem digitar o código novamente
-      </p>
-
-      <div id="dev-mode-unlock-panel">
-        <label for="dev-mode-code-input" style="font-size: 11px; color: #888; letter-spacing: 1px">CÓDIGO DE DESENVOLVEDOR</label>
-        <input type="password" id="dev-mode-code-input" autocomplete="off" spellcheck="false"
-          placeholder="Digite o código de desenvolvedor"
-          style="width: 100%; box-sizing: border-box; padding: 10px; border-radius: 8px; border: 1px solid #444; background: #111; color: #eee; margin: 6px 0 10px" />
-        <button type="button" class="secondary-btn" style="margin-top: 0" onclick="applyDeveloperUnlockCode()">
-          LIBERAR ACESSO DE DESENVOLVEDOR
-        </button>
-      </div>
-
-      <div id="dev-mode-controls-panel" hidden>
-        <p id="dev-mode-status-line" style="font-size: 13px; color: #ccc; margin: 12px 0 8px; line-height: 1.45"></p>
-        <button type="button" id="dev-mode-toggle-btn" class="secondary-btn" onclick="toggleDeveloperModeActive()" style="
-              margin-top: 0;
-              margin-bottom: 12px;
-              background: #8e44ad;
-              color: #fff;
-              border: none;
-              width: 100%;
-            ">
-          ATIVAR MODO DE DESENVOLVEDOR
-        </button>
-        <p style="font-size: 11px; color: #777; margin: 0 0 6px; letter-spacing: 1px">EM TESTE (DESENVOLVEDORES)</p>
-        <ul id="dev-mode-gated-list" style="font-size: 12px; color: #aaa; margin: 0 0 14px 18px; line-height: 1.5; padding: 0"></ul>
-        <button type="button" class="secondary-btn" onclick="openSubModal('voxel-settings-modal')" style="
-              margin-top: 0;
-              margin-bottom: 12px;
-              background: #16a085;
-              color: #fff;
-              border: none;
-              width: 100%;
-              font-size: 11px;
-            ">
-          AJUSTES DO VOXEL…
-        </button>
-        <button type="button" class="secondary-btn" style="
-              margin-top: 0;
-              background: #444;
-              color: #ccc;
-              border: 1px solid #555;
-              font-size: 11px;
-            " onclick="revokeDeveloperAccess()">
-          REVOGAR ACESSO NESTE DISPOSITIVO
-        </button>
-      </div>
-
-      <p id="dev-mode-msg" hidden style="margin-top: 10px; font-size: 13px"></p>
-      <div class="modal-footer">
-        <button class="back-btn-green" onclick="closeSubModal('dev-mode-modal')">
           VOLTAR
         </button>
       </div>
@@ -1176,7 +1098,7 @@ nome-16.webp</pre>
         <div class="sb-settings-meta-row"><span class="sb-meta-k">Rastreio do app principal</span><span id="sb-settings-trace-main" class="sb-meta-v">—</span></div>
         <div class="sb-settings-meta-row"><span class="sb-meta-k">Rastreio das constantes</span><span id="sb-settings-trace-constants" class="sb-meta-v">—</span></div>
         <div class="sb-settings-meta-row"><span class="sb-meta-k">Módulo Quinta</span><span id="sb-settings-quinta-token" class="sb-meta-v">—</span></div>
-        <div class="sb-settings-meta-row"><span class="sb-meta-k">Modo de desenvolvedor</span><span id="sb-settings-dev-mode" class="sb-meta-v">—</span></div>
+        <div class="sb-settings-meta-row"><span class="sb-meta-k">Acesso aos recursos</span><span class="sb-meta-v">Completo</span></div>
         <div class="sb-settings-meta-row sb-settings-meta-row--block"><span class="sb-meta-k">Pacotes ativos</span><span id="sb-settings-active-packs" class="sb-meta-v sb-meta-wrap">—</span></div>
         <div class="sb-settings-meta-row"><span class="sb-meta-k">Rede</span><span id="sb-settings-online" class="sb-meta-v">—</span></div>
         <div class="sb-settings-meta-row"><span class="sb-meta-k">Armazenamento (uso / limite)</span><span id="sb-settings-storage" class="sb-meta-v">—</span></div>
@@ -1597,7 +1519,7 @@ nome-16.webp</pre>
 
 <script src="js/themes/data/urban-shaman-watson-notes-global.js"></script>
 <script type="module">
-  const __SB_BOOT_V = "4.2.453";
+  const __SB_BOOT_V = "4.2.454";
   try {
     window.__SB_BOOT_V = __SB_BOOT_V;
     // Seed early so SW registration / shell never fall through to literal "dev".

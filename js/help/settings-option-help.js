@@ -35,10 +35,6 @@ const topics = {
     "title": "Restaurar padrões",
     "body": "Apaga suas listas personalizadas e configurações. Exporte um backup antes de continuar"
   },
-  "utilities_developer_mode": {
-    "title": "Modo de desenvolvedor",
-    "body": "Um código libera recursos em teste neste aparelho. Depois de autorizado, você pode ocultar esses recursos sem revogar o acesso"
-  },
   "peek_system": {
     "title": "Sistema de espiada",
     "body": "Escolha o sinal que indica o último item tocado. Para manter a grade sem pistas, selecione Só histórico de espiadas e deslize para baixo para consultar"
