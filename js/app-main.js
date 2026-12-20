@@ -3623,7 +3623,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
       const o = appState.MODULE_STATES[m];
       if (!o) return;
       o.lastPeek = item || null;
-      if (item) initPeekShuffleCountdownOnSelection();
+      if (item) { forgetInstantGrid(); initPeekShuffleCountdownOnSelection(); }
       else appState.peekShufflesRemaining = null;
     }
     const {
@@ -6909,7 +6909,79 @@ function getUrbanShamanWatsonNote(itemLabel) {
      * Re-generates the playing field. Also executes the complex DAWS Guest Mode
      * alternating shuffle logic, forces items properly into the grid array, and renders the DOM.
      */
+
+    // Resume a normal text grid, not the private state of a trick.
+    const INSTANT_GRID_KEY = "fp_instant_grid_v1";
+    const INSTANT_GRID_MODES = ["emojis", "numbers", "cities", "names", "celebs"];
+    const INSTANT_GRID_SETTINGS = ["fp_current_theme", "fp_current_module", "fp_operational_mode", "fp_peek_system",
+      "fp_grid_modifier", "fp_text_size", "fp_icon_size", "fp_btn_config", "fp_shake_shuffle",
+      "fp_daws_guest_mode", "fp_watson_guest_mode", "fp_mike_guest_mode", "fp_mnemojic_guest_mode", "fp_max_mode"];
+    function instantGridFingerprint() {
+      return JSON.stringify(INSTANT_GRID_SETTINGS.map(k => localStorage.getItem(k)));
+    }
+    function instantGridEligible() {
+      const mode = appState.currentMode;
+      const data = appState.DATA[mode];
+      return INSTANT_GRID_MODES.includes(mode) && data &&
+        !data.src && !data.sources && !data.perCellBlobs &&
+        ["full", "peek_only"].includes(appState.operationalMode) &&
+        !appState.isForceMode && !appState.forceHasBeenUsed &&
+        !appState.MODULE_STATES[mode]?.lastPeek &&
+        !appState.isDawsGuestMode && !appState.isWatsonGuestMode && !appState.isMikeGuestMode &&
+        !appState.isMnemojicGuestMode && !appState.isMaxMode &&
+        !appState.isQuintaMode && !appState.isMemdeckMode &&
+        !appState.isPateoManualMode && !appState.isPateoAutoMode &&
+        !appState.userListFullStackMode && !appState.oneTimeForceValue;
+    }
+    function forgetInstantGrid() {
+      try { localStorage.removeItem(INSTANT_GRID_KEY); } catch (_) {}
+    }
+    function saveInstantGrid() {
+      try {
+        if (!instantGridEligible()) { forgetInstantGrid(); return; }
+        const grid = document.getElementById("grid-container");
+        const button = document.getElementById("randomise-btn");
+        const cols = appState._tiltGridCols, rows = appState._tiltGridRows;
+        const boxes = Array.from(grid?.children || []);
+        if (!button || appState.btnConfig.type === "icon" ||
+            !Number.isInteger(cols) || !Number.isInteger(rows) ||
+            cols < 1 || rows < 1 || cols > 20 || rows > 20 || boxes.length !== cols * rows ||
+            boxes.some(b => b.className !== "box " + appState.currentMode)) {
+          forgetInstantGrid(); return;
+        }
+        const values = boxes.map(b => b.dataset.value);
+        const labels = boxes.map(b => b.querySelector(".box-front")?.textContent);
+        if (!values.every(v => typeof v === "string" && v.length > 0 && v.length <= 150) ||
+            !labels.every(v => typeof v === "string" && v.length > 0 && v.length <= 150)) {
+          forgetInstantGrid(); return;
+        }
+        localStorage.setItem(INSTANT_GRID_KEY, JSON.stringify({
+          v: 1, release: "4.2.460", mode: appState.currentMode,
+          fingerprint: instantGridFingerprint(), peek: appState.peekSystem, cols, rows, values, labels,
+          shake: shouldUseShakeShuffleGridExpansion(), button: button.textContent || "",
+          buttonStyle: appState.btnConfig.style || "default"
+        }));
+      } catch (_) { /* storage is optional */ }
+    }
+    function takeInstantGrid(cols, rows) {
+      const cached = window.__SB_INSTANT_GRID;
+      if (window.__sbBootRenderDone !== false || !cached) return null;
+      window.__SB_INSTANT_GRID = null;
+      try {
+        if (!instantGridEligible() || cached.mode !== appState.currentMode ||
+            cached.peek !== appState.peekSystem || cached.cols !== cols || cached.rows !== rows ||
+            cached.fingerprint !== instantGridFingerprint()) return null;
+        const data = appState.DATA[cached.mode];
+        if (cached.mode === "numbers") {
+          if (!cached.values.every(v => /^\d+$/.test(v) && +v >= 1 && +v <= 98)) return null;
+          return cached.values.map(v => createGridItemObject(+v));
+        }
+        if (!Array.isArray(data.items) || !cached.values.every(v => data.items.includes(v))) return null;
+        return cached.values.map(v => createGridItemObject(v));
+      } catch (_) { return null; }
+    }
     function renderGrid() {
+      forgetInstantGrid();
       clearUserListFullStackIfInactive();
       if (appState.currentMode !== "jngl" || appState.operationalMode !== "jngl") {
         appState.jnglRevealCountdown = null;
@@ -8465,6 +8537,8 @@ function getUrbanShamanWatsonNote(itemLabel) {
       ) {
         applyFoolproofPeekPlacement(h, a, u, s, n, appState.isForceMode);
       }
+      const resumedGrid = takeInstantGrid(a, u);
+      if (resumedGrid) h = resumedGrid;
       let tacticalStaggerHere =
         (appState.currentMode === "tactical" || appState.currentMode === "tactical_terrain") &&
         tacticalPrevCells &&
@@ -8601,6 +8675,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         scheduleFitFootballNationNames(t);
       }
       xSyncCameraUI();
+      saveInstantGrid();
       } catch (renderErr) {
         console.warn("[Switchblade] renderGrid", appState.currentMode, renderErr);
         recoverSwitchbladePresentation("render-grid-error");
@@ -15068,12 +15143,10 @@ function getUrbanShamanWatsonNote(itemLabel) {
       _cameraLiveUserArmed = !1;
       xStopGridCameraStream();
       const photosBoot = loadUserPhotosPackIntoAppState(appState);
+      const cameraBoot = loadCameraPackIntoAppState(appState);
       let photosBootTimedOut = false;
-      try {
-        const photosBootResult = await bootAwaitWithTimeout(photosBoot, 6000);
-        if (photosBootResult === undefined) photosBootTimedOut = true;
-        await bootAwaitWithTimeout(loadCameraPackIntoAppState(appState), 6000);
-        reconcilePhotoCameraForcesAfterIdbLoad();
+      const initialTheme = appState.currentMode;
+      function renderInitialScreen() {
         recoverSwitchbladePresentation("boot");
         xSyncCameraViewModeFromData();
         rebuildHiddenModeSelect();
@@ -15088,6 +15161,19 @@ function getUrbanShamanWatsonNote(itemLabel) {
           recoverSwitchbladePresentation("boot-fail");
           renderGrid();
         }
+      }
+      try {
+        // Plain themes do not depend on photo databases: paint before waiting for them.
+        const earlyPaint = instantGridEligible();
+        if (earlyPaint) renderInitialScreen();
+        const results = await Promise.all([
+          bootAwaitWithTimeout(photosBoot.then(() => true), 6000),
+          bootAwaitWithTimeout(cameraBoot, 6000),
+        ]);
+        if (results[0] === undefined) photosBootTimedOut = true;
+        reconcilePhotoCameraForcesAfterIdbLoad();
+        if (!earlyPaint || appState.currentMode !== initialTheme) renderInitialScreen();
+        else xSyncCameraViewModeFromData();
         if (appState.operationalMode === "tilt") {
           scheduleVerifyTiltSwipePresentation();
           try {
@@ -15118,6 +15204,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
         }
       } finally {
         window.__sbBootRenderDone = true;
+        if (typeof window.__SB_INSTANT_FINISH === "function") window.__SB_INSTANT_FINISH();
         void photosBoot
           .then(() => {
             if (!photosBootTimedOut) return;
@@ -15170,12 +15257,14 @@ function getUrbanShamanWatsonNote(itemLabel) {
         return;
       }
       if (document.hidden) {
+        saveInstantGrid();
         xStopGridCameraStream();
         return;
       }
       if (xGridCameraShouldRunLive()) xStartCameraForGrid();
     });
     window.addEventListener("pagehide", () => {
+      if (window.__sbBootRenderDone) saveInstantGrid();
       xStopGridCameraStream();
     });
 

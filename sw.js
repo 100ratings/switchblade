@@ -1,6 +1,6 @@
 // @sync deploy-marker 2026-06-08-everything0626-key-v1
-const VERSION = '4.2.459';
-const BUILD_ID = '4.2.459+everything0926-v1';
+const VERSION = '4.2.460';
+const BUILD_ID = '4.2.460+everything0926-v1';
 /** Network fetches in SW must not hang on airplane mode / captive Wi‑Fi. */
 const SW_FETCH_TIMEOUT_MS = 4000;
 /** Large offline pack assets (Vosk speech models, etc.) — must exceed slow mobile download time. */
@@ -1555,6 +1555,15 @@ function exactCacheMatch(req) {
 
 /** Network-first for /js/ when online; exact current-cache fallback only. */
 function deliverCachedJs(req) {
+    // Only immutable, explicitly version-pinned modules may use the warm cache.
+    // New-release and unversioned requests retain the previous network policy.
+    const u = new URL(req.url);
+    if (u.search === '?v=' + encodeURIComponent(VERSION) && !shouldRelaxSiblingCacheFallback()) {
+        return exactCacheMatch(req).then(hit => hit || fetchAndCacheJs(req));
+    }
+    return fetchAndCacheJs(req);
+}
+function fetchAndCacheJs(req) {
     if (shouldRelaxSiblingCacheFallback()) {
         return offlineCacheFallback(req).then((cached) => cached || offlineJsMissingResponse());
     }
@@ -1773,23 +1782,21 @@ self.addEventListener('fetch', (event) => {
             );
             return;
         }
-        event.respondWith(
+        const networkShell = () =>
             fetchWithTimeout(req, SW_FETCH_TIMEOUT_MS, { cache: 'no-store' })
-                .then((response) => {
+                .then(async (response) => {
                     if (response && response.status === 200) {
-                        const clone = response.clone();
-                        const scope = self.registration && self.registration.scope
-                            ? self.registration.scope
-                            : self.location.origin + '/';
-                        const indexUrl = new URL('./index.html', scope).toString();
-                        caches.open(CACHE_NAME).then((cache) => {
-                            cache.put(indexUrl, clone);
-                            try {
-                                cache.put(req.url, response.clone());
-                            } catch {
-                                /* ignore */
-                            }
-                        });
+                        try {
+                            const scope = self.registration && self.registration.scope
+                                ? self.registration.scope
+                                : self.location.origin + '/';
+                            const indexUrl = new URL('./index.html', scope).toString();
+                            const cache = await caches.open(CACHE_NAME);
+                            await Promise.all([
+                                cache.put(indexUrl, response.clone()),
+                                cache.put(req.url, response.clone()),
+                            ]);
+                        } catch (_) { /* caching must not block a successful network response */ }
                     }
                     return response;
                 })
@@ -1797,8 +1804,30 @@ self.addEventListener('fetch', (event) => {
                     serveShell().then(
                         (cached) => cached || offlineShellFallbackResponse(),
                     ),
-                ),
-        );
+                );
+        // Only use the shell belonging to this worker's own release. Explicit
+        // newer version URLs still fetch from network, and version.json is never cached.
+        const scope = new URL(self.registration.scope);
+        const requested = url.searchParams.get('v');
+        const isAppShell = url.origin === scope.origin &&
+            (url.pathname === scope.pathname || url.pathname === new URL('index.html', scope).pathname);
+        const isOlderStartUrl = !url.searchParams.has('t') &&
+            /^\d+\.\d+\.\d+$/.test(requested || '') &&
+            requested.split('.').map(Number).some((n, i, parts) =>
+                parts.slice(0, i).every((p, j) => p === Number(VERSION.split('.')[j])) &&
+                n < Number(VERSION.split('.')[i]));
+        if (isAppShell && (!requested || requested === VERSION || isOlderStartUrl)) {
+            event.respondWith((async () => {
+                try {
+                    const cache = await caches.open(CACHE_NAME);
+                    const hit = await cache.match(new URL('index.html', scope).href, { ignoreVary: true });
+                    if (hit && (await hit.clone().text()).includes('const __SB_BOOT_V = "' + VERSION + '"')) return hit;
+                } catch (_) { /* normal network path */ }
+                return networkShell();
+            })());
+        } else {
+            event.respondWith(networkShell());
+        }
         return;
     }
 

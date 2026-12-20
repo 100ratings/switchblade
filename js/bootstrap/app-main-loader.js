@@ -416,6 +416,8 @@ export async function ensureAppMainLoaded() {
       logBootPhase("bindings-start");
       const { bindSwitchbladeUINamespace } = await import(bindingsUrl);
       bindSwitchbladeUINamespace();
+      window.__SB_INSTANT_UI_READY = true;
+      if (typeof window.__SB_INSTANT_FINISH === "function") window.__SB_INSTANT_FINISH();
       logBootPhase("bindings-ok");
 
       _loaded = true;

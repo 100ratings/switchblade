@@ -29,12 +29,12 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
 
-  <link rel="stylesheet" href="styles.css?v=4.2.459" />
-  <link rel="modulepreload" href="js/app-main.js?v=4.2.459" />
-  <link rel="modulepreload" href="js/bootstrap/app-shell-loader.js?v=4.2.459" />
-  <link rel="modulepreload" href="js/bootstrap/app-entry.js?v=4.2.459" />
-  <link rel="modulepreload" href="js/bootstrap/app-main-loader.js?v=4.2.459" />
-  <link rel="modulepreload" href="js/themes/theme-registry.js?v=4.2.459" />
+  <link rel="stylesheet" href="styles.css?v=4.2.460" />
+  <link rel="modulepreload" href="js/app-main.js?v=4.2.460" />
+  <link rel="modulepreload" href="js/bootstrap/app-shell-loader.js?v=4.2.460" />
+  <link rel="modulepreload" href="js/bootstrap/app-entry.js?v=4.2.460" />
+  <link rel="modulepreload" href="js/bootstrap/app-main-loader.js?v=4.2.460" />
+  <link rel="modulepreload" href="js/themes/theme-registry.js?v=4.2.460" />
   <style>#auth-overlay.auth-overlay--booting { display: none !important; }</style>
 </head>
 
@@ -193,6 +193,70 @@
       </button>
     </div>
     <button id="randomise-btn" class="inset-style" ontouchstart="">EMBARALHAR</button>
+    <script>
+      // Instant Launch: only a clean, validated text grid; never restore a secret selection.
+      (function () {
+        try {
+          const key = "fp_instant_grid_v1";
+          const read = k => localStorage.getItem(k);
+          const s = JSON.parse(read(key) || "null");
+          const modes = ["emojis", "numbers", "cities", "names", "celebs"];
+          const keys = ["fp_current_theme", "fp_current_module", "fp_operational_mode", "fp_peek_system",
+            "fp_grid_modifier", "fp_text_size", "fp_icon_size", "fp_btn_config", "fp_shake_shuffle",
+            "fp_daws_guest_mode", "fp_watson_guest_mode", "fp_mike_guest_mode", "fp_mnemojic_guest_mode", "fp_max_mode"];
+          const fingerprint = JSON.stringify(keys.map(read));
+          const mode = read("fp_current_theme") || read("fp_current_module");
+          if (!s || s.v !== 1 || s.release !== "4.2.460" || !modes.includes(s.mode) ||
+              s.mode !== mode || s.fingerprint !== fingerprint ||
+              sessionStorage.getItem("sb_repair_boot") === "1" ||
+              !["full", "peek_only"].includes(read("fp_operational_mode") || "full") ||
+              !Number.isInteger(s.cols) || !Number.isInteger(s.rows) ||
+              s.cols < 1 || s.cols > 20 || s.rows < 1 || s.rows > 20 ||
+              !Array.isArray(s.values) || !Array.isArray(s.labels) ||
+              s.values.length !== s.cols * s.rows || s.labels.length !== s.values.length ||
+              !s.values.every(x => typeof x === "string" && x.length > 0 && x.length <= 150) ||
+              !s.labels.every(x => typeof x === "string" && x.length > 0 && x.length <= 150) ||
+              typeof s.button !== "string" || s.button.length > 150) return;
+          const grid = document.getElementById("grid-container");
+          const button = document.getElementById("randomise-btn");
+          const main = document.getElementById("main-app-content");
+          if (!grid || !button || !main) return;
+          const frag = document.createDocumentFragment();
+          for (const label of s.labels) {
+            const box = document.createElement("div");
+            box.className = "box " + s.mode;
+            const inner = document.createElement("div");
+            inner.className = "box-inner";
+            const front = document.createElement("div");
+            front.className = "box-front";
+            front.textContent = label;
+            const back = document.createElement("div");
+            back.className = "box-back";
+            back.textContent = "✕";
+            inner.append(front, back);
+            box.appendChild(inner);
+            frag.appendChild(box);
+          }
+          grid.style.gridTemplateColumns = "repeat(" + s.cols + ", 1fr)";
+          grid.style.gridTemplateRows = "repeat(" + s.rows + ", 1fr)";
+          const icon = read("fp_icon_size");
+          const size = read("fp_text_size");
+          if (icon && /^\d+(\.\d+)?$/.test(icon)) document.documentElement.style.setProperty("--icon-scale", icon);
+          if (size && /^\d+(\.\d+)?vh$/.test(size)) document.documentElement.style.setProperty("--text-module-size", size);
+          if (s.shake === true) document.body.classList.add("shake-shuffle-grid-fill");
+          if (s.peek === "radial") document.body.classList.add("radial-active");
+          button.textContent = s.button;
+          if (["green","red","purple","orange","grey"].includes(s.buttonStyle)) button.classList.add("style-" + s.buttonStyle);
+          button.style.display = s.shake === true ? "none" : "block";
+          main.inert = true;
+          grid.appendChild(frag);
+          window.__SB_INSTANT_GRID = s;
+          window.__SB_INSTANT_FINISH = function () {
+            if (window.__sbBootRenderDone && window.__SB_INSTANT_UI_READY) main.inert = false;
+          };
+        } catch (_) { /* unavailable localStorage or invalid snapshot: normal boot */ }
+      })();
+    </script>
     <svg id="switchblade-share-glyph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
       stroke-linecap="round" stroke-linejoin="round" class="urban_shaman-share" aria-hidden="true">
       <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13" />
@@ -207,7 +271,7 @@
             letter-spacing: 3px;
             margin-bottom: 20px;
           ">
-        SWITCHBLADE (V4.2.459)<br /><span style="font-size: 10px; color: #666">POR PHILL SMITH</span>
+        SWITCHBLADE (V4.2.460)<br /><span style="font-size: 10px; color: #666">POR PHILL SMITH</span>
       </h2>
 
       <div class="settings-help-action-row" style="margin-bottom: 5px">
@@ -1519,7 +1583,7 @@ nome-16.webp</pre>
 
 <script src="js/themes/data/urban-shaman-watson-notes-global.js"></script>
 <script type="module">
-  const __SB_BOOT_V = "4.2.459";
+  const __SB_BOOT_V = "4.2.460";
   try {
     window.__SB_BOOT_V = __SB_BOOT_V;
     // Seed early so SW registration / shell never fall through to literal "dev".
@@ -1737,7 +1801,8 @@ nome-16.webp</pre>
   // This self-hosted build starts without stored license state.
 
   try {
-    await ensureServiceWorkerControlBeforeBoot();
+    if (navigator.onLine === false) await ensureServiceWorkerControlBeforeBoot();
+    else void ensureServiceWorkerControlBeforeBoot().catch(() => {});
     await importBootChain(__SB_BOOT_V);
   } catch (bootErr) {
     if (
