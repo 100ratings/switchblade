@@ -3664,29 +3664,6 @@ function getUrbanShamanWatsonNote(itemLabel) {
       }
       appState.peekShufflesRemaining--;
     }
-    function normalizeRadialIntensity(value) {
-      const n = Number(value);
-      return Number.isInteger(n) && n >= 1 && n <= 9 ? n : 5;
-    }
-    function applyRadialIntensity(value) {
-      const n = normalizeRadialIntensity(value);
-      // Scale the difference from the normal corner radius, not the full radius.
-      const factor = n <= 5 ? 0.15 + (n - 1) * 0.2125 : 1 + (n - 5) * 0.8;
-      document.documentElement.style.setProperty("--radial-peek-intensity", String(factor));
-      return n;
-    }
-    function syncRadialIntensityPanel() {
-      const panel = document.getElementById("radial-intensity-panel");
-      const select = document.getElementById("peek-system-select");
-      const slider = document.getElementById("radial-intensity");
-      const label = document.getElementById("radial-intensity-value");
-      if (panel) panel.hidden = select?.value !== "radial";
-      if (slider && label) {
-        const n = normalizeRadialIntensity(slider.value);
-        label.textContent = String(n);
-        slider.setAttribute("aria-valuetext", n === 5 ? "5, padrão" : String(n));
-      }
-    }
     appState.peekSystem = "one_shot";
     appState.peekShuffleLimit = "unlimited";
     appState.peekShufflesRemaining = null;
@@ -3932,7 +3909,6 @@ function getUrbanShamanWatsonNote(itemLabel) {
         try {
           appState.isStealthForce = JSON.parse(f);
         } catch { }
-      applyRadialIntensity(Storage.getItem("fp_radial_intensity"));
       let a = Storage.getItem("fp_peek_system");
       (a && (appState.peekSystem = normalizePeekSystem(a)),
         (() => {
@@ -13161,9 +13137,6 @@ function getUrbanShamanWatsonNote(itemLabel) {
           appState.isAnimationEnabled),
         (document.getElementById("trigger-count").value =
           appState.shuffleTriggerCount));
-      const radialSlider = document.getElementById("radial-intensity");
-      if (radialSlider) radialSlider.value = String(normalizeRadialIntensity(Storage.getItem("fp_radial_intensity")));
-      syncRadialIntensityPanel();
       document.getElementById("ps-mode-toggle").checked =
         appState.isPSMode;
       let shakeToggle = document.getElementById("shake-shuffle-toggle");
@@ -14415,11 +14388,6 @@ function getUrbanShamanWatsonNote(itemLabel) {
           document.getElementById("peek-system-select").value,
         )),
         Storage.setItem("fp_peek_system", appState.peekSystem));
-      const radialSlider = document.getElementById("radial-intensity");
-      if (radialSlider) {
-        const n = applyRadialIntensity(radialSlider.value);
-        Storage.setItem("fp_radial_intensity", String(n));
-      }
       const peekLimitSel = document.getElementById("peek-shuffle-limit-select");
       if (peekLimitSel) {
         appState.peekShuffleLimit = normalizePeekShuffleLimit(peekLimitSel.value);
@@ -15035,16 +15003,6 @@ function getUrbanShamanWatsonNote(itemLabel) {
       } catch (err) { }
 
     // Apply Initial Styles
-    applyRadialIntensity(Storage.getItem("fp_radial_intensity"));
-    const radialSlider = document.getElementById("radial-intensity");
-    if (radialSlider) radialSlider.value = String(normalizeRadialIntensity(Storage.getItem("fp_radial_intensity")));
-    document.getElementById("peek-system-select")?.addEventListener("change", syncRadialIntensityPanel);
-    radialSlider?.addEventListener("input", () => {
-      const n = applyRadialIntensity(radialSlider.value);
-      Storage.setItem("fp_radial_intensity", String(n));
-      syncRadialIntensityPanel();
-    });
-    syncRadialIntensityPanel();
     document.documentElement.style.setProperty(
       "--text-module-size",
       appState.persistentTextSize,
@@ -15333,7 +15291,6 @@ function getUrbanShamanWatsonNote(itemLabel) {
     // Hook into modal opening to update UI highlighting
     const wrappedOpenSubModal = function (id) {
       ae(id);
-      if (id === "logic-modal") syncRadialIntensityPanel();
       if (id === "customization-modal") {
         updateGridModifierUI();
         updateTextSizeUI();
