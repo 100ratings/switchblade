@@ -3410,7 +3410,12 @@ function getUrbanShamanWatsonNote(itemLabel) {
     }
     bindFirstOpenSwipeHint();
 
+    let fastBootGridAuthPending = false;
     window.addEventListener("switchblade-auth-refresh", () => {
+      const wasFastBoot = fastBootGridAuthPending;
+      fastBootGridAuthPending = false;
+      const beforeTheme = appState.currentMode;
+      const beforeOp = appState.operationalMode;
       try {
         clampLicenseStateAfterAuth();
       } catch (err) {
@@ -3424,7 +3429,10 @@ function getUrbanShamanWatsonNote(itemLabel) {
         rebuildHiddenOpModeSelect();
         // Boot owns the first render after IDB load; an early renderGrid here can
         // open getUserMedia while fp_current_mode is still "camera" from storage.
-        if (!window.__sbBootRenderDone) {
+        const skipFastBootRedraw = wasFastBoot && beforeTheme === appState.currentMode &&
+          beforeOp === appState.operationalMode && instantGridEligible() &&
+          !!document.querySelector("#grid-container .box");
+        if (!window.__sbBootRenderDone || skipFastBootRedraw) {
           if (appState.currentMode !== "camera") {
             clearCameraOperationalChrome();
           } else {
@@ -6956,7 +6964,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
           forgetInstantGrid(); return;
         }
         localStorage.setItem(INSTANT_GRID_KEY, JSON.stringify({
-          v: 1, release: "4.2.460", mode: appState.currentMode,
+          v: 1, release: "4.2.461", mode: appState.currentMode,
           fingerprint: instantGridFingerprint(), peek: appState.peekSystem, cols, rows, values, labels,
           shake: shouldUseShakeShuffleGridExpansion(), button: button.textContent || "",
           buttonStyle: appState.btnConfig.style || "default"
@@ -15145,7 +15153,6 @@ function getUrbanShamanWatsonNote(itemLabel) {
       const photosBoot = loadUserPhotosPackIntoAppState(appState);
       const cameraBoot = loadCameraPackIntoAppState(appState);
       let photosBootTimedOut = false;
-      const initialTheme = appState.currentMode;
       function renderInitialScreen() {
         recoverSwitchbladePresentation("boot");
         xSyncCameraViewModeFromData();
@@ -15165,15 +15172,28 @@ function getUrbanShamanWatsonNote(itemLabel) {
       try {
         // Plain themes do not depend on photo databases: paint before waiting for them.
         const earlyPaint = instantGridEligible();
-        if (earlyPaint) renderInitialScreen();
-        const results = await Promise.all([
-          bootAwaitWithTimeout(photosBoot.then(() => true), 6000),
-          bootAwaitWithTimeout(cameraBoot, 6000),
-        ]);
-        if (results[0] === undefined) photosBootTimedOut = true;
-        reconcilePhotoCameraForcesAfterIdbLoad();
-        if (!earlyPaint || appState.currentMode !== initialTheme) renderInitialScreen();
-        else xSyncCameraViewModeFromData();
+        if (earlyPaint) {
+          renderInitialScreen();
+          fastBootGridAuthPending = true;
+          // The regular grid is now usable. Photo databases can hydrate independently.
+          // Refresh only a photo theme if the user switches to it during hydration.
+          void Promise.allSettled([photosBoot, cameraBoot]).then(() => {
+            reconcilePhotoCameraForcesAfterIdbLoad();
+            if (appState.currentMode === "camera" || appState.currentMode === "user_photos") {
+              xSyncCameraViewModeFromData();
+              renderGrid();
+              syncUIState();
+            }
+          }).catch((err) => console.warn("[Switchblade] background photo hydration", err));
+        } else {
+          const results = await Promise.all([
+            bootAwaitWithTimeout(photosBoot.then(() => true), 6000),
+            bootAwaitWithTimeout(cameraBoot, 6000),
+          ]);
+          if (results[0] === undefined) photosBootTimedOut = true;
+          reconcilePhotoCameraForcesAfterIdbLoad();
+          renderInitialScreen();
+        }
         if (appState.operationalMode === "tilt") {
           scheduleVerifyTiltSwipePresentation();
           try {

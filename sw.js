@@ -1,6 +1,6 @@
 // @sync deploy-marker 2026-06-08-everything0626-key-v1
-const VERSION = '4.2.460';
-const BUILD_ID = '4.2.460+everything0926-v1';
+const VERSION = '4.2.461';
+const BUILD_ID = '4.2.461+fast-start-v1';
 /** Network fetches in SW must not hang on airplane mode / captive Wi‑Fi. */
 const SW_FETCH_TIMEOUT_MS = 4000;
 /** Large offline pack assets (Vosk speech models, etc.) — must exceed slow mobile download time. */
@@ -1290,7 +1290,7 @@ self.addEventListener('activate', (event) => {
         caches.keys().then((cacheNames) => {
             return Promise.all(
                 cacheNames.map((cacheName) => {
-                    if (cacheName !== CACHE_NAME) {
+                    if (cacheName !== CACHE_NAME && /^switchblade-v[\d-]+-data$/.test(cacheName)) {
                         console.log('Deleting old cache:', cacheName);
                         return caches.delete(cacheName);
                     }
@@ -1558,7 +1558,7 @@ function deliverCachedJs(req) {
     // Only immutable, explicitly version-pinned modules may use the warm cache.
     // New-release and unversioned requests retain the previous network policy.
     const u = new URL(req.url);
-    if (u.search === '?v=' + encodeURIComponent(VERSION) && !shouldRelaxSiblingCacheFallback()) {
+    if (u.search === '?v=' + encodeURIComponent(VERSION)) {
         return exactCacheMatch(req).then(hit => hit || fetchAndCacheJs(req));
     }
     return fetchAndCacheJs(req);
@@ -1792,10 +1792,9 @@ self.addEventListener('fetch', (event) => {
                                 : self.location.origin + '/';
                             const indexUrl = new URL('./index.html', scope).toString();
                             const cache = await caches.open(CACHE_NAME);
-                            await Promise.all([
-                                cache.put(indexUrl, response.clone()),
-                                cache.put(req.url, response.clone()),
-                            ]);
+                            const writes = [cache.put(indexUrl, response.clone())];
+                            if (req.url !== indexUrl) writes.push(cache.put(req.url, response.clone()));
+                            await Promise.all(writes);
                         } catch (_) { /* caching must not block a successful network response */ }
                     }
                     return response;

@@ -1,9 +1,9 @@
 {
-  "version": "4.2.460",
-  "buildId": "4.2.460+everything0926-v1",
+  "version": "4.2.461",
+  "buildId": "4.2.461+fast-start-v1",
   "releaseChannel": "production",
   "entry": "./js/bootstrap/app-entry.js",
   "corePrecacheScript": "./js/pwa/generated-core-precache.js",
-  "generatedAt": "2026-06-25T00:00:00.000Z",
+  "generatedAt": "2026-12-20T00:00:00.000Z",
   "sb_deploy_marker": "2026-06-08-everything0626-key-v1"
 }

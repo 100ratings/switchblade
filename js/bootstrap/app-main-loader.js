@@ -362,7 +362,7 @@ export async function ensureAppMainLoaded() {
       const preload = document.createElement("link");
       preload.rel = "modulepreload";
       preload.href = new URL(`../app-main.js?v=${v}`, import.meta.url).href;
-      document.head.appendChild(preload);
+      if (!document.querySelector(`link[rel="modulepreload"][href="js/app-main.js?v=${v}"]`)) document.head.appendChild(preload);
       const themeMod = await import(themeRegUrl);
       if (typeof themeMod.ensureThemeRegistryLoaded !== "function") {
         logBootPhase("theme-registry-fail", "função ensureThemeRegistryLoaded ausente");
