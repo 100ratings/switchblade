@@ -35,6 +35,10 @@ const topics = {
     "title": "Restaurar padrões",
     "body": "Apaga suas listas personalizadas e configurações. Exporte um backup antes de continuar"
   },
+  "radial_intensity": {
+    "title": "Intensidade do Radial",
+    "body": "Ajuste de 1 a 9 o arredondamento dos cantos do bloco da espiada. O nível 5 mantém o comportamento original, os níveis menores são mais discretos e os maiores mais visíveis. A velocidade da animação não muda"
+  },
   "peek_system": {
     "title": "Sistema de espiada",
     "body": "Escolha o sinal que indica o último item tocado. Para manter a grade sem pistas, selecione Só histórico de espiadas e deslize para baixo para consultar"
