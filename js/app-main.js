@@ -6964,7 +6964,7 @@ function getUrbanShamanWatsonNote(itemLabel) {
           forgetInstantGrid(); return;
         }
         localStorage.setItem(INSTANT_GRID_KEY, JSON.stringify({
-          v: 1, release: "4.2.461", mode: appState.currentMode,
+          v: 1, release: "4.2.462", mode: appState.currentMode,
           fingerprint: instantGridFingerprint(), peek: appState.peekSystem, cols, rows, values, labels,
           shake: shouldUseShakeShuffleGridExpansion(), button: button.textContent || "",
           buttonStyle: appState.btnConfig.style || "default"

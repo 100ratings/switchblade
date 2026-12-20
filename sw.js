@@ -1,6 +1,6 @@
 // @sync deploy-marker 2026-06-08-everything0626-key-v1
-const VERSION = '4.2.461';
-const BUILD_ID = '4.2.461+fast-start-v1';
+const VERSION = '4.2.462';
+const BUILD_ID = '4.2.462+critical-paint-v1';
 /** Network fetches in SW must not hang on airplane mode / captive Wi‑Fi. */
 const SW_FETCH_TIMEOUT_MS = 4000;
 /** Large offline pack assets (Vosk speech models, etc.) — must exceed slow mobile download time. */
@@ -42,6 +42,7 @@ const CORE_PRECACHE = Array.isArray(self.__SB_CORE_PRECACHE) && self.__SB_CORE_P
         './js/app-main.js',
         './js/config/tilt-nav-constants.js',
         './js/tilt-nav.js',
+        './js/themes/registry-snapshot.js',
         './js/themes/theme-registry.js',
         './js/themes/data/lgbt-history.js',
         './js/themes/data/lgbt-history-details.js',

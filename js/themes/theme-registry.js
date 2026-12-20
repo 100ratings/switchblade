@@ -144,6 +144,23 @@ export async function ensureThemeRegistryLoaded(versionTag) {
           pickUsable(window.__SB_BOOTSTRAP_VERSION)) ||
         "dev";
       const v = encodeURIComponent(String(rawV));
+      // A versioned, losslessly generated snapshot replaces 63 individual module
+      // imports on this release. Keep the original loader as a safe fallback.
+      if (rawV === "4.2.462") {
+        try {
+          const snapshot = await import(`./registry-snapshot.js?v=${v}`);
+          const data = snapshot.registry;
+          if (snapshot.release === rawV && data &&
+              Object.keys(data).length === THEME_REGISTRY_ENTRIES.length &&
+              THEME_REGISTRY_ENTRIES.every(entry => Object.prototype.hasOwnProperty.call(data, entry.id) && data[entry.id] && typeof data[entry.id] === "object")) {
+            writeSharedRegistry(data);
+            try { performance.mark("sb-theme-snapshot-ready"); } catch (_) {}
+            return data;
+          }
+        } catch (err) {
+          console.warn("[Switchblade] theme snapshot unavailable, using individual modules", err);
+        }
+      }
       /** @type {Record<string, object>} */
       const registry = {};
       await Promise.all(

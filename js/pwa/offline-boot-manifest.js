@@ -123,6 +123,7 @@ export const OFFLINE_BOOT_PRECACHE_URLS = [
   "./js/themes/data/wedding-indian.js",
   "./js/themes/data/wedding-lux.js",
   "./js/themes/data/wedding-rustique.js",
+  "./js/themes/registry-snapshot.js",
   "./js/themes/theme-registry.js",
   "./js/tilt-nav.js",
   "./js/ui/bindings.js",

@@ -16,8 +16,8 @@
  *
  * Default theme order: `MODULE_SELECTOR_CATS_BASE` in `js/app-main.js` (Select Theme = swipe default).
  */
-export const APP_VERSION_LABEL = "4.2.461";
-export const APP_BUILD_ID = "4.2.461+fast-start-v1";
+export const APP_VERSION_LABEL = "4.2.462";
+export const APP_BUILD_ID = "4.2.462+critical-paint-v1";
 export const APP_RELEASE_CHANNEL = "production";
 
 try {

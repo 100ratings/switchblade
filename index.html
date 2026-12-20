@@ -29,178 +29,528 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
 
-  <link rel="stylesheet" href="styles.css?v=4.2.461" />
+  <style id="sb-critical-css">
+:root {
+  --app-font:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  --emoji-font:
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+    "Noto Color Emoji", "Android Emoji", sans-serif;
+  --text-module-size: 1.8vh;
+  /* Surfaced for sbDiagnostics(); also reusable by any layout that needs to
+     respect status bar / gesture nav reservations on viewport-fit=cover. */
+  --sai-top: env(safe-area-inset-top, 0px);
+  --sai-right: env(safe-area-inset-right, 0px);
+  --sai-bottom: env(safe-area-inset-bottom, 0px);
+  --sai-left: env(safe-area-inset-left, 0px);
+}
+
+/* HTML element base styles */
+html {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #010101 !important;
+  font-family: var(--app-font);
+  min-height: 100dvh;
+  min-height: -webkit-fill-available;
+  overscroll-behavior: none;
+  /* Prevent bounce bleed */
+}
+
+/* Fullscreen top bar (intentional): creates a consistent “cap” and masks any compositor seam.
+   Applies only while the Fullscreen API is active (not just manifest fullscreen). */
+html:fullscreen::before,
+html:-webkit-full-screen::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: #000;
+  z-index: 999999;
+  pointer-events: none;
+}
+
+/* Push app content below the fullscreen cap so it doesn't cover UI. */
+html:fullscreen #main-app-content.authorized,
+html:-webkit-full-screen #main-app-content.authorized {
+  padding-top: 40px;
+  box-sizing: border-box;
+}
+
+/* Body base styles */
+body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #010101 !important;
+  font-family: var(--app-font);
+  min-height: 100dvh;
+  min-height: -webkit-fill-available;
+  overscroll-behavior: none;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-image 0.5s ease;
+}
+#grid-container {
+  flex-grow: 1;
+  /* Full-bleed: side gutters (96% + auto margins) can expose a 1px “paper white”
+     seam on curved OLED + GPU rounding when the body background is fixed/scaled. */
+  width: calc(100% - 20px);
+  margin: 0 10px;
+  display: grid;
+  gap: 6px;
+  padding-bottom: 10px;
+  padding-top: 10px;
+  align-content: start;
+  touch-action: pan-y;
+  position: relative;
+  /* Tiles paint their own faces; keep the grid canvas slightly tinted so any
+     subpixel gaps read as shadow, not bright white. */
+  background-color: rgba(0, 0, 0, 0.15);
+}
+.box {
+  background-color: #1e1e1e;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #e0e0e0;
+  cursor: pointer;
+  box-shadow: 0 2px 4px #0000004d;
+  transition:
+    transform 0.1s,
+    background-color 0.2s,
+    border 0.1s,
+    border-radius 0.2s;
+  border: 2px solid transparent;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.box.numbers {
+  font-size: calc(4vh * var(--icon-scale, 1));
+}
+.box.cities,
+.box.names,
+.box.celebs,
+.box.user1,
+.box.user2,
+.box.user3 {
+  font-size: var(--text-module-size, 1.8vh);
+  font-weight: 700;
+  padding: 4px;
+  text-align: center;
+  line-height: 1.1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.box.celebs {
+  line-height: 1;
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+.box.emojis {
+  font-family: var(--emoji-font);
+  font-size: calc(7vh * var(--icon-scale, 1));
+}
+
+.box-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.4s;
+  transform-style: preserve-3d;
+  border-radius: 4px;
+}
+
+.box.flipped .box-inner {
+  transform: rotateY(180deg);
+}
+
+.box-front,
+.box-back {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: inherit;
+  border-radius: 3px;
+}
+.box-back {
+  transform: rotateY(180deg);
+  background-color: #111;
+  color: #bdc3c7;
+  font-size: 4vh;
+  font-weight: 900;
+}
+#bottom-area {
+  height: 20%;
+  min-height: 80px;
+  width: 100%;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  background-color: #2980b9;
+}
+body.shake-shuffle-grid-fill #bottom-area {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+}
+
+#randomise-btn {
+  box-shadow: 0 -4px 10px #0000004d;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #3498db, #2980b9);
+  border: none;
+  border-top: 1px solid #4aa3df;
+  border-radius: 0;
+  padding: 0 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  transition: background 0.1s;
+}
+#randomise-btn.style-green {
+  background: linear-gradient(135deg,
+      #27ae60 0%,
+      #2ecc71 100%) !important;
+  box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4) !important;
+  color: white !important;
+  border: none !important;
+}
+
+#randomise-btn.style-red {
+  background: linear-gradient(135deg,
+      #c0392b 0%,
+      #e74c3c 100%) !important;
+  box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4) !important;
+  color: white !important;
+  border: none !important;
+}
+
+#randomise-btn.style-purple {
+  background: linear-gradient(135deg,
+      #8e44ad 0%,
+      #9b59b6 100%) !important;
+  box-shadow: 0 4px 15px rgba(155, 89, 182, 0.4) !important;
+  color: white !important;
+  border: none !important;
+}
+
+#randomise-btn.style-orange {
+  background: linear-gradient(135deg,
+      #d35400 0%,
+      #f39c12 100%) !important;
+  box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4) !important;
+  color: white !important;
+  border: none !important;
+}
+
+#randomise-btn.style-grey {
+  background: linear-gradient(135deg,
+      #7f8c8d 0%,
+      #95a5a6 100%) !important;
+  box-shadow: 0 4px 15px rgba(127, 140, 141, 0.4) !important;
+  color: white !important;
+  border: none !important;
+}
+.inset-style {
+  font-size: 35px !important;
+  color: #fff !important;
+  text-shadow: 0px -1px 0 rgba(0, 0, 0, 0.4);
+  letter-spacing: 0px !important;
+}
+#main-app-content {
+  display: none;
+}
+
+#main-app-content.authorized {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+#grid-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+#grid-wrap #grid-container {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+/* Hide the unstyled application chrome until the complete stylesheet arrives. */
+html.sb-critical body > :not(#main-app-content),
+html.sb-critical #main-app-content > :not(#grid-wrap):not(#bottom-area),
+html.sb-critical #grid-wrap > :not(#grid-container),
+html.sb-critical #bottom-area > :not(#randomise-btn) { display: none !important; }
+html.sb-critical:not(.sb-preview-visible) #main-app-content { visibility: hidden; }
+html.sb-critical.sb-css-error #main-app-content { display: none !important; }
+html.sb-critical.sb-css-error #auth-overlay:not(.auth-overlay--booting) {
+  display: flex !important; flex-direction: column; align-items: center;
+  justify-content: center; position: fixed; inset: 0; padding: 24px;
+  gap: 16px; background: #010101; color: #e0e0e0; text-align: center;
+}
+html.sb-critical.sb-css-error #auth-overlay img { width: 72px; height: 72px; }
+html.sb-critical.sb-css-error #auth-overlay button { padding: 12px; margin: 4px; }
+
+  </style>
+  <script>
+    // Paint a safe, ordinary grid without waiting for the full stylesheet or module graph.
+    document.documentElement.classList.add("sb-critical");
+    window.__SB_CSS_READY = new Promise(resolve => {
+      let settled = false;
+      // Some engines defer non-matching media sheets. Promote a slow sheet and
+      // fail visibly rather than ever leaving the startup preview frozen.
+      const promoteTimer = setTimeout(() => {
+        const link = document.getElementById("sb-full-css");
+        if (link && !settled) {
+          try {
+            if (link.sheet?.cssRules.length) {
+              window.__SB_FINISH_CSS(true, link);
+              return;
+            }
+          } catch (_) {}
+          link.media = "all";
+        }
+      }, 2500);
+      const failTimer = setTimeout(() => {
+        if (!settled) window.__SB_FINISH_CSS(false, null);
+      }, 10000);
+      window.__SB_FINISH_CSS = (ok, link) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(promoteTimer);
+        clearTimeout(failTimer);
+        if (ok) {
+          link.media = "all";
+          document.documentElement.classList.remove("sb-critical", "sb-preview-visible");
+          document.getElementById("sb-critical-css")?.remove();
+          try { performance.mark("sb-full-css-ready"); } catch (_) {}
+        } else {
+          document.documentElement.classList.add("sb-css-error");
+        }
+        resolve(ok);
+      };
+    });
+  </script>
+  <link rel="preload" as="style" href="styles.css?v=4.2.462" />
+  <link id="sb-full-css" rel="stylesheet" href="styles.css?v=4.2.462" media="print"
+    onload="window.__SB_FINISH_CSS(true, this)"
+    onerror="window.__SB_FINISH_CSS(false, this)" />
+  <noscript><link rel="stylesheet" href="styles.css?v=4.2.462" /></noscript>
   <!-- Keep the entire ES module graph on the same immutable release as the shell. -->
   <script type="importmap">
 {
   "imports": {
-    "./MEMDECK.js": "./MEMDECK.js?v=4.2.461",
-    "./js/app-main.js": "./js/app-main.js?v=4.2.461",
-    "./js/auth/auth-gate.js": "./js/auth/auth-gate.js?v=4.2.461",
-    "./js/bootstrap/app-entry.js": "./js/bootstrap/app-entry.js?v=4.2.461",
-    "./js/bootstrap/app-main-loader.js": "./js/bootstrap/app-main-loader.js?v=4.2.461",
-    "./js/bootstrap/app-shell-loader.js": "./js/bootstrap/app-shell-loader.js?v=4.2.461",
-    "./js/camera/split-photo-grid.js": "./js/camera/split-photo-grid.js?v=4.2.461",
-    "./js/config/addon-purchase-urls.js": "./js/config/addon-purchase-urls.js?v=4.2.461",
-    "./js/config/constants.js": "./js/config/constants.js?v=4.2.461",
-    "./js/config/movie-poster-themes.js": "./js/config/movie-poster-themes.js?v=4.2.461",
-    "./js/config/sport-composite-themes.js": "./js/config/sport-composite-themes.js?v=4.2.461",
-    "./js/config/tilt-nav-constants.js": "./js/config/tilt-nav-constants.js?v=4.2.461",
-    "./js/core/grid-tap-contract.js": "./js/core/grid-tap-contract.js?v=4.2.461",
-    "./js/core/runtime-helpers.js": "./js/core/runtime-helpers.js?v=4.2.461",
-    "./js/dev-gated-registry.js": "./js/dev-gated-registry.js?v=4.2.461",
-    "./js/dev-mode.js": "./js/dev-mode.js?v=4.2.461",
-    "./js/fmp/fmp-catalog.js": "./js/fmp/fmp-catalog.js?v=4.2.461",
-    "./js/fmp/fmp-chrome.js": "./js/fmp/fmp-chrome.js?v=4.2.461",
-    "./js/fmp/fmp-custom-store.js": "./js/fmp/fmp-custom-store.js?v=4.2.461",
-    "./js/fmp/fmp-deps.js": "./js/fmp/fmp-deps.js?v=4.2.461",
-    "./js/fmp/fmp-gap-panel.js": "./js/fmp/fmp-gap-panel.js?v=4.2.461",
-    "./js/fmp/fmp-import.js": "./js/fmp/fmp-import.js?v=4.2.461",
-    "./js/fmp/fmp-lazy.js": "./js/fmp/fmp-lazy.js?v=4.2.461",
-    "./js/fmp/fmp-session.js": "./js/fmp/fmp-session.js?v=4.2.461",
-    "./js/fmp/fmp-version.js": "./js/fmp/fmp-version.js?v=4.2.461",
-    "./js/fmp/fmp-zip.js": "./js/fmp/fmp-zip.js?v=4.2.461",
-    "./js/help/mode-instructions.js": "./js/help/mode-instructions.js?v=4.2.461",
-    "./js/help/settings-option-help.js": "./js/help/settings-option-help.js?v=4.2.461",
-    "./js/licensing/entitlement-access.js": "./js/licensing/entitlement-access.js?v=4.2.461",
-    "./js/licensing/feature-keys.js": "./js/licensing/feature-keys.js?v=4.2.461",
-    "./js/modes/mode-controller.js": "./js/modes/mode-controller.js?v=4.2.461",
-    "./js/peek/emoji-official-names.js": "./js/peek/emoji-official-names.js?v=4.2.461",
-    "./js/peek/peek-quinta-source.js": "./js/peek/peek-quinta-source.js?v=4.2.461",
-    "./js/persistence/booktest-books.js": "./js/persistence/booktest-books.js?v=4.2.461",
-    "./js/persistence/camera-pack.js": "./js/persistence/camera-pack.js?v=4.2.461",
-    "./js/persistence/keys.js": "./js/persistence/keys.js?v=4.2.461",
-    "./js/persistence/storage.js": "./js/persistence/storage.js?v=4.2.461",
-    "./js/persistence/user-photos.js": "./js/persistence/user-photos.js?v=4.2.461",
-    "./js/powerglitch.min.js": "./js/powerglitch.min.js?v=4.2.461",
-    "./js/pt-br.js": "./js/pt-br.js?v=4.2.461",
-    "./js/pwa/faux-lockscreen.js": "./js/pwa/faux-lockscreen.js?v=4.2.461",
-    "./js/pwa/force-fullscreen.js": "./js/pwa/force-fullscreen.js?v=4.2.461",
-    "./js/pwa/generated-core-precache.js": "./js/pwa/generated-core-precache.js?v=4.2.461",
-    "./js/pwa/offline-boot-manifest.js": "./js/pwa/offline-boot-manifest.js?v=4.2.461",
-    "./js/pwa/pack-downloader.js": "./js/pwa/pack-downloader.js?v=4.2.461",
-    "./js/pwa/register-sw.js": "./js/pwa/register-sw.js?v=4.2.461",
-    "./js/themes/data/animals.js": "./js/themes/data/animals.js?v=4.2.461",
-    "./js/themes/data/camera.js": "./js/themes/data/camera.js?v=4.2.461",
-    "./js/themes/data/cards.js": "./js/themes/data/cards.js?v=4.2.461",
-    "./js/themes/data/cars.js": "./js/themes/data/cars.js?v=4.2.461",
-    "./js/themes/data/casino.js": "./js/themes/data/casino.js?v=4.2.461",
-    "./js/themes/data/celebs.js": "./js/themes/data/celebs.js?v=4.2.461",
-    "./js/themes/data/chess.js": "./js/themes/data/chess.js?v=4.2.461",
-    "./js/themes/data/cities.js": "./js/themes/data/cities.js?v=4.2.461",
-    "./js/themes/data/colors.js": "./js/themes/data/colors.js?v=4.2.461",
-    "./js/themes/data/dead-or-alive.js": "./js/themes/data/dead-or-alive.js?v=4.2.461",
-    "./js/themes/data/emojis.js": "./js/themes/data/emojis.js?v=4.2.461",
-    "./js/themes/data/esp.js": "./js/themes/data/esp.js?v=4.2.461",
-    "./js/themes/data/fastfood.js": "./js/themes/data/fastfood.js?v=4.2.461",
-    "./js/themes/data/fish-details.js": "./js/themes/data/fish-details.js?v=4.2.461",
-    "./js/themes/data/fish.js": "./js/themes/data/fish.js?v=4.2.461",
-    "./js/themes/data/flags.js": "./js/themes/data/flags.js?v=4.2.461",
-    "./js/themes/data/fmp.js": "./js/themes/data/fmp.js?v=4.2.461",
-    "./js/themes/data/football-nations.js": "./js/themes/data/football-nations.js?v=4.2.461",
-    "./js/themes/data/fruitandveg.js": "./js/themes/data/fruitandveg.js?v=4.2.461",
-    "./js/themes/data/games.js": "./js/themes/data/games.js?v=4.2.461",
-    "./js/themes/data/gestures.js": "./js/themes/data/gestures.js?v=4.2.461",
-    "./js/themes/data/instruments.js": "./js/themes/data/instruments.js?v=4.2.461",
-    "./js/themes/data/jngl.js": "./js/themes/data/jngl.js?v=4.2.461",
-    "./js/themes/data/landmarks.js": "./js/themes/data/landmarks.js?v=4.2.461",
-    "./js/themes/data/lgbt-history-details.js": "./js/themes/data/lgbt-history-details.js?v=4.2.461",
-    "./js/themes/data/lgbt-history.js": "./js/themes/data/lgbt-history.js?v=4.2.461",
-    "./js/themes/data/military-terrain.js": "./js/themes/data/military-terrain.js?v=4.2.461",
-    "./js/themes/data/minecraft.js": "./js/themes/data/minecraft.js?v=4.2.461",
-    "./js/themes/data/mlb.js": "./js/themes/data/mlb.js?v=4.2.461",
-    "./js/themes/data/movies-action-details.js": "./js/themes/data/movies-action-details.js?v=4.2.461",
-    "./js/themes/data/movies-action.js": "./js/themes/data/movies-action.js?v=4.2.461",
-    "./js/themes/data/movies-comedy-details.js": "./js/themes/data/movies-comedy-details.js?v=4.2.461",
-    "./js/themes/data/movies-comedy.js": "./js/themes/data/movies-comedy.js?v=4.2.461",
-    "./js/themes/data/movies-details.js": "./js/themes/data/movies-details.js?v=4.2.461",
-    "./js/themes/data/movies-drama-details.js": "./js/themes/data/movies-drama-details.js?v=4.2.461",
-    "./js/themes/data/movies-drama.js": "./js/themes/data/movies-drama.js?v=4.2.461",
-    "./js/themes/data/movies-family-details.js": "./js/themes/data/movies-family-details.js?v=4.2.461",
-    "./js/themes/data/movies-family.js": "./js/themes/data/movies-family.js?v=4.2.461",
-    "./js/themes/data/movies-fantasy-details.js": "./js/themes/data/movies-fantasy-details.js?v=4.2.461",
-    "./js/themes/data/movies-fantasy.js": "./js/themes/data/movies-fantasy.js?v=4.2.461",
-    "./js/themes/data/movies-horror-details.js": "./js/themes/data/movies-horror-details.js?v=4.2.461",
-    "./js/themes/data/movies-horror.js": "./js/themes/data/movies-horror.js?v=4.2.461",
-    "./js/themes/data/movies-romance-details.js": "./js/themes/data/movies-romance-details.js?v=4.2.461",
-    "./js/themes/data/movies-romance.js": "./js/themes/data/movies-romance.js?v=4.2.461",
-    "./js/themes/data/movies-scifi-details.js": "./js/themes/data/movies-scifi-details.js?v=4.2.461",
-    "./js/themes/data/movies-scifi.js": "./js/themes/data/movies-scifi.js?v=4.2.461",
-    "./js/themes/data/movies-thriller-details.js": "./js/themes/data/movies-thriller-details.js?v=4.2.461",
-    "./js/themes/data/movies-thriller.js": "./js/themes/data/movies-thriller.js?v=4.2.461",
-    "./js/themes/data/movies.js": "./js/themes/data/movies.js?v=4.2.461",
-    "./js/themes/data/names.js": "./js/themes/data/names.js?v=4.2.461",
-    "./js/themes/data/nba.js": "./js/themes/data/nba.js?v=4.2.461",
-    "./js/themes/data/nfl.js": "./js/themes/data/nfl.js?v=4.2.461",
-    "./js/themes/data/nhl.js": "./js/themes/data/nhl.js?v=4.2.461",
-    "./js/themes/data/nl-details.js": "./js/themes/data/nl-details.js?v=4.2.461",
-    "./js/themes/data/nl.js": "./js/themes/data/nl.js?v=4.2.461",
-    "./js/themes/data/numbers.js": "./js/themes/data/numbers.js?v=4.2.461",
-    "./js/themes/data/origami.js": "./js/themes/data/origami.js?v=4.2.461",
-    "./js/themes/data/pirates.js": "./js/themes/data/pirates.js?v=4.2.461",
-    "./js/themes/data/premier.js": "./js/themes/data/premier.js?v=4.2.461",
-    "./js/themes/data/rugby-league.js": "./js/themes/data/rugby-league.js?v=4.2.461",
-    "./js/themes/data/rugby-union.js": "./js/themes/data/rugby-union.js?v=4.2.461",
-    "./js/themes/data/runes.js": "./js/themes/data/runes.js?v=4.2.461",
-    "./js/themes/data/science.js": "./js/themes/data/science.js?v=4.2.461",
-    "./js/themes/data/shapes.js": "./js/themes/data/shapes.js?v=4.2.461",
-    "./js/themes/data/sport-team-colors.js": "./js/themes/data/sport-team-colors.js?v=4.2.461",
-    "./js/themes/data/starsigns.js": "./js/themes/data/starsigns.js?v=4.2.461",
-    "./js/themes/data/tactical.js": "./js/themes/data/tactical.js?v=4.2.461",
-    "./js/themes/data/tools.js": "./js/themes/data/tools.js?v=4.2.461",
-    "./js/themes/data/urban-shaman-watson-notes-global.js": "./js/themes/data/urban-shaman-watson-notes-global.js?v=4.2.461",
-    "./js/themes/data/urban-shaman.js": "./js/themes/data/urban-shaman.js?v=4.2.461",
-    "./js/themes/data/user-photos.js": "./js/themes/data/user-photos.js?v=4.2.461",
-    "./js/themes/data/user1.js": "./js/themes/data/user1.js?v=4.2.461",
-    "./js/themes/data/user2.js": "./js/themes/data/user2.js?v=4.2.461",
-    "./js/themes/data/user3.js": "./js/themes/data/user3.js?v=4.2.461",
-    "./js/themes/data/wedding-goth.js": "./js/themes/data/wedding-goth.js?v=4.2.461",
-    "./js/themes/data/wedding-indian.js": "./js/themes/data/wedding-indian.js?v=4.2.461",
-    "./js/themes/data/wedding-lux.js": "./js/themes/data/wedding-lux.js?v=4.2.461",
-    "./js/themes/data/wedding-rustique.js": "./js/themes/data/wedding-rustique.js?v=4.2.461",
-    "./js/themes/theme-registry.js": "./js/themes/theme-registry.js?v=4.2.461",
-    "./js/tilt-nav.js": "./js/tilt-nav.js?v=4.2.461",
-    "./js/ui/bindings.js": "./js/ui/bindings.js?v=4.2.461",
-    "./js/voxel/generated-voxel-locales.js": "./js/voxel/generated-voxel-locales.js?v=4.2.461",
-    "./js/voxel/generated-voxel-wordlists.js": "./js/voxel/generated-voxel-wordlists.js?v=4.2.461",
-    "./js/voxel/voxel-audio.js": "./js/voxel/voxel-audio.js?v=4.2.461",
-    "./js/voxel/voxel-deps.js": "./js/voxel/voxel-deps.js?v=4.2.461",
-    "./js/voxel/voxel-engine.js": "./js/voxel/voxel-engine.js?v=4.2.461",
-    "./js/voxel/voxel-flat-themes.js": "./js/voxel/voxel-flat-themes.js?v=4.2.461",
-    "./js/voxel/voxel-grammar.js": "./js/voxel/voxel-grammar.js?v=4.2.461",
-    "./js/voxel/voxel-lazy.js": "./js/voxel/voxel-lazy.js?v=4.2.461",
-    "./js/voxel/voxel-lexicon.js": "./js/voxel/voxel-lexicon.js?v=4.2.461",
-    "./js/voxel/voxel-locale.js": "./js/voxel/voxel-locale.js?v=4.2.461",
-    "./js/voxel/voxel-match.js": "./js/voxel/voxel-match.js?v=4.2.461",
-    "./js/voxel/voxel-numbers-phrases-ar.js": "./js/voxel/voxel-numbers-phrases-ar.js?v=4.2.461",
-    "./js/voxel/voxel-numbers-phrases-cn.js": "./js/voxel/voxel-numbers-phrases-cn.js?v=4.2.461",
-    "./js/voxel/voxel-numbers-phrases-cs.js": "./js/voxel/voxel-numbers-phrases-cs.js?v=4.2.461",
-    "./js/voxel/voxel-numbers-phrases-de.js": "./js/voxel/voxel-numbers-phrases-de.js?v=4.2.461",
-    "./js/voxel/voxel-numbers-phrases-es.js": "./js/voxel/voxel-numbers-phrases-es.js?v=4.2.461",
-    "./js/voxel/voxel-numbers-phrases-fr.js": "./js/voxel/voxel-numbers-phrases-fr.js?v=4.2.461",
-    "./js/voxel/voxel-numbers-phrases-hi.js": "./js/voxel/voxel-numbers-phrases-hi.js?v=4.2.461",
-    "./js/voxel/voxel-numbers-phrases-it.js": "./js/voxel/voxel-numbers-phrases-it.js?v=4.2.461",
-    "./js/voxel/voxel-numbers-phrases-ja.js": "./js/voxel/voxel-numbers-phrases-ja.js?v=4.2.461",
-    "./js/voxel/voxel-numbers-phrases-nl.js": "./js/voxel/voxel-numbers-phrases-nl.js?v=4.2.461",
-    "./js/voxel/voxel-numbers-phrases-pt.js": "./js/voxel/voxel-numbers-phrases-pt.js?v=4.2.461",
-    "./js/voxel/voxel-numbers-phrases-sv.js": "./js/voxel/voxel-numbers-phrases-sv.js?v=4.2.461",
-    "./js/voxel/voxel-numbers-phrases.js": "./js/voxel/voxel-numbers-phrases.js?v=4.2.461",
-    "./js/voxel/voxel-orientation.js": "./js/voxel/voxel-orientation.js?v=4.2.461",
-    "./js/voxel/voxel-pack.js": "./js/voxel/voxel-pack.js?v=4.2.461",
-    "./js/voxel/voxel-prefs.js": "./js/voxel/voxel-prefs.js?v=4.2.461",
-    "./js/voxel/voxel-session.js": "./js/voxel/voxel-session.js?v=4.2.461",
-    "./js/voxel/voxel-theme-phrases.js": "./js/voxel/voxel-theme-phrases.js?v=4.2.461",
-    "./js/voxel/voxel-version.js": "./js/voxel/voxel-version.js?v=4.2.461",
-    "./js/voxel/voxel-wordlist-source.js": "./js/voxel/voxel-wordlist-source.js?v=4.2.461",
-    "./js/voxel/voxel-wordlist.js": "./js/voxel/voxel-wordlist.js?v=4.2.461"
+    "./MEMDECK.js": "./MEMDECK.js?v=4.2.462",
+    "./js/app-main.js": "./js/app-main.js?v=4.2.462",
+    "./js/auth/auth-gate.js": "./js/auth/auth-gate.js?v=4.2.462",
+    "./js/bootstrap/app-entry.js": "./js/bootstrap/app-entry.js?v=4.2.462",
+    "./js/bootstrap/app-main-loader.js": "./js/bootstrap/app-main-loader.js?v=4.2.462",
+    "./js/bootstrap/app-shell-loader.js": "./js/bootstrap/app-shell-loader.js?v=4.2.462",
+    "./js/camera/split-photo-grid.js": "./js/camera/split-photo-grid.js?v=4.2.462",
+    "./js/config/addon-purchase-urls.js": "./js/config/addon-purchase-urls.js?v=4.2.462",
+    "./js/config/constants.js": "./js/config/constants.js?v=4.2.462",
+    "./js/config/movie-poster-themes.js": "./js/config/movie-poster-themes.js?v=4.2.462",
+    "./js/config/sport-composite-themes.js": "./js/config/sport-composite-themes.js?v=4.2.462",
+    "./js/config/tilt-nav-constants.js": "./js/config/tilt-nav-constants.js?v=4.2.462",
+    "./js/core/grid-tap-contract.js": "./js/core/grid-tap-contract.js?v=4.2.462",
+    "./js/core/runtime-helpers.js": "./js/core/runtime-helpers.js?v=4.2.462",
+    "./js/dev-gated-registry.js": "./js/dev-gated-registry.js?v=4.2.462",
+    "./js/dev-mode.js": "./js/dev-mode.js?v=4.2.462",
+    "./js/fmp/fmp-catalog.js": "./js/fmp/fmp-catalog.js?v=4.2.462",
+    "./js/fmp/fmp-chrome.js": "./js/fmp/fmp-chrome.js?v=4.2.462",
+    "./js/fmp/fmp-custom-store.js": "./js/fmp/fmp-custom-store.js?v=4.2.462",
+    "./js/fmp/fmp-deps.js": "./js/fmp/fmp-deps.js?v=4.2.462",
+    "./js/fmp/fmp-gap-panel.js": "./js/fmp/fmp-gap-panel.js?v=4.2.462",
+    "./js/fmp/fmp-import.js": "./js/fmp/fmp-import.js?v=4.2.462",
+    "./js/fmp/fmp-lazy.js": "./js/fmp/fmp-lazy.js?v=4.2.462",
+    "./js/fmp/fmp-session.js": "./js/fmp/fmp-session.js?v=4.2.462",
+    "./js/fmp/fmp-version.js": "./js/fmp/fmp-version.js?v=4.2.462",
+    "./js/fmp/fmp-zip.js": "./js/fmp/fmp-zip.js?v=4.2.462",
+    "./js/help/mode-instructions.js": "./js/help/mode-instructions.js?v=4.2.462",
+    "./js/help/settings-option-help.js": "./js/help/settings-option-help.js?v=4.2.462",
+    "./js/licensing/entitlement-access.js": "./js/licensing/entitlement-access.js?v=4.2.462",
+    "./js/licensing/feature-keys.js": "./js/licensing/feature-keys.js?v=4.2.462",
+    "./js/modes/mode-controller.js": "./js/modes/mode-controller.js?v=4.2.462",
+    "./js/peek/emoji-official-names.js": "./js/peek/emoji-official-names.js?v=4.2.462",
+    "./js/peek/peek-quinta-source.js": "./js/peek/peek-quinta-source.js?v=4.2.462",
+    "./js/persistence/booktest-books.js": "./js/persistence/booktest-books.js?v=4.2.462",
+    "./js/persistence/camera-pack.js": "./js/persistence/camera-pack.js?v=4.2.462",
+    "./js/persistence/keys.js": "./js/persistence/keys.js?v=4.2.462",
+    "./js/persistence/storage.js": "./js/persistence/storage.js?v=4.2.462",
+    "./js/persistence/user-photos.js": "./js/persistence/user-photos.js?v=4.2.462",
+    "./js/powerglitch.min.js": "./js/powerglitch.min.js?v=4.2.462",
+    "./js/pt-br.js": "./js/pt-br.js?v=4.2.462",
+    "./js/pwa/faux-lockscreen.js": "./js/pwa/faux-lockscreen.js?v=4.2.462",
+    "./js/pwa/force-fullscreen.js": "./js/pwa/force-fullscreen.js?v=4.2.462",
+    "./js/pwa/generated-core-precache.js": "./js/pwa/generated-core-precache.js?v=4.2.462",
+    "./js/pwa/offline-boot-manifest.js": "./js/pwa/offline-boot-manifest.js?v=4.2.462",
+    "./js/pwa/pack-downloader.js": "./js/pwa/pack-downloader.js?v=4.2.462",
+    "./js/pwa/register-sw.js": "./js/pwa/register-sw.js?v=4.2.462",
+    "./js/themes/data/animals.js": "./js/themes/data/animals.js?v=4.2.462",
+    "./js/themes/data/camera.js": "./js/themes/data/camera.js?v=4.2.462",
+    "./js/themes/data/cards.js": "./js/themes/data/cards.js?v=4.2.462",
+    "./js/themes/data/cars.js": "./js/themes/data/cars.js?v=4.2.462",
+    "./js/themes/data/casino.js": "./js/themes/data/casino.js?v=4.2.462",
+    "./js/themes/data/celebs.js": "./js/themes/data/celebs.js?v=4.2.462",
+    "./js/themes/data/chess.js": "./js/themes/data/chess.js?v=4.2.462",
+    "./js/themes/data/cities.js": "./js/themes/data/cities.js?v=4.2.462",
+    "./js/themes/data/colors.js": "./js/themes/data/colors.js?v=4.2.462",
+    "./js/themes/data/dead-or-alive.js": "./js/themes/data/dead-or-alive.js?v=4.2.462",
+    "./js/themes/data/emojis.js": "./js/themes/data/emojis.js?v=4.2.462",
+    "./js/themes/data/esp.js": "./js/themes/data/esp.js?v=4.2.462",
+    "./js/themes/data/fastfood.js": "./js/themes/data/fastfood.js?v=4.2.462",
+    "./js/themes/data/fish-details.js": "./js/themes/data/fish-details.js?v=4.2.462",
+    "./js/themes/data/fish.js": "./js/themes/data/fish.js?v=4.2.462",
+    "./js/themes/data/flags.js": "./js/themes/data/flags.js?v=4.2.462",
+    "./js/themes/data/fmp.js": "./js/themes/data/fmp.js?v=4.2.462",
+    "./js/themes/data/football-nations.js": "./js/themes/data/football-nations.js?v=4.2.462",
+    "./js/themes/data/fruitandveg.js": "./js/themes/data/fruitandveg.js?v=4.2.462",
+    "./js/themes/data/games.js": "./js/themes/data/games.js?v=4.2.462",
+    "./js/themes/data/gestures.js": "./js/themes/data/gestures.js?v=4.2.462",
+    "./js/themes/data/instruments.js": "./js/themes/data/instruments.js?v=4.2.462",
+    "./js/themes/data/jngl.js": "./js/themes/data/jngl.js?v=4.2.462",
+    "./js/themes/data/landmarks.js": "./js/themes/data/landmarks.js?v=4.2.462",
+    "./js/themes/data/lgbt-history-details.js": "./js/themes/data/lgbt-history-details.js?v=4.2.462",
+    "./js/themes/data/lgbt-history.js": "./js/themes/data/lgbt-history.js?v=4.2.462",
+    "./js/themes/data/military-terrain.js": "./js/themes/data/military-terrain.js?v=4.2.462",
+    "./js/themes/data/minecraft.js": "./js/themes/data/minecraft.js?v=4.2.462",
+    "./js/themes/data/mlb.js": "./js/themes/data/mlb.js?v=4.2.462",
+    "./js/themes/data/movies-action-details.js": "./js/themes/data/movies-action-details.js?v=4.2.462",
+    "./js/themes/data/movies-action.js": "./js/themes/data/movies-action.js?v=4.2.462",
+    "./js/themes/data/movies-comedy-details.js": "./js/themes/data/movies-comedy-details.js?v=4.2.462",
+    "./js/themes/data/movies-comedy.js": "./js/themes/data/movies-comedy.js?v=4.2.462",
+    "./js/themes/data/movies-details.js": "./js/themes/data/movies-details.js?v=4.2.462",
+    "./js/themes/data/movies-drama-details.js": "./js/themes/data/movies-drama-details.js?v=4.2.462",
+    "./js/themes/data/movies-drama.js": "./js/themes/data/movies-drama.js?v=4.2.462",
+    "./js/themes/data/movies-family-details.js": "./js/themes/data/movies-family-details.js?v=4.2.462",
+    "./js/themes/data/movies-family.js": "./js/themes/data/movies-family.js?v=4.2.462",
+    "./js/themes/data/movies-fantasy-details.js": "./js/themes/data/movies-fantasy-details.js?v=4.2.462",
+    "./js/themes/data/movies-fantasy.js": "./js/themes/data/movies-fantasy.js?v=4.2.462",
+    "./js/themes/data/movies-horror-details.js": "./js/themes/data/movies-horror-details.js?v=4.2.462",
+    "./js/themes/data/movies-horror.js": "./js/themes/data/movies-horror.js?v=4.2.462",
+    "./js/themes/data/movies-romance-details.js": "./js/themes/data/movies-romance-details.js?v=4.2.462",
+    "./js/themes/data/movies-romance.js": "./js/themes/data/movies-romance.js?v=4.2.462",
+    "./js/themes/data/movies-scifi-details.js": "./js/themes/data/movies-scifi-details.js?v=4.2.462",
+    "./js/themes/data/movies-scifi.js": "./js/themes/data/movies-scifi.js?v=4.2.462",
+    "./js/themes/data/movies-thriller-details.js": "./js/themes/data/movies-thriller-details.js?v=4.2.462",
+    "./js/themes/data/movies-thriller.js": "./js/themes/data/movies-thriller.js?v=4.2.462",
+    "./js/themes/data/movies.js": "./js/themes/data/movies.js?v=4.2.462",
+    "./js/themes/data/names.js": "./js/themes/data/names.js?v=4.2.462",
+    "./js/themes/data/nba.js": "./js/themes/data/nba.js?v=4.2.462",
+    "./js/themes/data/nfl.js": "./js/themes/data/nfl.js?v=4.2.462",
+    "./js/themes/data/nhl.js": "./js/themes/data/nhl.js?v=4.2.462",
+    "./js/themes/data/nl-details.js": "./js/themes/data/nl-details.js?v=4.2.462",
+    "./js/themes/data/nl.js": "./js/themes/data/nl.js?v=4.2.462",
+    "./js/themes/data/numbers.js": "./js/themes/data/numbers.js?v=4.2.462",
+    "./js/themes/data/origami.js": "./js/themes/data/origami.js?v=4.2.462",
+    "./js/themes/data/pirates.js": "./js/themes/data/pirates.js?v=4.2.462",
+    "./js/themes/data/premier.js": "./js/themes/data/premier.js?v=4.2.462",
+    "./js/themes/data/rugby-league.js": "./js/themes/data/rugby-league.js?v=4.2.462",
+    "./js/themes/data/rugby-union.js": "./js/themes/data/rugby-union.js?v=4.2.462",
+    "./js/themes/data/runes.js": "./js/themes/data/runes.js?v=4.2.462",
+    "./js/themes/data/science.js": "./js/themes/data/science.js?v=4.2.462",
+    "./js/themes/data/shapes.js": "./js/themes/data/shapes.js?v=4.2.462",
+    "./js/themes/data/sport-team-colors.js": "./js/themes/data/sport-team-colors.js?v=4.2.462",
+    "./js/themes/data/starsigns.js": "./js/themes/data/starsigns.js?v=4.2.462",
+    "./js/themes/data/tactical.js": "./js/themes/data/tactical.js?v=4.2.462",
+    "./js/themes/data/tools.js": "./js/themes/data/tools.js?v=4.2.462",
+    "./js/themes/data/urban-shaman-watson-notes-global.js": "./js/themes/data/urban-shaman-watson-notes-global.js?v=4.2.462",
+    "./js/themes/data/urban-shaman.js": "./js/themes/data/urban-shaman.js?v=4.2.462",
+    "./js/themes/data/user-photos.js": "./js/themes/data/user-photos.js?v=4.2.462",
+    "./js/themes/data/user1.js": "./js/themes/data/user1.js?v=4.2.462",
+    "./js/themes/data/user2.js": "./js/themes/data/user2.js?v=4.2.462",
+    "./js/themes/data/user3.js": "./js/themes/data/user3.js?v=4.2.462",
+    "./js/themes/data/wedding-goth.js": "./js/themes/data/wedding-goth.js?v=4.2.462",
+    "./js/themes/data/wedding-indian.js": "./js/themes/data/wedding-indian.js?v=4.2.462",
+    "./js/themes/data/wedding-lux.js": "./js/themes/data/wedding-lux.js?v=4.2.462",
+    "./js/themes/data/wedding-rustique.js": "./js/themes/data/wedding-rustique.js?v=4.2.462",
+    "./js/themes/registry-snapshot.js": "./js/themes/registry-snapshot.js?v=4.2.462",
+    "./js/themes/theme-registry.js": "./js/themes/theme-registry.js?v=4.2.462",
+    "./js/tilt-nav.js": "./js/tilt-nav.js?v=4.2.462",
+    "./js/ui/bindings.js": "./js/ui/bindings.js?v=4.2.462",
+    "./js/voxel/generated-voxel-locales.js": "./js/voxel/generated-voxel-locales.js?v=4.2.462",
+    "./js/voxel/generated-voxel-wordlists.js": "./js/voxel/generated-voxel-wordlists.js?v=4.2.462",
+    "./js/voxel/voxel-audio.js": "./js/voxel/voxel-audio.js?v=4.2.462",
+    "./js/voxel/voxel-deps.js": "./js/voxel/voxel-deps.js?v=4.2.462",
+    "./js/voxel/voxel-engine.js": "./js/voxel/voxel-engine.js?v=4.2.462",
+    "./js/voxel/voxel-flat-themes.js": "./js/voxel/voxel-flat-themes.js?v=4.2.462",
+    "./js/voxel/voxel-grammar.js": "./js/voxel/voxel-grammar.js?v=4.2.462",
+    "./js/voxel/voxel-lazy.js": "./js/voxel/voxel-lazy.js?v=4.2.462",
+    "./js/voxel/voxel-lexicon.js": "./js/voxel/voxel-lexicon.js?v=4.2.462",
+    "./js/voxel/voxel-locale.js": "./js/voxel/voxel-locale.js?v=4.2.462",
+    "./js/voxel/voxel-match.js": "./js/voxel/voxel-match.js?v=4.2.462",
+    "./js/voxel/voxel-numbers-phrases-ar.js": "./js/voxel/voxel-numbers-phrases-ar.js?v=4.2.462",
+    "./js/voxel/voxel-numbers-phrases-cn.js": "./js/voxel/voxel-numbers-phrases-cn.js?v=4.2.462",
+    "./js/voxel/voxel-numbers-phrases-cs.js": "./js/voxel/voxel-numbers-phrases-cs.js?v=4.2.462",
+    "./js/voxel/voxel-numbers-phrases-de.js": "./js/voxel/voxel-numbers-phrases-de.js?v=4.2.462",
+    "./js/voxel/voxel-numbers-phrases-es.js": "./js/voxel/voxel-numbers-phrases-es.js?v=4.2.462",
+    "./js/voxel/voxel-numbers-phrases-fr.js": "./js/voxel/voxel-numbers-phrases-fr.js?v=4.2.462",
+    "./js/voxel/voxel-numbers-phrases-hi.js": "./js/voxel/voxel-numbers-phrases-hi.js?v=4.2.462",
+    "./js/voxel/voxel-numbers-phrases-it.js": "./js/voxel/voxel-numbers-phrases-it.js?v=4.2.462",
+    "./js/voxel/voxel-numbers-phrases-ja.js": "./js/voxel/voxel-numbers-phrases-ja.js?v=4.2.462",
+    "./js/voxel/voxel-numbers-phrases-nl.js": "./js/voxel/voxel-numbers-phrases-nl.js?v=4.2.462",
+    "./js/voxel/voxel-numbers-phrases-pt.js": "./js/voxel/voxel-numbers-phrases-pt.js?v=4.2.462",
+    "./js/voxel/voxel-numbers-phrases-sv.js": "./js/voxel/voxel-numbers-phrases-sv.js?v=4.2.462",
+    "./js/voxel/voxel-numbers-phrases.js": "./js/voxel/voxel-numbers-phrases.js?v=4.2.462",
+    "./js/voxel/voxel-orientation.js": "./js/voxel/voxel-orientation.js?v=4.2.462",
+    "./js/voxel/voxel-pack.js": "./js/voxel/voxel-pack.js?v=4.2.462",
+    "./js/voxel/voxel-prefs.js": "./js/voxel/voxel-prefs.js?v=4.2.462",
+    "./js/voxel/voxel-session.js": "./js/voxel/voxel-session.js?v=4.2.462",
+    "./js/voxel/voxel-theme-phrases.js": "./js/voxel/voxel-theme-phrases.js?v=4.2.462",
+    "./js/voxel/voxel-version.js": "./js/voxel/voxel-version.js?v=4.2.462",
+    "./js/voxel/voxel-wordlist-source.js": "./js/voxel/voxel-wordlist-source.js?v=4.2.462",
+    "./js/voxel/voxel-wordlist.js": "./js/voxel/voxel-wordlist.js?v=4.2.462"
   }
 }
   </script>
-  <link rel="modulepreload" href="js/app-main.js?v=4.2.461" />
-  <link rel="modulepreload" href="js/bootstrap/app-shell-loader.js?v=4.2.461" />
-  <link rel="modulepreload" href="js/bootstrap/app-entry.js?v=4.2.461" />
-  <link rel="modulepreload" href="js/bootstrap/app-main-loader.js?v=4.2.461" />
-  <link rel="modulepreload" href="js/themes/theme-registry.js?v=4.2.461" />
+  <link rel="modulepreload" href="js/bootstrap/app-shell-loader.js?v=4.2.462" />
+  <link rel="modulepreload" href="js/bootstrap/app-entry.js?v=4.2.462" />
+  <link rel="modulepreload" href="js/bootstrap/app-main-loader.js?v=4.2.462" />
+  <link rel="modulepreload" href="js/themes/theme-registry.js?v=4.2.462" />
   <style>#auth-overlay.auth-overlay--booting { display: none !important; }</style>
 </head>
 
@@ -378,7 +728,7 @@
               !["full", "peek_only"].includes(op) ||
               keys.slice(9).some(k => read(k) === "true") ||
               new URLSearchParams(location.search).has("mode")) return;
-          const valid = s && s.v === 1 && ["4.2.460", "4.2.461"].includes(s.release) && modes.includes(s.mode) &&
+          const valid = s && s.v === 1 && ["4.2.460", "4.2.461", "4.2.462"].includes(s.release) && modes.includes(s.mode) &&
               s.mode === mode && s.fingerprint === fingerprint &&
               Number.isInteger(s.cols) && Number.isInteger(s.rows) &&
               s.cols >= 1 && s.cols <= 20 && s.rows >= 1 && s.rows <= 20 &&
@@ -413,7 +763,7 @@
             const values = pool.slice(0, cols * rows);
             const rawPeek = read("fp_peek_system");
             const peek = ["one_shot", "flip_flop", "foolproof", "radial", "peek_history_only"].includes(rawPeek) ? rawPeek : "one_shot";
-            s = { v: 1, release: "4.2.461", mode, fingerprint, peek, cols, rows,
+            s = { v: 1, release: "4.2.462", mode, fingerprint, peek, cols, rows,
               values, labels: values, button, buttonStyle: config.style || "default", shake };
           }
           const grid = document.getElementById("grid-container");
@@ -450,6 +800,17 @@
           main.inert = true;
           grid.appendChild(frag);
           window.__SB_INSTANT_GRID = s;
+          if (document.documentElement.classList.contains("sb-critical")) document.documentElement.classList.add("sb-preview-visible");
+          try { performance.mark("sb-preview-created"); } catch (_) {}
+          // Give WebKit a rendering opportunity before the 630 KB app module is evaluated.
+          window.__SB_PREVIEW_PAINT = new Promise(resolve => {
+            const timer = setTimeout(resolve, 120);
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              clearTimeout(timer);
+              try { performance.mark("sb-preview-frame"); } catch (_) {}
+              resolve();
+            }));
+          });
           window.__SB_INSTANT_FINISH = function () {
             if (window.__sbBootRenderDone && window.__SB_INSTANT_UI_READY) main.inert = false;
           };
@@ -470,7 +831,7 @@
             letter-spacing: 3px;
             margin-bottom: 20px;
           ">
-        SWITCHBLADE (V4.2.461)<br /><span style="font-size: 10px; color: #666">POR PHILL SMITH</span>
+        SWITCHBLADE (V4.2.462)<br /><span style="font-size: 10px; color: #666">POR PHILL SMITH</span>
       </h2>
 
       <div class="settings-help-action-row" style="margin-bottom: 5px">
@@ -1780,9 +2141,9 @@ nome-16.webp</pre>
     <button type="button" id="sb-sw-nudge-dismiss" class="sb-sw-nudge-dismiss" aria-label="Dispensar">×</button>
   </div>
 
-<script src="js/themes/data/urban-shaman-watson-notes-global.js?v=4.2.461"></script>
+<script src="js/themes/data/urban-shaman-watson-notes-global.js?v=4.2.462"></script>
 <script type="module">
-  const __SB_BOOT_V = "4.2.461";
+  const __SB_BOOT_V = "4.2.462";
   try {
     window.__SB_BOOT_V = __SB_BOOT_V;
     // Seed early so SW registration / shell never fall through to literal "dev".
@@ -2002,6 +2363,11 @@ nome-16.webp</pre>
   try {
     if (navigator.onLine === false) await ensureServiceWorkerControlBeforeBoot();
     else void ensureServiceWorkerControlBeforeBoot().catch(() => {});
+    const [stylesReady] = await Promise.all([
+      window.__SB_CSS_READY || Promise.resolve(true),
+      window.__SB_PREVIEW_PAINT || Promise.resolve(),
+    ]);
+    if (!stylesReady) throw new Error("Não foi possível carregar o estilo do aplicativo");
     await importBootChain(__SB_BOOT_V);
   } catch (bootErr) {
     if (
