@@ -140,6 +140,7 @@ export const EMOJI_OFFICIAL_NAMES = {
   "🐝": "honeybee",
   "🦋": "butterfly",
   "🐌": "snail",
+  "🐞": "lady beetle",
   "🍎": "red apple",
   "🍌": "banana",
   "🍉": "watermelon",

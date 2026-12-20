@@ -1063,6 +1063,7 @@ const items = {
     "🐝": "abelha",
     "🦋": "borboleta",
     "🐌": "caracol",
+    "🐞": "joaninha",
     "🍎": "maçã vermelha",
     "🍌": "banana",
     "🍉": "melancia",

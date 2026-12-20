@@ -1,6 +1,6 @@
 {
     "id": "/switchblade/",
-    "version": "4.2.455",
+    "version": "4.2.456",
     "name": "Switchblade",
     "lang": "pt-BR",
     "short_name": "Switchblade",
@@ -30,7 +30,7 @@
             ]
         }
     ],
-    "start_url": "index.html?v=4.2.455",
+    "start_url": "index.html?v=4.2.456",
     "scope": "./",
     "display": "fullscreen",
     "display_override": [

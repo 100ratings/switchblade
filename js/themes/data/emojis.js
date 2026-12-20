@@ -228,6 +228,7 @@ export const emojisTheme = {
           "🧟",
           "💔",
           "💖",
+          "🐞",
         ],
         peekQuintaSource: "plain_text",
       };

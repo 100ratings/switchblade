@@ -84,7 +84,18 @@ export function getCompiledWordlist(themeId, locale) {
   const wlLoc = resolveWordlistLocale(locale);
   const bucket = wordlistBucketForLocale(wlLoc);
   const compiled = bucket?.[id];
-  if (compiled?.entries?.length) return wlLoc === "pt" ? brazilianList(id, compiled) : compiled;
+  if (compiled?.entries?.length) {
+    // Extend the bundled emoji vocabulary without reordering existing tiles.
+    const source = id === "emojis" && !compiled.entries.some((e) => e.item === "🐞")
+      ? { ...compiled, entries: [...compiled.entries, {
+          item: "🐞",
+          phrase: "lady beetle",
+          aliases: ["ladybug", "ladybird"],
+          grammar: ["lady beetle", "ladybug", "ladybird"],
+        }] }
+      : compiled;
+    return wlLoc === "pt" ? brazilianList(id, source) : source;
+  }
   if (wlLoc !== "en-gb") {
     const fallback = wordlistBucketForLocale("en-gb")?.[id];
     if (fallback?.entries?.length) return fallback;
