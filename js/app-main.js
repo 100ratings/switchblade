@@ -3670,8 +3670,9 @@ function getUrbanShamanWatsonNote(itemLabel) {
     }
     function applyRadialIntensity(value) {
       const n = normalizeRadialIntensity(value);
-      const delta = n <= 5 ? (n - 5) * 0.75 : (n - 5) * 1.5;
-      document.documentElement.style.setProperty("--radial-peek-adjust", delta + "px");
+      // Scale the difference from the normal corner radius, not the full radius.
+      const factor = n <= 5 ? 0.15 + (n - 1) * 0.2125 : 1 + (n - 5) * 0.8;
+      document.documentElement.style.setProperty("--radial-peek-intensity", String(factor));
       return n;
     }
     function syncRadialIntensityPanel() {
@@ -15038,7 +15039,11 @@ function getUrbanShamanWatsonNote(itemLabel) {
     const radialSlider = document.getElementById("radial-intensity");
     if (radialSlider) radialSlider.value = String(normalizeRadialIntensity(Storage.getItem("fp_radial_intensity")));
     document.getElementById("peek-system-select")?.addEventListener("change", syncRadialIntensityPanel);
-    radialSlider?.addEventListener("input", syncRadialIntensityPanel);
+    radialSlider?.addEventListener("input", () => {
+      const n = applyRadialIntensity(radialSlider.value);
+      Storage.setItem("fp_radial_intensity", String(n));
+      syncRadialIntensityPanel();
+    });
     syncRadialIntensityPanel();
     document.documentElement.style.setProperty(
       "--text-module-size",

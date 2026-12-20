@@ -864,7 +864,7 @@ body.sport-composite-active #grid-container > .box.ultramem-swapped {
 }
 
 body.sport-composite-active.radial-active #grid-container > .box.radial-peek:not(.dead_or_alive-box) {
-  border-radius: calc(16px + var(--radial-peek-adjust, 0px)) !important;
+  border-radius: calc(10px + 6px * var(--radial-peek-intensity, 1)) !important;
   transition:
     transform 0.12s ease-out,
     background-color 0.2s ease,
@@ -1104,7 +1104,7 @@ body.wedding-goth-active.ultramem-active #grid-container > .box.wedding_goth-box
 
 /* Radial corner cue: `.radial-peek` only (deselect or post-shuffle peek zone). `.selected` keeps normal highlight. */
 body.radial-active #grid-container > .box.radial-peek:not(.dead_or_alive-box) {
-  border-radius: calc(12px + var(--radial-peek-adjust, 0px));
+  border-radius: calc(6px + 6px * var(--radial-peek-intensity, 1));
   transition:
     transform 0.12s ease-out,
     background-color 0.2s ease,
@@ -1136,17 +1136,17 @@ body.radial-active.fish-active #grid-container > .box.fish-box.radial-peek:not(.
 body.radial-active.lgbt-history-active #grid-container > .box.lgbt_history-box.radial-peek:not(.dead_or_alive-box),
 body.radial-active.minecraft-active #grid-container > .box.minecraft-box.radial-peek:not(.dead_or_alive-box),
 body.radial-active #grid-container > .box.camera-box.radial-peek:not(.dead_or_alive-box) {
-  border-radius: calc(10px + var(--radial-peek-adjust, 0px));
+  border-radius: calc(4px + 6px * var(--radial-peek-intensity, 1));
 }
 
 /* Science: Radial cue should match Science Ultramem swapped end radius (18px). */
 body.radial-active.science-active #grid-container > .box.science-box.radial-peek:not(.dead_or_alive-box) {
-  border-radius: calc(18px + var(--radial-peek-adjust, 0px));
+  border-radius: calc(12px + 6px * var(--radial-peek-intensity, 1));
 }
 
 /* NL: card tiles start at 14px — radial peek grows past base chrome for a visible corner cue. */
 body.radial-active.nl-active #grid-container:not(.has-selection) > .box.nl-box.radial-peek:not(.dead_or_alive-box) {
-  border-radius: calc(24px + var(--radial-peek-adjust, 0px)) !important;
+  border-radius: calc(14px + 10px * var(--radial-peek-intensity, 1)) !important;
   transition:
     transform 0.12s ease-out,
     box-shadow 0.12s ease,
@@ -1235,11 +1235,11 @@ body.radial-active #grid-container > .box.radial-force.selected-color {
 
 /* Peek tiles use 12px !important chrome — keep swap radius animating with a slightly larger end state. */
 #grid-container > .box.radial-peek.ultramem-swapped {
-  border-radius: calc(16px + var(--radial-peek-adjust, 0px)) !important;
+  border-radius: calc(6px + 10px * var(--radial-peek-intensity, 1)) !important;
 }
 
 #grid-container > .box.nl-box.radial-peek.ultramem-swapped {
-  border-radius: calc(28px + var(--radial-peek-adjust, 0px)) !important;
+  border-radius: calc(14px + 14px * var(--radial-peek-intensity, 1)) !important;
 }
 
 body.science-active {
@@ -1780,7 +1780,7 @@ body.nl-active.radial-active #grid-container:not(.has-selection) > .box.nl-box.r
 }
 
 body.nl-active.radial-active #grid-container:not(.has-selection) > .box.nl-box.radial-peek:not(.dead_or_alive-box)::after {
-  border-radius: calc(24px + var(--radial-peek-adjust, 0px)) !important;
+  border-radius: calc(14px + 10px * var(--radial-peek-intensity, 1)) !important;
   transition: border-color 0.12s ease, border-radius 7s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
@@ -1789,11 +1789,11 @@ body.nl-active #grid-container > .box.nl-box.ultramem-swapped::after {
 }
 
 body.nl-active #grid-container > .box.nl-box.radial-peek.ultramem-swapped::after {
-  border-radius: calc(28px + var(--radial-peek-adjust, 0px)) !important;
+  border-radius: calc(14px + 14px * var(--radial-peek-intensity, 1)) !important;
 }
 
 body.nl-active.radial-active #grid-container:not(.has-selection) > .box.nl-box.radial-peek:not(.dead_or_alive-box) .box-front {
-  border-radius: calc(20px + var(--radial-peek-adjust, 0px)) !important;
+  border-radius: calc(11px + 9px * var(--radial-peek-intensity, 1)) !important;
   transition:
     background-color 0.12s ease,
     border-radius 7s cubic-bezier(0.22, 1, 0.36, 1) !important;
@@ -1807,7 +1807,7 @@ body.nl-active #grid-container:not(.has-selection) > .box.nl-box.ultramem-swappe
 }
 
 body.nl-active #grid-container > .box.nl-box.radial-peek.ultramem-swapped .box-front {
-  border-radius: calc(24px + var(--radial-peek-adjust, 0px)) !important;
+  border-radius: calc(11px + 13px * var(--radial-peek-intensity, 1)) !important;
 }
 
 body.radial-active.nl-active #grid-container > .box.nl-box.radial-force,
@@ -3845,7 +3845,7 @@ body.movies-active #grid-container:has(> .box.movies-box.selected, > .box.movies
 /* Radial peek: corner cue only — not selection chrome (scale / white ring / dim field). */
 body.movies-active.radial-active #grid-container > .box.movies-box.radial-peek .sprite-img,
 body.movies-active.radial-active #grid-container > .box.movies-box.radial-peek .movies-poster-img {
-  border-radius: calc(5px + var(--radial-peek-adjust, 0px)) !important;
+  border-radius: calc(0px + 5px * var(--radial-peek-intensity, 1)) !important;
   transition:
     border-radius 7s cubic-bezier(0.22, 1, 0.36, 1),
     filter 0.2s ease !important;
@@ -3872,11 +3872,11 @@ body.movies-active #grid-container > .box.movies-box.ultramem-swapped .movies-po
 
 body.movies-active #grid-container > .box.movies-box.radial-peek.ultramem-swapped .sprite-img,
 body.movies-active #grid-container > .box.movies-box.radial-peek.ultramem-swapped .movies-poster-img {
-  border-radius: calc(8px + var(--radial-peek-adjust, 0px)) !important;
+  border-radius: calc(0px + 8px * var(--radial-peek-intensity, 1)) !important;
 }
 
 body.radial-active.movies-active #grid-container > .box.movies-box.radial-peek:not(.dead_or_alive-box) {
-  border-radius: calc(5px + var(--radial-peek-adjust, 0px)) !important;
+  border-radius: calc(0px + 5px * var(--radial-peek-intensity, 1)) !important;
 }
 
 body.movies-active #grid-container > .box.movies-box.ultramem-swapped {
@@ -8376,3 +8376,15 @@ body.fmp-active #fmp-bottom-bar:not([hidden]) {
   border-radius: 20px;
   cursor: pointer;
 }
+
+/* Radial intensity preview uses the standard grid radius and updates immediately. */
+.radial-intensity-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+.radial-intensity-preview > div { display: flex; flex-direction: column; align-items: center; gap: 5px; color: #aaa; font-size: 10px; }
+.radial-intensity-sample { width: 52px; height: 52px; display: grid; place-items: center; background: #1e1e1e; border: 1px solid #777; border-radius: 6px; font-size: 22px; font-weight: 700; color: #eee; box-sizing: border-box; }
+.radial-intensity-sample--peek { border-radius: calc(6px + 6px * var(--radial-peek-intensity, 1)); }

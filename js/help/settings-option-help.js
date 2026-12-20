@@ -37,7 +37,7 @@ const topics = {
   },
   "radial_intensity": {
     "title": "Intensidade do Radial",
-    "body": "Ajuste de 1 a 9 o arredondamento dos cantos do bloco da espiada. O nível 5 mantém o comportamento original, os níveis menores são mais discretos e os maiores mais visíveis. A velocidade da animação não muda"
+    "body": "Ajuste de 1 a 9 o arredondamento dos cantos do bloco da espiada. O nível 5 mantém o comportamento original, os níveis menores são mais discretos e os maiores mais visíveis. Veja a diferença na prévia, o ajuste é salvo imediatamente. A velocidade da animação e os cantos da forçagem não mudam"
   },
   "peek_system": {
     "title": "Sistema de espiada",
